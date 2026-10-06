@@ -6,7 +6,7 @@ test('Ensure users can navigate to the playground and execute a query', async ({
 	await page.goto(config.adminUiUrl);
 	await page.getByTestId('Person-entity-link').click();
 	const page1Promise = page.waitForEvent('popup');
-	await page.getByRole('button', { name: 'Open Playground' }).click();
+	await page.getByRole('link', { name: 'Open Playground' }).click();
 	const page1 = await page1Promise;
 	await page1.locator('.CodeMirror-lines').first().click();
 	await page1.getByLabel('Query Editor').getByRole('textbox').press('ControlOrMeta+a');
@@ -33,7 +33,7 @@ test('Ensure users can navigate to the playground and execute a query with pagin
 	await page.goto(config.adminUiUrl);
 	await page.getByTestId('Person-entity-link').click();
 	const page1Promise = page.waitForEvent('popup');
-	await page.getByRole('button', { name: 'Open Playground' }).click();
+	await page.getByRole('link', { name: 'Open Playground' }).click();
 	const page1 = await page1Promise;
 	await page1.locator('.CodeMirror-lines').first().click();
 	await page1.getByLabel('Query Editor').getByRole('textbox').press('ControlOrMeta+a');

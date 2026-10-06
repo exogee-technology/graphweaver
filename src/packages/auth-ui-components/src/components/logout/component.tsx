@@ -1,9 +1,8 @@
+import { Button, notify } from '@exogee/graphweaver-ui';
 import {
-	Button,
 	apolloClient,
 	localStorageAuthKey,
 	localStorageRefreshTokenKey,
-	toast,
 } from '@exogee/graphweaver-admin-ui-components';
 import { LogoutIcon } from '../../assets/16-logout';
 
@@ -39,15 +38,13 @@ export const Logout = ({ onLogout }: LogoutProps) => {
 			await apolloClient.resetStore();
 		} catch (error: any) {
 			const message = error?.message || 'Unknown error.';
-			toast.error(`Failed to logout. Please try again. Error: ${message}`, {
-				duration: 5000,
-			});
+			notify.error(`Failed to logout. Please try again. Error: ${message}`, { autoClose: 5000 });
 		}
 	};
 
 	return (
 		<div className={styles.buttonContainer}>
-			<Button className={styles.logoutButton} onClick={handleOnLogout}>
+			<Button className={styles.logoutButton} onClick={() => void handleOnLogout()}>
 				<LogoutIcon />
 				Sign out
 			</Button>

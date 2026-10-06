@@ -17,15 +17,17 @@ test('ensure toast is displayed with the name of the item after creation', async
 	await expect(page.getByText(title)).not.toBeVisible();
 
 	// create new album called Random UUID title
-	await page.getByRole('button', { name: 'Create New Album' }).click();
+	await page.getByRole('link', { name: 'Create New Album' }).click();
 	await page.waitForTimeout(1000);
 	await page.getByLabel('title*').fill(title);
 
 	await expect(page.locator('form').locator('label').filter({ hasText: 'artist' })).toBeVisible();
 	await page.getByTestId('detail-panel-field-artist').getByRole('combobox').click(); // Click the artist dropdown
-	await page.locator('form').getByText('A Cor Do Som').click();
+	await page.getByRole('option', { name: 'A Cor Do Som', exact: true }).click();
 	await page.getByTestId('detail-panel-field-tracks').getByRole('combobox').click();
-	await page.locator('form').getByText('#9 Dream').click();
+	await page.getByRole('option', { name: '#9 Dream', exact: true }).click();
+	// Multi selects stay open for more choices, so close the list before saving.
+	await page.keyboard.press('Escape');
 	await page.getByRole('button', { name: 'Save' }).click();
 
 	// post-condition: Random UUID title text found on the page

@@ -1,4 +1,4 @@
-import { Checkbox, ComboBox, SelectMode } from '@exogee/graphweaver-admin-ui-components';
+import { Checkbox, Select } from '@mantine/core';
 import { Dispatch, SetStateAction } from 'react';
 import { LineChartControls } from '../line-chart/utils';
 import { ChartColorScheme } from '../../utils';
@@ -23,24 +23,19 @@ export const LineControls = (props: Props) => {
 		<>
 			<div className={styles.controlItem}>
 				<label>Color scheme: </label>
-				<ComboBox
-					mode={SelectMode.SINGLE}
-					options={Object.values(ChartColorScheme).map((value) => ({ value, label: value }))}
-					onChange={(selected) => handleChange('colorScheme', selected[0].value)}
-					value={{ value: controls.colorScheme }}
+				<Select
+					data={Object.values(ChartColorScheme)}
+					onChange={(selected) => selected && handleChange('colorScheme', selected)}
+					value={controls.colorScheme}
 					placeholder="Select"
 				/>
 			</div>
 			<div className={styles.controlItem}>
 				<label>Curve: </label>
-				<ComboBox
-					mode={SelectMode.SINGLE}
-					options={['linear', 'basis', 'cardinal', 'catmullRom'].map((value) => ({
-						value,
-						label: value,
-					}))}
-					onChange={(selected) => handleChange('curve', selected[0].value)}
-					value={{ value: controls.curve }}
+				<Select
+					data={['linear', 'basis', 'cardinal', 'catmullRom']}
+					onChange={(selected) => selected && handleChange('curve', selected)}
+					value={controls.curve}
 					placeholder="Select"
 				/>
 			</div>

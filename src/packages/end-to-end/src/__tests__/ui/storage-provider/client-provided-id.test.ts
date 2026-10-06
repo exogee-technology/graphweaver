@@ -6,7 +6,7 @@ import { config } from '../../../config';
 test('Ensure a new image note can be created when an ID is provided', async ({ page }) => {
 	// Create a submission
 	await page.goto(`${config.adminUiUrl}/Submission`);
-	await page.getByRole('button', { name: 'Create New Submission' }).click();
+	await page.getByRole('link', { name: 'Create New Submission' }).click();
 	await page.waitForTimeout(1000);
 
 	const fileChooserPromise = page.waitForEvent('filechooser');
@@ -25,7 +25,7 @@ test('Ensure a new image note can be created when an ID is provided', async ({ p
 
 	// Create note for that submission
 	await page.goto(`${config.adminUiUrl}/ImageNote`);
-	await page.getByRole('button', { name: 'Create New ImageNote' }).click();
+	await page.getByRole('link', { name: 'Create New ImageNote' }).click();
 	await page.waitForTimeout(1000);
 
 	await page.getByLabel('note*').fill('This is a note');
@@ -34,7 +34,7 @@ test('Ensure a new image note can be created when an ID is provided', async ({ p
 	await page.getByLabel('id').fill('8a8e1d03-6024-4163-ae73-9d369f9e2922');
 
 	await page.getByTestId('detail-panel-field-submission').getByRole('combobox').click();
-	await page.getByTestId(`combo-option-${submissionId}`).click();
+	await page.getByRole('option', { name: submissionId, exact: true }).click();
 
 	await page.getByRole('button', { name: 'Save' }).click();
 	await expect(page.getByText('has been successfully created.')).toBeVisible();
@@ -44,7 +44,7 @@ test('Ensure a new image note can be created when an ID is provided', async ({ p
 test('Ensure a new image note cannot be created when an ID is not provided', async ({ page }) => {
 	// Create a submission
 	await page.goto(`${config.adminUiUrl}/Submission`);
-	await page.getByRole('button', { name: 'Create New Submission' }).click();
+	await page.getByRole('link', { name: 'Create New Submission' }).click();
 	await page.waitForTimeout(1000);
 
 	const fileChooserPromise = page.waitForEvent('filechooser');
@@ -63,13 +63,13 @@ test('Ensure a new image note cannot be created when an ID is not provided', asy
 
 	// Create note for that submission
 	await page.goto(`${config.adminUiUrl}/ImageNote`);
-	await page.getByRole('button', { name: 'Create New ImageNote' }).click();
+	await page.getByRole('link', { name: 'Create New ImageNote' }).click();
 	await page.waitForTimeout(1000);
 
 	await page.getByLabel('note*').fill('This is a note');
 
 	await page.getByTestId('detail-panel-field-submission').getByRole('combobox').click();
-	await page.getByTestId(`combo-option-${submissionId}`).click();
+	await page.getByRole('option', { name: submissionId, exact: true }).click();
 
 	await page.getByRole('button', { name: 'Save' }).click();
 	await expect(page.getByText('Field "id" of required type "ID!" was not provided')).toBeVisible();

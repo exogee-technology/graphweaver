@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { Field, Form, Formik, FormikHelpers } from 'formik';
 import { useMutation } from '@apollo/client';
-import { GraphweaverLogo, Alert, Button } from '@exogee/graphweaver-admin-ui-components';
+import { Alert } from '@mantine/core';
+import { Button } from '@exogee/graphweaver-ui';
+import { GraphweaverLogo } from '@exogee/graphweaver-admin-ui-components';
 
 import styles from './styles.module.css';
 
@@ -64,7 +66,7 @@ export const ForgottenPassword = () => {
 							Send Forgotten Password Link
 						</Button>
 					</div>
-					{!!error && <Alert>{error.message}</Alert>}
+					{!!error && <Alert color="red">{error.message}</Alert>}
 				</Form>
 			)}
 		</Formik>

@@ -12,11 +12,11 @@ test('should allow an admin to create a user', async ({ page }) => {
 	await page.getByPlaceholder('Password').press('Enter');
 
 	// Close the welcome page
-	await page.getByRole('button', { name: 'Get started!' }).click();
+	await page.getByRole('link', { name: 'Get started!' }).click();
 
 	await page.getByRole('link', { name: 'mikro-orm-my-sql' }).click();
 	await page.getByRole('link', { name: 'Credential' }).click();
-	await page.getByRole('button', { name: 'Create New Credential' }).click();
+	await page.getByRole('link', { name: 'Create New Credential' }).click();
 	await page.getByLabel('username').click();
 	await page.getByLabel('username').fill(username);
 	await page.getByPlaceholder('Password').click();
@@ -41,11 +41,11 @@ test('should not allow a non-admin to create a user', async ({ page }) => {
 	await page.getByPlaceholder('Password').press('Enter');
 
 	// Close the welcome page
-	await page.getByRole('button', { name: 'Get started!' }).click();
+	await page.getByRole('link', { name: 'Get started!' }).click();
 
 	await page.getByRole('link', { name: 'mikro-orm-my-sql' }).click();
 	await page.getByRole('link', { name: 'Credential' }).click();
-	await page.getByRole('button', { name: 'Create New Credential' }).click();
+	await page.getByRole('link', { name: 'Create New Credential' }).click();
 	await page.getByLabel('username').click();
 	await page.getByLabel('username').fill('test_test');
 	await page.getByLabel('username').press('Tab');

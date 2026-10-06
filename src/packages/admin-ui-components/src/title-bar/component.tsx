@@ -1,6 +1,7 @@
-import { Link, useSearchParams } from 'wouter';
-import { Button } from '../button';
-import { Popover, PopoverItem } from '../popover';
+import { Group } from '@mantine/core';
+import { Button } from '@exogee/graphweaver-ui';
+import { useSearchParams } from 'wouter';
+
 import { OpenExternalIcon } from '../assets/16-open-external';
 import { decodeSearchParams, routeFor, useSelectedEntity } from '../utils';
 import styles from './styles.module.css';
@@ -10,9 +11,6 @@ interface Props {
 	subtitle: string;
 	onExportToCSV?: () => void;
 }
-
-// @todo allow to be extended
-const externalLinkItems: PopoverItem[] = [];
 
 export const TitleBar = ({ title, subtitle, onExportToCSV }: Props) => {
 	const [search] = useSearchParams();
@@ -28,52 +26,31 @@ export const TitleBar = ({ title, subtitle, onExportToCSV }: Props) => {
 				<p className="subtext">{subtitle}</p>
 			</div>
 
-			<div className={styles.toolsWrapper}>
-				{/* By default we want to open in a new window. <Link /> doesn't do that for us.
-				    But when we're in an iframe, we can't open a new window, so we just clobber. */}
-				{window.self === window.top ? (
-					<a
-						href="/playground"
-						target="_blank"
-						rel="noopener noreferrer"
-						aria-label="Open Playground"
-					>
-						<Button>
-							Open Playground
-							<OpenExternalIcon />
-						</Button>
-					</a>
-				) : (
-					<Link to="/playground" aria-label="Open Playground">
-						<Button>
-							Open Playground
-							<OpenExternalIcon />
-						</Button>
-					</Link>
-				)}
+			<Group className={styles.toolsWrapper} gap="sm" wrap="nowrap">
+				{/* Open in a new window, except inside an iframe where we can't, so we navigate in place. */}
+				<Button
+					href="/playground"
+					target={window.self === window.top ? '_blank' : undefined}
+					rel="noopener noreferrer"
+					rightSection={<OpenExternalIcon />}
+				>
+					Open Playground
+				</Button>
 
-				{onExportToCSV && (
-					<Button className={styles.toolBarTrailingButton} onClick={onExportToCSV}>
-						Export to CSV
-					</Button>
-				)}
-				<Link
-					className={styles.toolBarTrailingButton}
-					to={routeFor({
+				{onExportToCSV && <Button onClick={onExportToCSV}>Export to CSV</Button>}
+
+				<Button
+					href={routeFor({
 						entity: selectedEntity,
 						id: 'graphweaver-admin-new-entity',
 						sort,
 						filters,
 					})}
-					aria-label={`Create New ${selectedEntity.name}`}
+					disabled={selectedEntity.attributes.isReadOnly}
 				>
-					<Button disabled={selectedEntity.attributes.isReadOnly} className={styles.createButton}>
-						Create New {selectedEntity.name}
-					</Button>
-				</Link>
-
-				{externalLinkItems.length > 0 && <Popover items={externalLinkItems}>Links</Popover>}
-			</div>
+					Create New {selectedEntity.name}
+				</Button>
+			</Group>
 		</div>
 	);
 };

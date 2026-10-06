@@ -1,11 +1,10 @@
 import { useState } from 'react';
 import { useField, useFormikContext } from 'formik';
-import toast from 'react-hot-toast';
 import { useMutation } from '@apollo/client';
 
 import { EntityField } from '../../../utils';
 import { getDeleteUrlMutation, getUploadUrlMutation } from '../../../documents/detail-panel';
-import { Button } from '../../../button';
+import { Button, notify } from '@exogee/graphweaver-ui';
 import { useAutoFocus } from '../../../hooks';
 
 import styles from './styles.module.css';
@@ -94,7 +93,7 @@ export const MediaField = ({ field, autoFocus }: { field: EntityField; autoFocus
 		const uploadUrl = res.data.getUploadUrl;
 		if (!uploadUrl) {
 			console.error('Upload URL is not available');
-			toast.error('Unable to upload file, please try again later.');
+			notify.error('Unable to upload file, please try again later.');
 			return;
 		}
 
@@ -105,7 +104,7 @@ export const MediaField = ({ field, autoFocus }: { field: EntityField; autoFocus
 			deleteUrl = deleteRes.data.getDeleteUrl;
 			if (!deleteUrl) {
 				console.error('Delete URL is not available');
-				toast.error('Unable to get delete URL, please try again later.');
+				notify.error('Unable to get delete URL, please try again later.');
 				return;
 			}
 		}
@@ -135,7 +134,7 @@ export const MediaField = ({ field, autoFocus }: { field: EntityField; autoFocus
 		const deleteUrl = res.data.getDeleteUrl;
 		if (!deleteUrl) {
 			console.error('Delete URL is not available');
-			toast.error('Unable to delete file, please try again later.');
+			notify.error('Unable to delete file, please try again later.');
 			return;
 		}
 
@@ -148,7 +147,7 @@ export const MediaField = ({ field, autoFocus }: { field: EntityField; autoFocus
 			{media ? (
 				<>
 					<div className={styles.row}>
-						<Button type="button" onClick={handleOnDelete}>
+						<Button type="button" onClick={() => void handleOnDelete()}>
 							Delete
 						</Button>
 						<input className={styles.fileInput} type="file" onChange={handleFileInputChange} />

@@ -1,9 +1,6 @@
-import {
-	Arrow,
-	Button,
-	Spacer,
-	WelcomePage as WelcomePageLayout,
-} from '@exogee/graphweaver-admin-ui-components';
+import { Space } from '@mantine/core';
+import { Button } from '@exogee/graphweaver-ui';
+import { Arrow, WelcomePage as WelcomePageLayout } from '@exogee/graphweaver-admin-ui-components';
 import { PrismLight as SyntaxHighlighter } from 'react-syntax-highlighter';
 import ts from 'react-syntax-highlighter/dist/esm/languages/prism/typescript';
 import theme from 'react-syntax-highlighter/dist/esm/styles/prism/coldark-dark';
@@ -14,17 +11,17 @@ SyntaxHighlighter.registerLanguage('typescript', ts);
 
 export const WelcomePage = () => (
 	<WelcomePageLayout skipPath="/Submission">
-		<Spacer height={30} />
+		<Space h={30} />
 		<h2 className={styles.heading}>S3 Storage Example</h2>
-		<Spacer height={30} />
+		<Space h={30} />
 		<p>This example shows how to store media in AWS S3 with Graphweaver.</p>
-		<Spacer height={20} />
+		<Space h={20} />
 		<p>
 			Graphweaver supports adding media fields to your entities. This allows you to store images,
 			videos, etc. The media in these fields is uploaded to S3 via a signed URL, and the resulting
 			location is passed to the backend in a mutation.
 		</p>
-		<Spacer height={10} />
+		<Space h={10} />
 		<p> The underlying storage in the database is in PostgreSQL in a JSON field:</p>
 		<SyntaxHighlighter
 			language="typescript"
@@ -47,7 +44,7 @@ export class Submission {
 			We need a storage provider which tells the backend what credentials we want to use, what
 			bucket to put the files in, etc:
 		</p>
-		<Spacer height={10} />
+		<Space h={10} />
 		<SyntaxHighlighter
 			language="typescript"
 			style={theme}
@@ -84,7 +81,7 @@ export class Submission {
 			This creates a query that will generate a signed URL, and a mutation to accept the result once
 			S3 has accepted the file upload from the client. Ready to have a look?
 		</p>
-		<Spacer height={10} />
+		<Space h={10} />
 		<p>
 			If you're stuck,{' '}
 			<a
@@ -96,7 +93,7 @@ export class Submission {
 			</a>{' '}
 			We're here to help!
 		</p>
-		<Spacer height={30} />
+		<Space h={30} />
 		<Button className={styles.button} href="/Submission">
 			Get started! <Arrow className={styles.arrow} />
 		</Button>

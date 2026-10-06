@@ -1,0 +1,31 @@
+{
+	"name": "@exogee/graphweaver-ui-standalone-fixture",
+	"version": "0.0.0",
+	"private": true,
+	"description": "Proves @exogee/graphweaver-ui works in a plain React app with no Graphweaver context.",
+	"type": "module",
+	"scripts": {
+		"build": "vite build",
+		"preview": "vite preview --port 4174 --strictPort",
+		"test:standalone": "vite build && playwright test",
+		"test:tsc": "tsc --noEmit"
+	},
+	"dependencies": {
+		"@exogee/graphweaver-ui": "workspace:*",
+		"@mantine/core": "9.7.0",
+		"@mantine/dates": "9.7.0",
+		"@mantine/hooks": "9.7.0",
+		"@mantine/notifications": "9.7.0",
+		"dayjs": "1.11.23",
+		"react": "19.3.0",
+		"react-dom": "19.3.0"
+	},
+	"devDependencies": {
+		"@playwright/test": "1.59.1",
+		"@types/react": "19.3.0",
+		"@types/react-dom": "19.3.0",
+		"@vitejs/plugin-react": "6.1.1",
+		"typescript": "7.0.2",
+		"vite": "8.3.0"
+	}
+}

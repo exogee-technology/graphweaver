@@ -12,12 +12,12 @@ test('should allow a successful api key creation', async ({ page }) => {
 	await page.getByRole('button', { name: 'Login' }).click();
 
 	// Close the welcome page
-	await page.getByRole('button', { name: 'Get started!' }).click();
+	await page.getByRole('link', { name: 'Get started!' }).click();
 
 	// navigate to the grid page
 	await page.getByRole('link', { name: 'mikro-orm-my-sql' }).click();
 	await page.getByRole('link', { name: 'ApiKey' }).click();
-	await page.getByRole('button', { name: 'Create New ApiKey' }).click();
+	await page.getByRole('link', { name: 'Create New ApiKey' }).click();
 
 	// wait for animation to complete
 	await page.waitForTimeout(1000);
@@ -36,7 +36,9 @@ test('should allow a successful api key creation', async ({ page }) => {
 	if (!apiKey) throw new Error('API key not able to be read from the input.');
 
 	await page.getByTestId('detail-panel-field-roles').getByRole('combobox').click();
-	await page.getByTestId('combo-option-LIGHT_SIDE').click();
+	await page.getByRole('option', { name: 'LIGHT_SIDE', exact: true }).click();
+	// Multi selects stay open for more choices, so close the list before saving.
+	await page.keyboard.press('Escape');
 
 	await page.getByRole('button', { name: 'Save' }).click();
 

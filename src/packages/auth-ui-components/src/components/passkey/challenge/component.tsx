@@ -1,12 +1,8 @@
 import { useCallback, useState, Dispatch } from 'react';
 import { useMutation } from '@apollo/client';
-import {
-	Alert,
-	Button,
-	GraphweaverLogo,
-	localStorageAuthKey,
-	Spinner,
-} from '@exogee/graphweaver-admin-ui-components';
+import { Alert, Center, Loader } from '@mantine/core';
+import { Button } from '@exogee/graphweaver-ui';
+import { GraphweaverLogo, localStorageAuthKey } from '@exogee/graphweaver-admin-ui-components';
 import { startRegistration, startAuthentication } from '@simplewebauthn/browser';
 import {
 	PublicKeyCredentialCreationOptionsJSON,
@@ -80,7 +76,12 @@ const RegisterButton = ({
 	}, [generateRegistrationOptions, verifyRegistrationResponse, setError]);
 
 	if (autoConnect) return null;
-	if (!autoConnect && loading) return <Spinner />;
+	if (!autoConnect && loading)
+		return (
+			<Center p="xl">
+				<Loader />
+			</Center>
+		);
 	return (
 		<Formik<Form> initialValues={{ code: '' }} onSubmit={handleOnRegister}>
 			{({ isSubmitting }) => (
@@ -145,7 +146,12 @@ const AuthenticateButton = ({
 	}, [generateAuthenticationOptions, verifyAuthenticationResponse, setError]);
 
 	if (!autoConnect) return null;
-	if (autoConnect && loading) return <Spinner />;
+	if (autoConnect && loading)
+		return (
+			<Center p="xl">
+				<Loader />
+			</Center>
+		);
 	return (
 		<Formik<Form> initialValues={{ code: '' }} onSubmit={handleOnAuthenticate}>
 			{({ isSubmitting }) => (
@@ -179,7 +185,7 @@ export const PasskeyChallenge = () => {
 				setAutoConnect={setAutoConnect}
 			/>
 			<AuthenticateButton setError={setError} autoConnect={autoConnect} />
-			{!!error && <Alert>{error.message}</Alert>}
+			{!!error && <Alert color="red">{error.message}</Alert>}
 		</div>
 	);
 };

@@ -1,5 +1,6 @@
-import { Filter, ComboBox, SelectMode, SelectOption } from '..';
-import { toSelectOption } from './utils';
+import { Select } from '@mantine/core';
+
+import { Filter } from '..';
 
 export interface BooleanFilterProps {
 	fieldName: string;
@@ -8,23 +9,16 @@ export interface BooleanFilterProps {
 	filter?: Filter;
 }
 
-const options = [toSelectOption(true), toSelectOption(false)];
-
-export const BooleanFilter = ({ fieldName, onChange, filter }: BooleanFilterProps) => {
-	const handleOnChange = (options: SelectOption[]) => {
-		const hasSelectedOptions = (options ?? [])?.length > 0;
-		onChange?.(fieldName, hasSelectedOptions ? { [fieldName]: Boolean(options?.[0]?.value) } : {});
-	};
-
-	return (
-		<ComboBox
-			key={fieldName}
-			options={options}
-			value={filter?.[fieldName] !== undefined ? [toSelectOption(filter[fieldName])] : []}
-			placeholder={fieldName}
-			onChange={handleOnChange}
-			mode={SelectMode.SINGLE}
-			data-testid={`${fieldName}-filter`}
-		/>
-	);
-};
+export const BooleanFilter = ({ fieldName, onChange, filter }: BooleanFilterProps) => (
+	<Select
+		key={fieldName}
+		data={['true', 'false']}
+		value={filter?.[fieldName] !== undefined ? String(filter[fieldName]) : null}
+		placeholder={fieldName}
+		onChange={(selected) =>
+			onChange?.(fieldName, selected === null ? {} : { [fieldName]: selected === 'true' })
+		}
+		clearable
+		wrapperProps={{ 'data-testid': `${fieldName}-filter` }}
+	/>
+);

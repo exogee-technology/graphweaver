@@ -31,6 +31,12 @@
 	"dependencies": {
 		"@apollo/client": "3.13.5",
 		"@exogee/graphweaver-admin-ui-components": "workspace:*",
+		"@exogee/graphweaver-ui": "workspace:*",
+		"@mantine/core": "9.7.0",
+		"@mantine/dates": "9.7.0",
+		"@mantine/hooks": "9.7.0",
+		"@mantine/notifications": "9.7.0",
+		"dayjs": "1.11.23",
 		"formik": "2.4.9",
 		"react": "19.3.0",
 		"react-dom": "19.3.0",

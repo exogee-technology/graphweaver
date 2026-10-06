@@ -2,7 +2,9 @@ import { useState } from 'react';
 import { useLocation, useSearchParams } from 'wouter';
 import { Form, Formik, FormikHelpers } from 'formik';
 import { useMutation } from '@apollo/client';
-import { GraphweaverLogo, Alert, Button } from '@exogee/graphweaver-admin-ui-components';
+import { Alert } from '@mantine/core';
+import { Button } from '@exogee/graphweaver-ui';
+import { GraphweaverLogo } from '@exogee/graphweaver-admin-ui-components';
 
 import styles from './styles.module.css';
 
@@ -59,7 +61,7 @@ export const ResetPassword = () => {
 					<GraphweaverLogo width="52" className={styles.logo} />
 					<div className={styles.titleContainer}>Please enter your new password</div>
 
-					{!!error && <Alert>{error.message}</Alert>}
+					{!!error && <Alert color="red">{error.message}</Alert>}
 
 					<div className={styles.inputContainer}>
 						<PasswordComponent autofocus />

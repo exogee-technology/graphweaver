@@ -1,13 +1,9 @@
 import { useCallback, useState } from 'react';
 import { useSearchParams, useLocation } from 'wouter';
 import { useMutation, useQuery } from '@apollo/client';
-import {
-	GraphweaverLogo,
-	Alert,
-	localStorageAuthKey,
-	Button,
-	Spinner,
-} from '@exogee/graphweaver-admin-ui-components';
+import { Alert, Center, Loader } from '@mantine/core';
+import { Button } from '@exogee/graphweaver-ui';
+import { GraphweaverLogo, localStorageAuthKey } from '@exogee/graphweaver-admin-ui-components';
 import { Form, Formik } from 'formik';
 import { Config, DAppProvider, Mainnet, useEthers } from '@usedapp/core';
 import { ethers, getDefaultProvider } from 'ethers';
@@ -61,7 +57,12 @@ const ConnectButton = () => {
 	if (walletConnected) return null;
 	else
 		return (
-			<Button type="submit" onClick={handleOnActivate} disabled={loading} loading={loading}>
+			<Button
+				type="submit"
+				onClick={() => void handleOnActivate()}
+				disabled={loading}
+				loading={loading}
+			>
 				Connect Wallet
 			</Button>
 		);
@@ -120,7 +121,7 @@ const VerifyButton = () => {
 							Verify
 						</Button>
 					</div>
-					{!!error && <Alert>{error.message}</Alert>}
+					{!!error && <Alert color="red">{error.message}</Alert>}
 				</Form>
 			)}
 		</Formik>
@@ -136,7 +137,12 @@ const ConnectAndVerifyButtons = () => {
 		skip: walletConnected,
 	});
 
-	if (!walletConnected && (!data?.canEnrolWallet || loading)) return <Spinner />;
+	if (!walletConnected && (!data?.canEnrolWallet || loading))
+		return (
+			<Center p="xl">
+				<Loader />
+			</Center>
+		);
 
 	return (
 		<>

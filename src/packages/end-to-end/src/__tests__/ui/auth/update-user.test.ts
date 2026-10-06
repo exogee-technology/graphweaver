@@ -10,7 +10,7 @@ test('should allow an admin to update a user', async ({ page }) => {
 	await page.getByPlaceholder('Password').press('Enter');
 
 	// Close the welcome page
-	await page.getByRole('button', { name: 'Get started!' }).click();
+	await page.getByRole('link', { name: 'Get started!' }).click();
 
 	await page.getByRole('link', { name: 'mikro-orm-my-sql' }).click();
 	await page.getByRole('link', { name: 'Credential' }).click();
@@ -33,7 +33,7 @@ test('should deny updating when a user has read only permission', async ({ page 
 	await page.getByPlaceholder('Password').press('Enter');
 
 	// Close the welcome page
-	await page.getByRole('button', { name: 'Get started!' }).click();
+	await page.getByRole('link', { name: 'Get started!' }).click();
 
 	await page.getByRole('link', { name: 'mikro-orm-my-sql' }).click();
 	await page.getByRole('link', { name: 'Credential' }).click();
@@ -59,7 +59,7 @@ test('should deny a non-admin to update another user', async ({ page }) => {
 	await page.getByPlaceholder('Password').press('Enter');
 
 	// Close the welcome page
-	await page.getByRole('button', { name: 'Get started!' }).click();
+	await page.getByRole('link', { name: 'Get started!' }).click();
 
 	await page.getByRole('link', { name: 'mikro-orm-my-sql' }).click();
 	// Load another user's page

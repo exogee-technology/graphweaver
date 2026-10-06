@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
+import { Button } from '@exogee/graphweaver-ui';
 import {
-	Button,
 	localStorageAuthKey,
 	localStorageRefreshTokenKey,
 } from '@exogee/graphweaver-admin-ui-components';
@@ -77,7 +77,9 @@ const MicrosoftEntraInner = () => {
 	return (
 		<div>
 			{error && <div>{error.message}</div>}
-			<Button onClick={() => login(InteractionType.Redirect, { scopes, prompt: 'select_account' })}>
+			<Button
+				onClick={() => void login(InteractionType.Redirect, { scopes, prompt: 'select_account' })}
+			>
 				Login
 			</Button>
 		</div>

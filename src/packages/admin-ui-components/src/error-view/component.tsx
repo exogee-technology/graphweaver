@@ -1,8 +1,8 @@
-import { Link } from 'wouter';
+import { Space } from '@mantine/core';
+import { Button } from '@exogee/graphweaver-ui';
+
 import { RequestIcon } from '../assets/request';
 import styles from './styles.module.css';
-import { Spacer } from '../spacer';
-import { Button } from '../button';
 
 export const ErrorView = ({ message }: { message: string }) => {
 	return (
@@ -10,10 +10,8 @@ export const ErrorView = ({ message }: { message: string }) => {
 			<RequestIcon />
 			<h2 className={styles.title}>Request Error</h2>
 			<span className={styles.text}>{message}</span>
-			<Link to="/">
-				<Button>Return to home</Button>
-			</Link>
-			<Spacer height={80} />
+			<Button href="/">Return to home</Button>
+			<Space h={80} />
 		</div>
 	);
 };

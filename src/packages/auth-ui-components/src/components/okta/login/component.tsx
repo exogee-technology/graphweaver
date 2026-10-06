@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
+import { Button } from '@exogee/graphweaver-ui';
 import {
-	Button,
 	localStorageAuthKey,
 	localStorageRefreshTokenKey,
 } from '@exogee/graphweaver-admin-ui-components';
@@ -45,8 +45,7 @@ export const Okta = () => {
 			const accessToken = (await okta.tokenManager.get('accessToken')) as AccessToken | undefined;
 			const idToken = (await okta.tokenManager.get('idToken')) as IDToken | undefined;
 			const refreshToken = (await okta.tokenManager.get('refreshToken')) as
-				| RefreshToken
-				| undefined;
+				RefreshToken | undefined;
 
 			// If we have a refresh token in the token manager, store it for transparent refresh
 			if (refreshToken?.refreshToken) {
@@ -93,7 +92,7 @@ export const Okta = () => {
 			 * This button is here as a failsafe. If the component is rendered, then the user can click the button to request a login.
 			 * It should never actually appear in this implementation.
 			 */}
-			<Button onClick={handleLogin}>Login</Button>
+			<Button onClick={() => void handleLogin()}>Login</Button>
 		</div>
 	);
 };

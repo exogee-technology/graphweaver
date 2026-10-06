@@ -1,14 +1,6 @@
 import { useApolloClient } from '@apollo/client';
-import {
-	ComboBox,
-	DataFetchOptions,
-	Filter,
-	SelectMode,
-	SelectOption,
-	useSchema,
-	substringFilterForFields,
-	toSelectOption,
-} from '..';
+import { ComboBox, type ComboBoxOption, type LoadOptions } from '@exogee/graphweaver-ui';
+import { Filter, useSchema, substringFilterForFields, toSelectOption } from '..';
 import { getFilterOptionsQuery } from '../documents/filters';
 import { useCallback } from 'react';
 
@@ -34,7 +26,7 @@ export const DropdownTextFilter = ({
 	const currentFilterValue = (filter?.[`${fieldName}_in`] as string[]) ?? [];
 
 	const handleOnChange = useCallback(
-		(options?: SelectOption[]) => {
+		(options?: ComboBoxOption<unknown>[]) => {
 			const hasSelectedOptions = (options ?? [])?.length > 0;
 			onChange?.(
 				fieldName,
@@ -44,8 +36,8 @@ export const DropdownTextFilter = ({
 		[fieldName, onChange]
 	);
 
-	const dataFetcher = useCallback(
-		async ({ page, searchTerm }: DataFetchOptions) => {
+	const loadOptions = useCallback<LoadOptions<unknown>>(
+		async ({ page, search }) => {
 			if (!field) {
 				console.warn(`Field '${fieldName}' not found in entity '${entity}', skipping data fetch.`);
 				return [];
@@ -53,7 +45,7 @@ export const DropdownTextFilter = ({
 
 			const query = getFilterOptionsQuery(entityType, fieldName);
 			const orderByForQuery = { [fieldName]: 'ASC' };
-			const searchFilter = searchTerm ? substringFilterForFields([field], searchTerm) : undefined;
+			const searchFilter = search ? substringFilterForFields([field], search) : undefined;
 
 			if (!query) {
 				console.warn(
@@ -75,7 +67,7 @@ export const DropdownTextFilter = ({
 			});
 
 			return data.result.map((item: any) => ({
-				label: item[fieldName] || 'notfound',
+				label: item[fieldName] ? String(item[fieldName]) : 'notfound',
 				value: item[fieldName],
 			}));
 		},
@@ -87,13 +79,13 @@ export const DropdownTextFilter = ({
 	return (
 		<ComboBox
 			key={fieldName}
+			multiple
 			value={currentFilterValue.map(toSelectOption)}
 			placeholder={fieldName}
 			onChange={handleOnChange}
-			allowFreeTyping={!!field.filter?.options?.substringMatch}
-			mode={SelectMode.MULTI}
+			searchable={!!field.filter?.options?.substringMatch}
 			data-testid={`${fieldName}-filter`}
-			dataFetcher={dataFetcher}
+			loadOptions={loadOptions}
 		/>
 	);
 };

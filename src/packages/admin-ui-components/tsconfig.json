@@ -13,5 +13,5 @@
 	},
 	"include": ["./src", "./@types"],
 	"exclude": ["src/**/*.test.ts"],
-	"references": [{ "path": "../apollo-client" }]
+	"references": [{ "path": "../apollo-client" }, { "path": "../ui" }]
 }

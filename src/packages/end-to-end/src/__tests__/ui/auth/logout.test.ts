@@ -11,7 +11,7 @@ test('should allow a successful logout', async ({ page }) => {
 	await page.getByRole('button', { name: 'Login' }).click();
 
 	// Close the welcome page
-	await page.getByRole('button', { name: 'Get started!' }).click();
+	await page.getByRole('link', { name: 'Get started!' }).click();
 
 	await expect(page.getByRole('button', { name: 'Sign Out' })).toBeVisible();
 	await page.getByRole('button', { name: 'Sign Out' }).click();

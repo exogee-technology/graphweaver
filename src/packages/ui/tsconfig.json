@@ -1,0 +1,15 @@
+{
+	"extends": "../../tsconfig.json",
+	"compilerOptions": {
+		"target": "ESNext",
+		"lib": ["DOM", "DOM.Iterable", "ESNext"],
+		"module": "ESNext",
+		"moduleResolution": "bundler",
+		"jsx": "react-jsx",
+		"outDir": "./lib",
+		"rootDir": "./src",
+		"types": ["vite/client"]
+	},
+	"include": ["./src", "./@types"],
+	"exclude": ["src/**/*.test.ts", "src/**/*.stories.tsx"]
+}

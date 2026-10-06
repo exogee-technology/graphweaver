@@ -29,6 +29,8 @@
 		"@exogee/graphweaver-admin-ui-components": "workspace:*",
 		"@exogee/graphweaver-aws": "workspace:*",
 		"@exogee/graphweaver-server": "workspace:*",
+		"@exogee/graphweaver-ui": "workspace:*",
+		"@mantine/core": "9.7.0",
 		"dotenv": "17.2.3",
 		"graphql": "16.12.0",
 		"react": "19.3.0"

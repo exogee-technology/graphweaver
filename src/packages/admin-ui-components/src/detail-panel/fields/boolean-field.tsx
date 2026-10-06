@@ -1,7 +1,16 @@
+import { Select } from '@mantine/core';
 import { Field, FieldProps } from 'formik';
+
 import { useDataTransform } from '..';
-import { ComboBox, SelectMode, SelectOption } from '../../combo-box';
 import { EntityField } from '../../utils';
+
+// The form keeps the selection as `[{ value }]`, matching the other select-based fields.
+type BooleanFormValue = boolean | { value: boolean }[] | null | undefined;
+
+const toSelectValue = (value: BooleanFormValue) => {
+	const selected = Array.isArray(value) ? value[0]?.value : value;
+	return typeof selected === 'boolean' ? String(selected) : null;
+};
 
 export const BooleanField = ({
 	field,
@@ -24,16 +33,16 @@ export const BooleanField = ({
 	return (
 		<Field name={field.name}>
 			{({ field, form }: FieldProps) => (
-				<ComboBox
-					options={[
-						{ value: true, label: 'true' },
-						{ value: false, label: 'false' },
-					]}
-					value={field.value}
-					onChange={(selected: SelectOption[]) => {
-						void form.setFieldValue(field.name, selected);
+				<Select
+					data={['true', 'false']}
+					value={toSelectValue(field.value)}
+					onChange={(selected) => {
+						void form.setFieldValue(
+							field.name,
+							selected === null ? [] : [{ value: selected === 'true' }]
+						);
 					}}
-					mode={SelectMode.SINGLE}
+					clearable
 					disabled={disabled}
 					autoFocus={autoFocus}
 				/>

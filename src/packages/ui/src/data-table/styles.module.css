@@ -1,0 +1,46 @@
+@layer graphweaver {
+	.container {
+		height: 100%;
+		overflow: auto;
+		border: 1px solid var(--gw-border-color);
+		border-radius: var(--mantine-radius-lg);
+		background-color: var(--gw-surface-color);
+	}
+
+	.header {
+		display: flex;
+		align-items: center;
+		gap: var(--mantine-spacing-xs);
+		white-space: nowrap;
+	}
+
+	.sortable {
+		cursor: pointer;
+		user-select: none;
+	}
+
+	.sortArrow {
+		transition: transform 150ms ease;
+	}
+
+	.ascending {
+		transform: rotate(180deg);
+	}
+
+	.clickable {
+		cursor: pointer;
+	}
+
+	/* Keep rows a consistent height; long values are truncated rather than wrapping. */
+	.cell {
+		max-width: 300px;
+		height: 48px;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.footer {
+		height: 40px;
+	}
+}

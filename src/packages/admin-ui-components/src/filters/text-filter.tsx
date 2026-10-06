@@ -1,4 +1,6 @@
-import { Filter, Input } from '..';
+import { TextInput } from '@mantine/core';
+
+import { Filter } from '..';
 
 export interface TextFilterProps {
 	fieldName: string;
@@ -25,15 +27,14 @@ export const TextFilter = ({
 	if (substringMatch) value = value.slice(1, -1);
 
 	return (
-		<Input
+		<TextInput
 			key={fieldName}
-			inputMode="text"
-			fieldName={fieldName}
 			placeholder={fieldName}
 			value={value}
-			onChange={(fieldName: string, newValue?: string) => {
+			onChange={(event) => {
+				let newValue = event.currentTarget.value;
 				// In either case we'll use ilike so we should escape any literal % characters
-				if (caseInsensitive || substringMatch) newValue = newValue?.replaceAll('%', '\\%');
+				if (caseInsensitive || substringMatch) newValue = newValue.replaceAll('%', '\\%');
 				if (substringMatch && newValue) newValue = `%${newValue}%`;
 
 				onChange?.(fieldName, newValue ? { [filterKey]: newValue } : {});

@@ -1,17 +1,14 @@
 import { QueryOptions } from '@apollo/client';
 import { Row } from '@tanstack/react-table';
 import { useEffect, useRef, useState } from 'react';
-import toast from 'react-hot-toast';
 import { csvExportOverrides } from 'virtual:graphweaver-admin-ui-csv-export-overrides';
+import { Loader, Stack, Text } from '@mantine/core';
+import { Button, Modal, notify } from '@exogee/graphweaver-ui';
 
 import { apolloClient } from '../apollo';
-import { Button } from '../button';
-import { Modal } from '../modal';
-import { Spinner } from '../spinner';
 import { exportToCSV, Filter, SortEntity, useSchema, useSelectedEntity } from '../utils';
 
 import { defaultQuery } from './graphql';
-import styles from './styles.module.css';
 
 const DEFAULT_EXPORT_PAGE_SIZE = 200;
 
@@ -91,7 +88,7 @@ export const ExportModal = <TData extends object>({
 			exportToCSV(selectedEntity, allResults, entityByType);
 		} catch (error) {
 			console.error(error);
-			toast.error(String(error), { duration: 5000 });
+			notify.error(String(error));
 		} finally {
 			closeModal();
 		}
@@ -103,32 +100,34 @@ export const ExportModal = <TData extends object>({
 
 	return (
 		<Modal
-			hideCloseX
-			isOpen
-			className={styles.exportContainer}
+			opened
+			onClose={() => {}}
+			withCloseButton={false}
+			closeOnClickOutside={false}
+			closeOnEscape={false}
 			title={`Export ${selectedEntity.name} to CSV`}
-			modalContent={
-				<div className={styles.contentContainer}>
-					<p>
-						Processing page {displayPageNumber}{' '}
-						{displayTotalPages &&
-							`of ${displayTotalPages} page${displayTotalPages !== 1 ? 's' : ''}`}
-					</p>
-					<p>&#40;Fetching {pageSize} records per page&#41;</p>
-					<Spinner />
-					<div className={styles.buttonContainer}>
-						<Button
-							type="reset"
-							onClick={() => {
-								abortRef.current = true;
-								closeModal();
-							}}
-						>
-							Cancel
-						</Button>
-					</div>
-				</div>
+			footer={
+				<Button
+					variant="default"
+					onClick={() => {
+						abortRef.current = true;
+						closeModal();
+					}}
+				>
+					Cancel
+				</Button>
 			}
-		/>
+		>
+			<Stack align="center">
+				<Text>
+					Processing page {displayPageNumber}{' '}
+					{displayTotalPages && `of ${displayTotalPages} page${displayTotalPages !== 1 ? 's' : ''}`}
+				</Text>
+				<Text c="dimmed" size="sm">
+					(Fetching {pageSize} records per page)
+				</Text>
+				<Loader data-testid="spinner" />
+			</Stack>
+		</Modal>
 	);
 };
