@@ -44,7 +44,7 @@
 		"lib"
 	],
 	"dependencies": {
-		"@apollo/client": "3.14.1",
+		"@apollo/client": "4.3.1",
 		"@exogee/graphweaver-apollo-client": "workspace:*",
 		"@exogee/graphweaver-ui": "workspace:*",
 		"@graphiql/toolkit": "0.12.1",
