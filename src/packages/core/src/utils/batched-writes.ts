@@ -13,9 +13,10 @@ import {
 	isSerializableGraphQLEntityClass,
 	isTransformableGraphQLEntityClass,
 } from '..';
+import { HookManager, hookManagerMap, HookRegister } from '../hook-manager';
 import { EntityMetadata, graphweaverMetadata, isEntityMetadata } from '../metadata';
 import { getFieldTypeWithMetadata } from '../schema-builder';
-import { BaseContext, Filter, GraphQLResolveInfo } from '../types';
+import { BaseContext, CreateOrUpdateHookParams, Filter, GraphQLResolveInfo } from '../types';
 
 import { getGraphweaverMutationType } from './resolver.utils';
 
@@ -349,6 +350,73 @@ export const generateOperationBatches = async <G = unknown, D = unknown>(
 		nodes,
 		batches,
 		returnOrder: rootReturnOrder,
+		rootOperationId,
+	};
+};
+
+type Operation<G> = {
+	nodeId: string;
+	type: 'create' | 'update';
+	processing: OperationProcess<G>[];
+};
+
+/**
+ * A nested create or update whose before hooks have run, waiting for its after hooks
+ */
+type NestedWrite<G> = {
+	hookManager: HookManager<G>;
+	afterHook: HookRegister.AFTER_CREATE | HookRegister.AFTER_UPDATE;
+	operations: Operation<G>[];
+	params: CreateOrUpdateHookParams<G>;
+};
+
+/**
+ * Runs an entity's before create or update hooks on the items being written to it through
+ * another entity's mutation, such as the tracks in `createAlbum(input: { tracks: [...] })`.
+ * Whatever the hooks return replaces the items to be written.
+ *
+ * @param meta - Metadata for the nested entity
+ * @param beforeHook - BEFORE_CREATE or BEFORE_UPDATE
+ * @param operations - The nested entity's operations of that type
+ * @param nodes - Map of nodes to operate on
+ * @param context - The request's context
+ * @returns What the after hooks need, or undefined when there's nothing to run
+ */
+const runNestedBeforeHooks = async <G = unknown, D = unknown>(
+	meta: EntityMetadata<G, D>,
+	beforeHook: HookRegister.BEFORE_CREATE | HookRegister.BEFORE_UPDATE,
+	operations: Operation<G>[],
+	nodes: Map<string, Partial<G>>,
+	context: BaseContext
+): Promise<NestedWrite<G> | undefined> => {
+	const hookManager = hookManagerMap.get(meta.name) as HookManager<G> | undefined;
+	if (!hookManager || operations.length === 0) return undefined;
+
+	const params = await hookManager.runHooks<CreateOrUpdateHookParams<G>>(beforeHook, {
+		args: { items: operations.map(({ nodeId }) => nodes.get(nodeId)!) },
+		context,
+		transactional: !!meta.provider?.withTransaction,
+	});
+
+	const items = params.args?.items;
+	if (items?.length !== operations.length) {
+		throw new Error(
+			`${beforeHook} hooks on ${meta.name} must return one item for each nested item they are given.`
+		);
+	}
+
+	// Copy each item, as the write merges its result into the node, and the after hooks should
+	// see the items as they were written, the same as they do for the root entity.
+	operations.forEach(({ nodeId }, index) => nodes.set(nodeId, { ...items[index] }));
+
+	return {
+		hookManager,
+		afterHook:
+			beforeHook === HookRegister.BEFORE_CREATE
+				? HookRegister.AFTER_CREATE
+				: HookRegister.AFTER_UPDATE,
+		operations,
+		params,
 	};
 };
 
@@ -359,6 +427,8 @@ export const generateOperationBatches = async <G = unknown, D = unknown>(
  * @param tasks - Map of tasks to execute
  * @param nodes - Map of nodes to operate on
  * @param returnOrder - The order to return results
+ * @param hookOptions - The request's context, and the root entity's task. Every other task is a
+ * nested write, whose entity's hooks are run here. The root entity's hooks are run by its resolver.
  * @returns The result of the operations
  */
 export const runBatchedWrites = async <G = unknown, D = unknown>(
@@ -375,11 +445,13 @@ export const runBatchedWrites = async <G = unknown, D = unknown>(
 		}
 	>,
 	nodes: Map<string, Partial<G>>,
-	returnOrder: string[]
+	returnOrder: string[],
+	hookOptions?: { context: BaseContext; rootOperationId: string }
 ): Promise<Partial<G | null>[] | (G & object) | null | undefined> => {
 	const results: Map<string, (G & (object | undefined)) | null> = new Map();
 	for (const batch of batches) {
 		const promises: Promise<any>[] = [];
+		const nestedWrites: NestedWrite<G>[] = [];
 		for (const nodeId of batch) {
 			const { meta, operations } = tasks.get(nodeId)!;
 			const creates = operations.filter((operation) => operation.type === 'create');
@@ -390,6 +462,23 @@ export const runBatchedWrites = async <G = unknown, D = unknown>(
 				for (const process of processing.filter((process) => process.type === 'pre')) {
 					const { fetch } = process;
 					fetch();
+				}
+			}
+
+			// Run the nested entity's before hooks, now that its foreign keys are filled in
+			if (hookOptions && nodeId !== hookOptions.rootOperationId) {
+				for (const [beforeHook, nestedOperations] of [
+					[HookRegister.BEFORE_CREATE, creates],
+					[HookRegister.BEFORE_UPDATE, updates],
+				] as const) {
+					const nestedWrite = await runNestedBeforeHooks(
+						meta,
+						beforeHook,
+						nestedOperations,
+						nodes,
+						hookOptions.context
+					);
+					if (nestedWrite) nestedWrites.push(nestedWrite);
 				}
 			}
 
@@ -488,6 +577,14 @@ export const runBatchedWrites = async <G = unknown, D = unknown>(
 
 		// Use Promise.all here instead of allSettled to ensure errors propagate up
 		await Promise.all(promises);
+
+		// Run the after hooks for the nested writes in this batch
+		for (const { hookManager, afterHook, operations, params } of nestedWrites) {
+			await hookManager.runHooks<CreateOrUpdateHookParams<G>>(afterHook, {
+				...params,
+				entities: operations.map(({ nodeId }) => results.get(nodeId) ?? null),
+			});
+		}
 	}
 
 	return returnOrder
