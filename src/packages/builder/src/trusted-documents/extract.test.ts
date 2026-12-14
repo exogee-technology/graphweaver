@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { buildSchema, parse as parseDocument } from 'graphql';
 
 import { buildTrustedDocuments, hashDocument, TrustedDocumentError } from './extract';
@@ -169,6 +169,56 @@ describe('buildTrustedDocuments', () => {
 			const documents = buildTrustedDocuments([doc('query A { whatever { id } }')]);
 
 			expect(documents).toHaveLength(1);
+		});
+	});
+
+	describe('skipping documents the schema rejects', () => {
+		let warn: ReturnType<typeof vi.spyOn>;
+
+		beforeEach(() => {
+			warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+		});
+
+		afterEach(() => {
+			warn.mockRestore();
+		});
+
+		it('drops them instead of failing, keeping the rest', () => {
+			const documents = buildTrustedDocuments(
+				[doc('query A { tasks { id } }'), doc('query B { users { id } }')],
+				schema,
+				{ onInvalid: 'skip' }
+			);
+
+			expect(documents.map((d) => d.operationName)).toEqual(['A']);
+		});
+
+		it('says nothing when a root field is missing, as for a feature this API does not have', () => {
+			buildTrustedDocuments([doc('mutation sendMagicLink { sendMagicLink }')], schema, {
+				onInvalid: 'skip',
+			});
+
+			expect(warn).not.toHaveBeenCalled();
+		});
+
+		it('warns when every root field exists but the document is still wrong', () => {
+			buildTrustedDocuments([doc('query A { tasks { id missing } }', 'pages/a.js')], schema, {
+				onInvalid: 'skip',
+			});
+
+			expect(warn).toHaveBeenCalledOnce();
+			expect(warn.mock.calls[0][0]).toContain('pages/a.js: "A" doesn\'t match the schema');
+			expect(warn.mock.calls[0][0]).toContain('Cannot query field "missing" on type "Task"');
+		});
+
+		it('does not warn about generated documents, which are a superset by design', () => {
+			buildTrustedDocuments(
+				[{ ...doc('query A { tasks { id missing } }'), generated: true }],
+				schema,
+				{ onInvalid: 'skip' }
+			);
+
+			expect(warn).not.toHaveBeenCalled();
 		});
 	});
 });

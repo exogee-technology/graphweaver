@@ -7,7 +7,7 @@ export const VERIFY_REGISTRATION_RESPONSE: DocumentNode = gql`
 `;
 
 export const GENERATE_REGISTRATION_OPTIONS: DocumentNode = gql`
-	mutation {
+	mutation passkeyGenerateRegistrationOptions {
 		passkeyGenerateRegistrationOptions
 	}
 `;
@@ -23,7 +23,7 @@ export const VERIFY_AUTHENTICATION_RESPONSE: DocumentNode = gql`
 `;
 
 export const GENERATE_AUTHENTICATION_OPTIONS: DocumentNode = gql`
-	mutation {
+	mutation passkeyGenerateAuthenticationOptions {
 		passkeyGenerateAuthenticationOptions
 	}
 `;

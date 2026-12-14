@@ -5,6 +5,7 @@ import {
 	GraphQLSchema,
 	Kind,
 	OperationDefinitionNode,
+	OperationTypeNode,
 	print,
 	validate,
 	visit,
@@ -46,6 +47,13 @@ export type TrustedDocument = TrustedDocumentVariant & {
 export type ExtractedDocument = {
 	document: DocumentNode;
 	source: string;
+
+	/**
+	 * Built by enumerating what the Admin UI could send, rather than written out by someone. Those
+	 * are expected not to match the schema now and then, so it isn't worth a warning when they
+	 * don't.
+	 */
+	generated?: boolean;
 };
 
 export class TrustedDocumentError extends Error {}
@@ -97,6 +105,25 @@ const fragmentsFor = (
 };
 
 /**
+ * Whether every field the operation selects at its root exists in the schema. When one doesn't,
+ * the operation belongs to something this API doesn't have - a sign-in method that isn't set up,
+ * say - rather than being a mistake.
+ */
+const rootFieldsExist = (schema: GraphQLSchema, operation: OperationDefinitionNode) => {
+	const rootType = schema.getRootType(operation.operation as OperationTypeNode);
+	if (!rootType) return false;
+
+	const fields = rootType.getFields();
+
+	return operation.selectionSet.selections.every(
+		(selection) =>
+			selection.kind !== Kind.FIELD ||
+			selection.name.value === '__typename' ||
+			Boolean(fields[selection.name.value])
+	);
+};
+
+/**
  * Turn loaded documents into trusted documents: one entry per operation, each carrying the
  * fragments it needs, validated against the schema and keyed by a hash of its printed body.
  */
@@ -107,11 +134,16 @@ export type BuildOptions = {
 	 * `throw` for anything the developer wrote: a typo should fail the build rather than quietly
 	 * dropping an operation their app depends on.
 	 *
-	 * `skip` for the documents we generate for the Admin UI. That enumeration is a superset of
-	 * what the Admin UI can actually send - it offers a create mutation for every entity, say,
-	 * including read only ones that have none. If the schema has no such operation then the Admin
-	 * UI can't send it either, so dropping it is right, and the schema is a better authority on
-	 * that than trying to mirror the Admin UI's own conditions here.
+	 * `skip` for the Admin UI's documents. Those are a superset of what the Admin UI can actually
+	 * send against this API - a create mutation for every entity, say, including read only ones
+	 * that have none, or the mutations of every sign-in method whether it's set up or not. If the
+	 * schema has no such operation then the Admin UI can't send it either, so dropping it is
+	 * right, and the schema is a better authority on that than trying to mirror the Admin UI's
+	 * own conditions here.
+	 *
+	 * A skipped document that was written out by hand, and whose operations all exist in the
+	 * schema, is a different matter: the feature is on and the document is wrong, so the Admin UI
+	 * will fail when it sends it. That gets a warning rather than going quietly.
 	 */
 	onInvalid?: 'throw' | 'skip';
 };
@@ -123,9 +155,13 @@ export const buildTrustedDocuments = (
 ): TrustedDocument[] => {
 	const fragments = new Map<string, FragmentDefinitionNode>();
 	const fragmentSources = new Map<string, string>();
-	const operations: Array<{ operation: OperationDefinitionNode; source: string }> = [];
+	const operations: Array<{
+		operation: OperationDefinitionNode;
+		source: string;
+		generated?: boolean;
+	}> = [];
 
-	for (const { document, source } of extracted) {
+	for (const { document, source, generated } of extracted) {
 		for (const definition of document.definitions) {
 			if (definition.kind === Kind.FRAGMENT_DEFINITION) {
 				const name = definition.name.value;
@@ -142,7 +178,7 @@ export const buildTrustedDocuments = (
 				fragments.set(name, definition);
 				fragmentSources.set(name, source);
 			} else if (definition.kind === Kind.OPERATION_DEFINITION) {
-				operations.push({ operation: definition, source });
+				operations.push({ operation: definition, source, generated });
 			}
 		}
 	}
@@ -151,7 +187,7 @@ export const buildTrustedDocuments = (
 	const errors: string[] = [];
 	const seen = new Map<string, string>();
 
-	for (const { operation, source } of operations) {
+	for (const { operation, source, generated } of operations) {
 		let document: DocumentNode;
 
 		try {
@@ -173,6 +209,10 @@ export const buildTrustedDocuments = (
 						const line = validationError.locations?.[0]?.line;
 						errors.push(`${source}${line ? `:${line}` : ''}: ${validationError.message}`);
 					}
+				} else if (!generated && rootFieldsExist(schema, operation)) {
+					console.warn(
+						`${source}: "${operation.name?.value ?? '(anonymous)'}" doesn't match the schema, so it hasn't been trusted and will fail when it's sent: ${validationErrors.map(({ message }) => message).join(' ')}`
+					);
 				}
 				continue;
 			}
