@@ -25,12 +25,12 @@
 		"lib"
 	],
 	"dependencies": {
-		"@apollo/server": "5.5.0",
+		"@apollo/server": "5.5.4",
 		"@exogee/graphweaver": "workspace:*",
 		"@exogee/logger": "workspace:*",
 		"class-validator": "0.15.1",
 		"dataloader": "2.2.3",
-		"xero-node": "13.3.1"
+		"xero-node": "13.5.0"
 	},
 	"peerDependencies": {
 		"graphql": "16"

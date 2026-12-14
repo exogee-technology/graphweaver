@@ -24,7 +24,7 @@
 		"version": "npm version --no-git-tag-version"
 	},
 	"dependencies": {
-		"graphql-scalars": "1.25.0",
+		"graphql-scalars": "1.26.0",
 		"luxon": "3.7.2"
 	},
 	"peerDependencies": {

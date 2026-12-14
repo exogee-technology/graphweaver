@@ -47,11 +47,11 @@ importers:
   examples/auth-zero:
     dependencies:
       '@apollo/server':
-        specifier: 5.5.0
-        version: 5.5.0(graphql@16.15.0)
+        specifier: 5.5.4
+        version: 5.5.4(graphql@16.15.0)
       '@as-integrations/aws-lambda':
         specifier: 4.1.0
-        version: 4.1.0(@apollo/server@5.5.0(graphql@16.15.0))
+        version: 4.1.0(@apollo/server@5.5.4(graphql@16.15.0))
       '@auth0/auth0-spa-js':
         specifier: 2.31.0
         version: 2.31.0
@@ -123,11 +123,11 @@ importers:
   examples/aws-cognito:
     dependencies:
       '@apollo/server':
-        specifier: 5.5.0
-        version: 5.5.0(graphql@16.15.0)
+        specifier: 5.5.4
+        version: 5.5.4(graphql@16.15.0)
       '@as-integrations/aws-lambda':
         specifier: 4.1.0
-        version: 4.1.0(@apollo/server@5.5.0(graphql@16.15.0))
+        version: 4.1.0(@apollo/server@5.5.4(graphql@16.15.0))
       '@exogee/graphweaver':
         specifier: workspace:*
         version: link:../../packages/core
@@ -218,11 +218,11 @@ importers:
   examples/databases:
     dependencies:
       '@apollo/server':
-        specifier: 5.5.0
-        version: 5.5.0(graphql@16.15.0)
+        specifier: 5.5.4
+        version: 5.5.4(graphql@16.15.0)
       '@as-integrations/aws-lambda':
         specifier: 4.1.0
-        version: 4.1.0(@apollo/server@5.5.0(graphql@16.15.0))
+        version: 4.1.0(@apollo/server@5.5.4(graphql@16.15.0))
       '@exogee/graphweaver':
         specifier: workspace:*
         version: link:../../packages/core
@@ -266,8 +266,8 @@ importers:
         specifier: 16.15.0
         version: 16.15.0
       graphql-scalars:
-        specifier: 1.25.0
-        version: 1.25.0(graphql@16.15.0)
+        specifier: 1.26.0
+        version: 1.26.0(graphql@16.15.0)
       graphweaver:
         specifier: workspace:*
         version: link:../../packages/cli
@@ -309,8 +309,8 @@ importers:
   examples/federation:
     dependencies:
       '@apollo/server':
-        specifier: 5.5.0
-        version: 5.5.0(graphql@16.15.0)
+        specifier: 5.5.4
+        version: 5.5.4(graphql@16.15.0)
       '@exogee/graphweaver':
         specifier: workspace:*
         version: link:../../packages/core
@@ -343,11 +343,11 @@ importers:
   examples/microsoft-entra:
     dependencies:
       '@apollo/server':
-        specifier: 5.5.0
-        version: 5.5.0(graphql@16.15.0)
+        specifier: 5.5.4
+        version: 5.5.4(graphql@16.15.0)
       '@as-integrations/aws-lambda':
         specifier: 4.1.0
-        version: 4.1.0(@apollo/server@5.5.0(graphql@16.15.0))
+        version: 4.1.0(@apollo/server@5.5.4(graphql@16.15.0))
       '@exogee/graphweaver':
         specifier: workspace:*
         version: link:../../packages/core
@@ -416,11 +416,11 @@ importers:
   examples/okta:
     dependencies:
       '@apollo/server':
-        specifier: 5.5.0
-        version: 5.5.0(graphql@16.15.0)
+        specifier: 5.5.4
+        version: 5.5.4(graphql@16.15.0)
       '@as-integrations/aws-lambda':
         specifier: 4.1.0
-        version: 4.1.0(@apollo/server@5.5.0(graphql@16.15.0))
+        version: 4.1.0(@apollo/server@5.5.4(graphql@16.15.0))
       '@exogee/graphweaver':
         specifier: workspace:*
         version: link:../../packages/core
@@ -458,8 +458,8 @@ importers:
         specifier: 6.6.20
         version: 6.6.20(@mikro-orm/core@6.6.20)(mysql2@3.26.6(@types/node@26.6.12))(pg@8.23.1)
       '@okta/okta-auth-js':
-        specifier: 7.14.0
-        version: 7.14.0(encoding@0.1.14)
+        specifier: 7.14.5
+        version: 7.14.5(encoding@0.1.14)
       graphql:
         specifier: 16.15.0
         version: 16.15.0
@@ -611,14 +611,14 @@ importers:
   examples/s3-storage:
     dependencies:
       '@apollo/client':
-        specifier: 3.13.5
-        version: 3.13.5(@types/react@19.3.3)(graphql-ws@6.5.0(graphql@16.15.0)(ws@8.23.2))(graphql@16.15.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(subscriptions-transport-ws@0.11.0(graphql@16.15.0))
+        specifier: 3.14.1
+        version: 3.14.1(@types/react@19.3.3)(graphql-ws@6.5.0(graphql@16.15.0)(ws@8.23.2))(graphql@16.15.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(subscriptions-transport-ws@0.11.0(graphql@16.15.0))
       '@apollo/server':
-        specifier: 5.5.0
-        version: 5.5.0(graphql@16.15.0)
+        specifier: 5.5.4
+        version: 5.5.4(graphql@16.15.0)
       '@as-integrations/aws-lambda':
         specifier: 4.1.0
-        version: 4.1.0(@apollo/server@5.5.0(graphql@16.15.0))
+        version: 4.1.0(@apollo/server@5.5.4(graphql@16.15.0))
       '@exogee/graphweaver':
         specifier: workspace:*
         version: link:../../packages/core
@@ -696,11 +696,11 @@ importers:
   examples/sql-server:
     dependencies:
       '@apollo/server':
-        specifier: 5.5.0
-        version: 5.5.0(graphql@16.15.0)
+        specifier: 5.5.4
+        version: 5.5.4(graphql@16.15.0)
       '@as-integrations/aws-lambda':
         specifier: 4.1.0
-        version: 4.1.0(@apollo/server@5.5.0(graphql@16.15.0))
+        version: 4.1.0(@apollo/server@5.5.4(graphql@16.15.0))
       '@exogee/graphweaver':
         specifier: workspace:*
         version: link:../../packages/core
@@ -718,7 +718,7 @@ importers:
         version: 6.6.20
       '@mikro-orm/knex':
         specifier: 6.6.20
-        version: 6.6.20(@mikro-orm/core@6.6.20)(tedious@19.2.1(@azure/core-client@1.11.2))
+        version: 6.6.20(@mikro-orm/core@6.6.20)(tedious@19.2.2(@azure/core-client@1.11.2))
       '@mikro-orm/mssql':
         specifier: 6.6.20
         version: 6.6.20(@azure/core-client@1.11.2)(@mikro-orm/core@6.6.20)
@@ -726,8 +726,8 @@ importers:
         specifier: 16.15.0
         version: 16.15.0
       tedious:
-        specifier: 19.2.1
-        version: 19.2.1(@azure/core-client@1.11.2)
+        specifier: 19.2.2
+        version: 19.2.2(@azure/core-client@1.11.2)
     devDependencies:
       '@types/node':
         specifier: 26.6.12
@@ -742,14 +742,14 @@ importers:
   examples/sqlite:
     dependencies:
       '@apollo/client':
-        specifier: 3.13.5
-        version: 3.13.5(@types/react@19.3.3)(graphql-ws@6.5.0(graphql@16.15.0)(ws@8.23.2))(graphql@16.15.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(subscriptions-transport-ws@0.11.0(graphql@16.15.0))
+        specifier: 3.14.1
+        version: 3.14.1(@types/react@19.3.3)(graphql-ws@6.5.0(graphql@16.15.0)(ws@8.23.2))(graphql@16.15.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(subscriptions-transport-ws@0.11.0(graphql@16.15.0))
       '@apollo/server':
-        specifier: 5.5.0
-        version: 5.5.0(graphql@16.15.0)
+        specifier: 5.5.4
+        version: 5.5.4(graphql@16.15.0)
       '@as-integrations/aws-lambda':
         specifier: 4.1.0
-        version: 4.1.0(@apollo/server@5.5.0(graphql@16.15.0))
+        version: 4.1.0(@apollo/server@5.5.4(graphql@16.15.0))
       '@exogee/graphweaver':
         specifier: workspace:*
         version: link:../../packages/core
@@ -836,14 +836,14 @@ importers:
   examples/xero:
     dependencies:
       '@apollo/client':
-        specifier: 3.13.5
-        version: 3.13.5(@types/react@19.3.3)(graphql-ws@6.5.0(graphql@16.15.0)(ws@8.23.2))(graphql@16.15.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(subscriptions-transport-ws@0.11.0(graphql@16.15.0))
+        specifier: 3.14.1
+        version: 3.14.1(@types/react@19.3.3)(graphql-ws@6.5.0(graphql@16.15.0)(ws@8.23.2))(graphql@16.15.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(subscriptions-transport-ws@0.11.0(graphql@16.15.0))
       '@apollo/server':
-        specifier: 5.5.0
-        version: 5.5.0(graphql@16.15.0)
+        specifier: 5.5.4
+        version: 5.5.4(graphql@16.15.0)
       '@as-integrations/aws-lambda':
         specifier: 4.1.0
-        version: 4.1.0(@apollo/server@5.5.0(graphql@16.15.0))
+        version: 4.1.0(@apollo/server@5.5.4(graphql@16.15.0))
       '@exogee/graphweaver':
         specifier: workspace:*
         version: link:../../packages/core
@@ -914,8 +914,8 @@ importers:
         specifier: 3.13.0
         version: 3.13.0(react@19.3.1)
       xero-node:
-        specifier: 13.3.1
-        version: 13.3.1
+        specifier: 13.5.0
+        version: 13.5.0
     devDependencies:
       '@types/node':
         specifier: 26.6.12
@@ -942,8 +942,8 @@ importers:
   packages/admin-ui:
     dependencies:
       '@apollo/client':
-        specifier: 3.13.5
-        version: 3.13.5(@types/react@19.3.3)(graphql-ws@6.5.0(graphql@16.15.0)(ws@8.23.2))(graphql@16.15.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(subscriptions-transport-ws@0.11.0(graphql@16.15.0))
+        specifier: 3.14.1
+        version: 3.14.1(@types/react@19.3.3)(graphql-ws@6.5.0(graphql@16.15.0)(ws@8.23.2))(graphql@16.15.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(subscriptions-transport-ws@0.11.0(graphql@16.15.0))
       '@exogee/graphweaver-admin-ui-components':
         specifier: workspace:*
         version: link:../admin-ui-components
@@ -1018,8 +1018,8 @@ importers:
   packages/admin-ui-components:
     dependencies:
       '@apollo/client':
-        specifier: 3.13.5
-        version: 3.13.5(@types/react@19.3.3)(graphql-ws@6.5.0(graphql@16.15.0)(ws@8.23.2))(graphql@16.15.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(subscriptions-transport-ws@0.11.0(graphql@16.15.0))
+        specifier: 3.14.1
+        version: 3.14.1(@types/react@19.3.3)(graphql-ws@6.5.0(graphql@16.15.0)(ws@8.23.2))(graphql@16.15.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(subscriptions-transport-ws@0.11.0(graphql@16.15.0))
       '@exogee/graphweaver-apollo-client':
         specifier: workspace:*
         version: link:../apollo-client
@@ -1175,8 +1175,8 @@ importers:
   packages/apollo-client:
     devDependencies:
       '@apollo/client':
-        specifier: 3.13.5
-        version: 3.13.5(@types/react@19.3.3)(graphql-ws@6.5.0(graphql@16.15.0)(ws@8.23.2))(graphql@16.15.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(subscriptions-transport-ws@0.11.0(graphql@16.15.0))
+        specifier: 3.14.1
+        version: 3.14.1(@types/react@19.3.3)(graphql-ws@6.5.0(graphql@16.15.0)(ws@8.23.2))(graphql@16.15.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(subscriptions-transport-ws@0.11.0(graphql@16.15.0))
       esbuild:
         specifier: 0.28.2
         version: 0.28.2
@@ -1190,8 +1190,8 @@ importers:
   packages/auth:
     dependencies:
       '@apollo/server':
-        specifier: 5.5.0
-        version: 5.5.0(graphql@16.15.0)
+        specifier: 5.5.4
+        version: 5.5.4(graphql@16.15.0)
       '@exogee/graphweaver':
         specifier: workspace:*
         version: link:../core
@@ -1205,8 +1205,8 @@ importers:
         specifier: workspace:*
         version: link:../logger
       '@simplewebauthn/server':
-        specifier: 13.3.0
-        version: 13.3.0
+        specifier: 13.3.3
+        version: 13.3.3
       apollo-server-errors:
         specifier: 3.3.1
         version: 3.3.1(graphql@16.15.0)
@@ -1220,8 +1220,8 @@ importers:
         specifier: 9.0.3
         version: 9.0.3
       jwks-rsa:
-        specifier: 3.2.0
-        version: 3.2.0
+        specifier: 3.2.2
+        version: 3.2.2
       ms:
         specifier: 2.1.3
         version: 2.1.3
@@ -1266,14 +1266,14 @@ importers:
   packages/auth-ui-components:
     dependencies:
       '@apollo/client':
-        specifier: 3.13.5
-        version: 3.13.5(@types/react@19.3.3)(graphql-ws@6.5.0(graphql@16.15.0)(ws@8.23.2))(graphql@16.15.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(subscriptions-transport-ws@0.11.0(graphql@16.15.0))
+        specifier: 3.14.1
+        version: 3.14.1(@types/react@19.3.3)(graphql-ws@6.5.0(graphql@16.15.0)(ws@8.23.2))(graphql@16.15.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(subscriptions-transport-ws@0.11.0(graphql@16.15.0))
       '@azure/msal-browser':
-        specifier: 4.27.0
-        version: 4.27.0
+        specifier: 4.30.0
+        version: 4.30.0
       '@azure/msal-react':
-        specifier: 3.0.23
-        version: 3.0.23(@azure/msal-browser@4.27.0)(react@19.3.1)
+        specifier: 3.0.29
+        version: 3.0.29(@azure/msal-browser@4.30.0)(react@19.3.1)
       '@exogee/graphweaver-ui':
         specifier: workspace:*
         version: link:../ui
@@ -1318,8 +1318,8 @@ importers:
         specifier: 9.9.1
         version: 9.9.1(@mantine/core@9.9.1(@mantine/hooks@9.9.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@9.9.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@okta/okta-auth-js':
-        specifier: 7.14.0
-        version: 7.14.0(encoding@0.1.14)
+        specifier: 7.14.5
+        version: 7.14.5(encoding@0.1.14)
       '@simplewebauthn/types':
         specifier: 12.0.0
         version: 12.0.0
@@ -1382,8 +1382,8 @@ importers:
   packages/builder:
     dependencies:
       '@apollo/client':
-        specifier: 3.13.5
-        version: 3.13.5(@types/react@19.3.3)(graphql-ws@6.5.0(graphql@16.15.0)(ws@8.23.2))(graphql@16.15.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(subscriptions-transport-ws@0.11.0(graphql@16.15.0))
+        specifier: 3.14.1
+        version: 3.14.1(@types/react@19.3.3)(graphql-ws@6.5.0(graphql@16.15.0)(ws@8.23.2))(graphql@16.15.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(subscriptions-transport-ws@0.11.0(graphql@16.15.0))
       '@exogee/graphweaver-admin-ui':
         specifier: workspace:*
         version: link:../admin-ui
@@ -1634,8 +1634,8 @@ importers:
   packages/core:
     dependencies:
       '@apollo/server':
-        specifier: 5.5.0
-        version: 5.5.0(graphql@16.15.0)
+        specifier: 5.5.4
+        version: 5.5.4(graphql@16.15.0)
       '@exogee/graphweaver-scalars':
         specifier: workspace:*
         version: link:../scalars
@@ -1649,14 +1649,14 @@ importers:
         specifier: 1.10.0
         version: 1.10.0
       '@opentelemetry/core':
-        specifier: 2.5.1
-        version: 2.5.1(@opentelemetry/api@1.10.0)
+        specifier: 2.12.1
+        version: 2.12.1(@opentelemetry/api@1.10.0)
       '@opentelemetry/exporter-trace-otlp-http':
         specifier: 0.302.0
         version: 0.302.0(@opentelemetry/api@1.10.0)
       '@opentelemetry/resources':
-        specifier: 2.5.1
-        version: 2.5.1(@opentelemetry/api@1.10.0)
+        specifier: 2.12.1
+        version: 2.12.1(@opentelemetry/api@1.10.0)
       '@opentelemetry/sdk-node':
         specifier: 0.302.0
         version: 0.302.0(@opentelemetry/api@1.10.0)
@@ -1679,8 +1679,8 @@ importers:
         specifier: 4.14.1
         version: 4.14.1(graphql@16.15.0)
       graphql-query-complexity:
-        specifier: 1.1.0
-        version: 1.1.0(graphql@16.15.0)
+        specifier: 1.1.1
+        version: 1.1.1(graphql@16.15.0)
       pluralize:
         specifier: 8.0.0
         version: 8.0.0
@@ -1873,8 +1873,8 @@ importers:
   packages/mikroorm:
     dependencies:
       '@apollo/server':
-        specifier: 5.5.0
-        version: 5.5.0(graphql@16.15.0)
+        specifier: 5.5.4
+        version: 5.5.4(graphql@16.15.0)
       '@aws-sdk/client-secrets-manager':
         specifier: 3.1189.0
         version: 3.1189.0
@@ -2038,8 +2038,8 @@ importers:
   packages/scalars:
     dependencies:
       graphql-scalars:
-        specifier: 1.25.0
-        version: 1.25.0(graphql@16.15.0)
+        specifier: 1.26.0
+        version: 1.26.0(graphql@16.15.0)
       luxon:
         specifier: 3.7.2
         version: 3.7.2
@@ -2066,23 +2066,23 @@ importers:
   packages/server:
     dependencies:
       '@apollo/server':
-        specifier: 5.5.0
-        version: 5.5.0(graphql@16.15.0)
+        specifier: 5.5.4
+        version: 5.5.4(graphql@16.15.0)
       '@as-integrations/aws-lambda':
         specifier: 4.1.0
-        version: 4.1.0(@apollo/server@5.5.0(graphql@16.15.0))
+        version: 4.1.0(@apollo/server@5.5.4(graphql@16.15.0))
       '@as-integrations/azure-functions':
         specifier: 0.3.0
-        version: 0.3.0(@apollo/server@5.5.0(graphql@16.15.0))(@azure/functions@4.17.1)
+        version: 0.3.0(@apollo/server@5.5.4(graphql@16.15.0))(@azure/functions@4.17.1)
       '@as-integrations/fastify':
         specifier: 3.1.0
-        version: 3.1.0(@apollo/server@5.5.0(graphql@16.15.0))(fastify@5.12.9)
+        version: 3.1.0(@apollo/server@5.5.4(graphql@16.15.0))(fastify@5.12.9)
       '@azure/functions':
         specifier: 4.17.1
         version: 4.17.1
       '@escape.tech/graphql-armor':
         specifier: 3.2.1
-        version: 3.2.1(@apollo/server@5.5.0(graphql@16.15.0))(@envelop/core@5.6.1)(@escape.tech/graphql-armor-types@0.7.1)
+        version: 3.2.1(@apollo/server@5.5.4(graphql@16.15.0))(@envelop/core@5.6.1)(@escape.tech/graphql-armor-types@0.7.1)
       '@exogee/graphweaver':
         specifier: workspace:*
         version: link:../core
@@ -2290,8 +2290,8 @@ importers:
   packages/xero:
     dependencies:
       '@apollo/server':
-        specifier: 5.5.0
-        version: 5.5.0(graphql@16.15.0)
+        specifier: 5.5.4
+        version: 5.5.4(graphql@16.15.0)
       '@exogee/graphweaver':
         specifier: workspace:*
         version: link:../core
@@ -2305,8 +2305,8 @@ importers:
         specifier: 2.2.3
         version: 2.2.3
       xero-node:
-        specifier: 13.3.1
-        version: 13.3.1
+        specifier: 13.5.0
+        version: 13.5.0
     devDependencies:
       '@types/node':
         specifier: 26.6.12
@@ -2340,8 +2340,8 @@ packages:
     peerDependencies:
       graphql: 16.15.0
 
-  '@apollo/client@3.13.5':
-    resolution: {integrity: sha512-ceHa1lApLAiGmUur4V+G/CrjwVwHYujfB7U5HM++poCgHpfGn6eet8YGM93fgeWjYX85SaqwdZbQk18IVwhRHg==}
+  '@apollo/client@3.14.1':
+    resolution: {integrity: sha512-SgGX6E23JsZhUdG2anxiyHvEvvN6CUaI4ZfMsndZFeuHPXL3H0IsaiNAhLITSISbeyeYd+CBd9oERXQDdjXWZw==}
     peerDependencies:
       graphql: 16.15.0
       graphql-ws: ^5.5.5 || ^6.0.3
@@ -2367,8 +2367,8 @@ packages:
     peerDependencies:
       graphql: 16.15.0
 
-  '@apollo/server@5.5.0':
-    resolution: {integrity: sha512-vWtodBOK/SZwBTJzItECOmLfL8E8pn/IdvP7pnxN5g2tny9iW4+9sxdajE798wV1H2+PYp/rRcl/soSHIBKMPw==}
+  '@apollo/server@5.5.4':
+    resolution: {integrity: sha512-TeFZc4+uxcHA4h+xEl1TSJkY8VzJx9LARy3awoF1cjmNcUdfT6mCwssJ89uVbmulFdtnTxbCOz3L361P0ENaAQ==}
     engines: {node: '>=20'}
     deprecated: Apollo Server v5 is deprecated and will be end-of-life on June 10, 2027. See https://www.apollographql.com/docs/apollo-server/previous-versions for details.
     peerDependencies:
@@ -2589,10 +2589,6 @@ packages:
     resolution: {integrity: sha512-IUZydyTUkDnYdstOW9pFOOUQlBjAepK5teihDE3x6yxsPJs/hsAaaYpeGxdxrgtOiJbBKSjKW7MDk7AEhb4LRg==}
     engines: {node: '>=22.0.0'}
 
-  '@azure/core-client@1.10.1':
-    resolution: {integrity: sha512-Nh5PhEOeY6PrnxNPsEHRr9eimxLwgLlpmguQaHKBinFYA/RU9+kOYVOQqOrTsCL+KSxrLLl1gD8Dk5BFW/7l/w==}
-    engines: {node: '>=20.0.0'}
-
   '@azure/core-client@1.11.2':
     resolution: {integrity: sha512-ajuIU1aMoTs/ERYrKnIqQrV5Vz3RL8mwDC5RdedIXUvR7pi6cWzeYmt0LfNz6+W91CuCO4WJG0zA6+PhU1X+hw==}
     engines: {node: '>=22.0.0'}
@@ -2612,17 +2608,9 @@ packages:
     resolution: {integrity: sha512-YKWi9YuCU04B55h25cnOYZHxXYtEvQEbKST5vqRga7hWY9ydd3FZHdeQF8pyh+acWZvppw13M/LMGx0LABUVMA==}
     engines: {node: '>=18.0.0'}
 
-  '@azure/core-rest-pipeline@1.22.2':
-    resolution: {integrity: sha512-MzHym+wOi8CLUlKCQu12de0nwcq9k9Kuv43j4Wa++CsCpJwps2eeBQwD2Bu8snkxTtDKDx4GwjuR9E8yC8LNrg==}
-    engines: {node: '>=20.0.0'}
-
   '@azure/core-rest-pipeline@1.25.1':
     resolution: {integrity: sha512-fTIA3CAm/cdODqiXkO6jYOIkU2Ylld7vq65KGc70gTwl12sLQsC8v7I5t6tp2N2CfUONzZBXyeFw7KEu6Ks2zg==}
     engines: {node: '>=22.0.0'}
-
-  '@azure/core-tracing@1.3.1':
-    resolution: {integrity: sha512-9MWKevR7Hz8kNzzPLfX4EAtGM2b8mr50HPDBvio96bURP/9C+HjdH3sBlLSNNrvRAr5/k/svoH457gB5IKpmwQ==}
-    engines: {node: '>=20.0.0'}
 
   '@azure/core-tracing@1.4.0':
     resolution: {integrity: sha512-eGwxD0AtncrxeBM4tG8R55Pc3rdX1hNW2WibJAgYpCVA6E93mvvVH+LcssoVjOBrSKWS55yEIHsk0X8ctHmfOQ==}
@@ -2656,35 +2644,31 @@ packages:
     resolution: {integrity: sha512-eDT7iXoBTRZ2n3fLiftuGJFD+yjkiB1GNqzU2KbY1TLYeXeSPVTVgn2eJ5vmRTZ11978jy2Kg2wI7xa9Tyr8ag==}
     engines: {node: '>=18.0.0'}
 
-  '@azure/logger@1.3.0':
-    resolution: {integrity: sha512-fCqPIfOcLE+CGqGPd66c8bZpwAji98tZ4JI9i/mlTNTlsIWslCfpg48s/ypyLxZTump5sypjrKn2/kY7q8oAbA==}
-    engines: {node: '>=20.0.0'}
-
   '@azure/logger@1.4.0':
     resolution: {integrity: sha512-rbAE25KUfjU/s3XHUdJgceoCP5dEOpMx85J04kF+QMdta73XkuG9JGHHinch+XIoKpBdqljin+KqURpJriSzLA==}
     engines: {node: '>=22.0.0'}
 
-  '@azure/msal-browser@4.27.0':
-    resolution: {integrity: sha512-bZ8Pta6YAbdd0o0PEaL1/geBsPrLEnyY/RDWqvF1PP9RUH8EMLvUMGoZFYS6jSlUan6KZ9IMTLCnwpWWpQRK/w==}
-    engines: {node: '>=0.8.0'}
-
-  '@azure/msal-common@15.13.3':
-    resolution: {integrity: sha512-shSDU7Ioecya+Aob5xliW9IGq1Ui8y4EVSdWGyI1Gbm4Vg61WpP95LuzcY214/wEjSn6w4PZYD4/iVldErHayQ==}
+  '@azure/msal-browser@4.30.0':
+    resolution: {integrity: sha512-HBBKfbZkMVzzF5bofvS1cXuNHFVc+gt4/HOnCmG/0hsHuZRJvJvDg/+7nTwIpoqvJc8BQp5o23rBUfisOLxR+w==}
     engines: {node: '>=0.8.0'}
 
   '@azure/msal-common@15.14.2':
     resolution: {integrity: sha512-n8RBJEUmd5QotoqbZfd+eGBkzuFI1KX6jw2b3WcpSyGjwmzoeI/Jb99opIBPHpb8y312NB+B6+FGi2ZVSR8yfA==}
     engines: {node: '>=0.8.0'}
 
+  '@azure/msal-common@15.17.0':
+    resolution: {integrity: sha512-VQ5/gTLFADkwue+FohVuCqlzFPUq4xSrX8jeZe+iwZuY6moliNC8xt86qPVNYdtbQfELDf2Nu6LI+demFPHGgw==}
+    engines: {node: '>=0.8.0'}
+
   '@azure/msal-node@3.8.7':
     resolution: {integrity: sha512-a+Xnrae+uwLnlw68bplS1X4kuJ9F/7K6afuMFyRkNIskhjgDezl5Fhrx+1pmAlDmC0VaaAxjRQMp1OmcqVwkIg==}
     engines: {node: '>=16'}
 
-  '@azure/msal-react@3.0.23':
-    resolution: {integrity: sha512-tHvq441nwlJD9QfQP4ZStiw6xb2hQoujNHZhZb+wpUbImb3wyr2FF6/umhX/p+yzc/aq0Lee7mbdDDpzRZzxcA==}
+  '@azure/msal-react@3.0.29':
+    resolution: {integrity: sha512-RpFfq3aIpmKajcshbaJH7Q/1CesxQRAeKorMv+uMpDw98jvi+/L0RJkNnTRmeXrV3aM34kj2LFWBQrQ9DOXs1Q==}
     engines: {node: '>=10'}
     peerDependencies:
-      '@azure/msal-browser': ^4.27.0
+      '@azure/msal-browser': ^4.30.0
       react: ^16.8.0 || ^17 || ^18 || ^19.2.1
 
   '@babel/code-frame@7.29.0':
@@ -2828,10 +2812,6 @@ packages:
 
   '@babel/runtime@7.22.10':
     resolution: {integrity: sha512-21t/fkKLMZI4pqP2wlmsQAWnYW1PDyKyyUV4vCi+B25ydmdaYTKXPwCj0BzSUnZf4seIiYvSA3jcZ3gdsMFkLQ==}
-    engines: {node: '>=6.9.0'}
-
-  '@babel/runtime@7.28.4':
-    resolution: {integrity: sha512-Q/N6JNWvIvPnLDvjlE1OUBLPQHH6l3CltCEsHIujp45zQUSSh8K+gHnaEX45yAT1nyngnINhvWtzN+Nb9D8RAQ==}
     engines: {node: '>=6.9.0'}
 
   '@babel/runtime@7.29.19':
@@ -4426,6 +4406,9 @@ packages:
   '@js-joda/core@5.7.0':
     resolution: {integrity: sha512-WBu4ULVVxySLLzK1Ppq+OdfP+adRS4ntmDQT915rzDJ++i95gc2jZkM5B6LWEAwN3lGXpfie3yPABozdD3K3Vg==}
 
+  '@js-joda/core@6.3.2':
+    resolution: {integrity: sha512-BVsYu84Gut8YTNR1v5/PnifmqXv4SVcfA/hVIM/mXADZfIocip/DfNppBtv+4am5hGH1XuH6FSoU8OHkBvZMeA==}
+
   '@js-sdsl/ordered-map@4.4.2':
     resolution: {integrity: sha512-iUKgm52T8HOE/makSxjqoWhe95ZJA1/G1sYsGev2JDKUSS14KAgg1LHb+Ba+IPow0xflbnSkOsZcO08C7w1gYw==}
 
@@ -4696,8 +4679,8 @@ packages:
     engines: {node: '>=10'}
     deprecated: This functionality has been moved to @npmcli/fs
 
-  '@okta/okta-auth-js@7.14.0':
-    resolution: {integrity: sha512-LCqJhhT1oXC/I7XaM7G3EHzHB5aubNMRHqAsmv0wiNdoC1zEeXJo5SwY9ZmS9LmLbfMOj+YmbydRIxRF8CpBNQ==}
+  '@okta/okta-auth-js@7.14.5':
+    resolution: {integrity: sha512-UPSm/bLgsWOMnAUQnlepcH3S143u1Fzg/mUa8yTXJEjnFZbovMEVsmVCjvFTshTtSANb8Orjp1bzmQavlya6rg==}
     engines: {node: '>=14.0'}
 
   '@opentelemetry/api-config@0.302.0':
@@ -4720,8 +4703,8 @@ packages:
     peerDependencies:
       '@opentelemetry/api': '>=1.0.0 <1.10.0'
 
-  '@opentelemetry/core@2.5.1':
-    resolution: {integrity: sha512-Dwlc+3HAZqpgTYq0MUyZABjFkcrKTePwuiFVLjahGD8cx3enqihmpAmdgNFO1R4m/sIe5afjJrA25Prqy4NXlA==}
+  '@opentelemetry/core@2.12.1':
+    resolution: {integrity: sha512-3hr6Pj0/G0oVgIGb97IVcw9BjZ6eudonKjrmQxw7JquyU/XmVbJelkmyoU0sT/OvHGkv+r1tcrwv8MbSX7aKHw==}
     engines: {node: ^18.19.0 || >=20.6.0}
     peerDependencies:
       '@opentelemetry/api': '>=1.0.0 <1.10.0'
@@ -4834,8 +4817,8 @@ packages:
     peerDependencies:
       '@opentelemetry/api': '>=1.3.0 <1.10.0'
 
-  '@opentelemetry/resources@2.5.1':
-    resolution: {integrity: sha512-BViBCdE/GuXRlp9k7nS1w6wJvY5fnFX5XvuEtWsTAOQFIO89Eru7lGW3WbfbxtCuZ/GbrJfAziXG0w0dpxL7eQ==}
+  '@opentelemetry/resources@2.12.1':
+    resolution: {integrity: sha512-IwrNcuLCvnJAnNLkXxx0Uw+rjBkVW6VGQrhd7PanNf0LavOzkTk9sDAjdqegM7p/VdxefNRrii6d+wBRJfz35g==}
     engines: {node: ^18.19.0 || >=20.6.0}
     peerDependencies:
       '@opentelemetry/api': '>=1.3.0 <1.10.0'
@@ -4888,10 +4871,6 @@ packages:
     engines: {node: '>=22.15.0'}
     peerDependencies:
       '@opentelemetry/api': '>=1.10.0 <1.11.0'
-
-  '@opentelemetry/semantic-conventions@1.39.0':
-    resolution: {integrity: sha512-R5R9tb2AXs2IRLNKLBJDynhkfmx7mX0vi8NkhZb3gUkPWHn6HXk5J8iQ/dql0U3ApfWym4kXXmBDRGO+oeOfjg==}
-    engines: {node: '>=14'}
 
   '@opentelemetry/semantic-conventions@1.45.0':
     resolution: {integrity: sha512-aOP45mbcOKbQVvFWfQmgoOPT8R2iwbbbgl83k4CujGV9BrJhFr3qG55MFpwFs4YLabpuW3HhzUY9eQxPlDqaZw==}
@@ -5403,9 +5382,6 @@ packages:
 
   '@peculiar/asn1-rsa@2.6.1':
     resolution: {integrity: sha512-1nVMEh46SElUt5CB3RUTV4EG/z7iYc7EoaDY5ECwganibQPkZ/Y2eMsTKB/LeyrUJ+W/tKoD9WUqIy8vB+CEdA==}
-
-  '@peculiar/asn1-schema@2.5.0':
-    resolution: {integrity: sha512-YM/nFfskFJSlHqv59ed6dZlLZqtZQwjRVJ4bBAiWV08Oc+1rSd5lDZcBEx0lGDHfSoH3UziI2pXt2UM33KerPQ==}
 
   '@peculiar/asn1-schema@2.6.0':
     resolution: {integrity: sha512-xNLYLBFTBKkCzEZIw842BxytQQATQv+lDTCEMZ8C196iJcJJMBUZxrhSTxLaohMyKK8QlzRNTRkUmanucnDSqg==}
@@ -6168,8 +6144,8 @@ packages:
   '@simplewebauthn/browser@13.3.0':
     resolution: {integrity: sha512-BE/UWv6FOToAdVk0EokzkqQQDOWtNydYlY6+OrmiZ5SCNmb41VehttboTetUM3T/fr6EAFYVXjz4My2wg230rQ==}
 
-  '@simplewebauthn/server@13.3.0':
-    resolution: {integrity: sha512-MLHYFrYG8/wK2i+86XMhiecK72nMaHKKt4bo+7Q1TbuG9iGjlSdfkPWKO5ZFE/BX+ygCJ7pr8H/AJeyAj1EaTQ==}
+  '@simplewebauthn/server@13.3.3':
+    resolution: {integrity: sha512-LelX/lcy5cjc15A86i/aNxHhB5eU7dd20QsbP0VLAf9e38+SLlsnqCCyecx3xqfGofhmX05h1J9fKRYWxw+luA==}
     engines: {node: '>=20.0.0'}
 
   '@simplewebauthn/types@12.0.0':
@@ -6547,9 +6523,6 @@ packages:
   '@types/bn.js@5.2.0':
     resolution: {integrity: sha512-DLbJ1BPqxvQhIGbeu8VbUC1DiAiahHtAYvA0ZEAa4P31F7IaArc8z3C3BRQdWX4mtLQuABG4yzp76ZrS02Ui1Q==}
 
-  '@types/body-parser@1.19.6':
-    resolution: {integrity: sha512-HLFeCYgz89uk22N5Qg3dvGvsv46B8GLvKKo1zKG4NybA8U2DiEO3w9lqGg29t/tfLRJpJ6iQxnVw4OnB7MoM9g==}
-
   '@types/cacheable-request@6.0.3':
     resolution: {integrity: sha512-IQ3EbTzGxIigb1I3qPZc1rWJnH0BmSKv5QYTalEwweFvyBDLSAe24zP0le/hyi7ecGfZVlIVAg4BZqb8WBwKqw==}
 
@@ -6561,9 +6534,6 @@ packages:
 
   '@types/codemirror@5.60.16':
     resolution: {integrity: sha512-V/yHdamffSS075jit+fDxaOAmdP2liok8NSNJnAZfDJErzOheuygHZEhAJrfmk5TEyM32MhkZjwo/idX791yxw==}
-
-  '@types/connect@3.4.38':
-    resolution: {integrity: sha512-K6uROf1LD88uDQqJCktA4yzL1YYAK6NgfsI0v/mTgyPKWsX1CnJ0XPSDhViejru1GcRkLWb8RlzFYJRqGUbaug==}
 
   '@types/convert-source-map@2.0.3':
     resolution: {integrity: sha512-ag0BfJLZf6CQz8VIuRIEYQ5Ggwk/82uvTQf27RcpyDNbY0Vw49LIPqAxk5tqYfrCs9xDaIMvl4aj7ZopnYL8bA==}
@@ -6619,12 +6589,6 @@ packages:
   '@types/estree@1.0.9':
     resolution: {integrity: sha512-GhdPgy1el4/ImP05X05Uw4cw2/M93BCUmnEvWZNStlCzEKME4Fkk+YpoA5OiHNQmoS7Cafb8Xa3Pya8m1Qrzeg==}
 
-  '@types/express-serve-static-core@4.19.7':
-    resolution: {integrity: sha512-FvPtiIf1LfhzsaIXhv/PHan/2FeQBbtBDtfX2QfvPxdUelMDEckK08SM6nqo1MIZY3RUlfA+HV8+hFUSio78qg==}
-
-  '@types/express@4.17.23':
-    resolution: {integrity: sha512-Crp6WY9aTYP3qPi2wGDo9iUe/rceX01UMhnF1jmwDcKCFM6cx7YhGP/Mpr3y9AASpfHixIG0E6azCcL5OcDHsQ==}
-
   '@types/gensync@1.0.5':
     resolution: {integrity: sha512-MbsRCT7mTikHwKZ0X+LVUTLRrZZRLipTuXEO9qOYO+zmjMVk81axyClMROf6uoPD9MRVu46bx8zoR0Ad9q3NAg==}
 
@@ -6641,9 +6605,6 @@ packages:
 
   '@types/http-cache-semantics@4.0.4':
     resolution: {integrity: sha512-1m0bIFVc7eJWyve9S0RnuRgcQqF/Xd5QsUZAZeQFr1Q3/p9JWoQQEqmVy+DPTNpGXwhgIetAoYF8JSc33q29QA==}
-
-  '@types/http-errors@2.0.5':
-    resolution: {integrity: sha512-r8Tayk8HJnX0FztbZN7oVqGccWgw98T/0neJphO91KkmOzug1KkofZURD4UaD5uH8AqcFLfdPErnBod0u71/qg==}
 
   '@types/istanbul-lib-coverage@2.0.6':
     resolution: {integrity: sha512-2QF/t/auWm0lsy8XtKVPG19v3sSOQlJe/YHZgfjb/KBBHOGSV+J2q/S671rcq9uTBrLAXmZpqJiaQbMT+zNU1w==}
@@ -6702,9 +6663,6 @@ packages:
   '@types/methods@1.1.4':
     resolution: {integrity: sha512-ymXWVrDiCxTBE3+RIrrP533E70eA+9qu7zdWoHuOmGujkYtzf4HQF96b8nwHLqhuf4ykX61IGRIB38CC6/sImQ==}
 
-  '@types/mime@1.3.5':
-    resolution: {integrity: sha512-/pyBZWSLD2n0dcHE3hq8s8ZvcETHtEuF+3E7XVt0Ig2nvsVQXdghHVcEkIWjy9A0wKfTn97a/PSDYohKIlnP/w==}
-
   '@types/ms@2.1.0':
     resolution: {integrity: sha512-GsCCIZDE/p3i96vtEqx+7dBUGXrc7zeSK3wwPHIaRThS+9OhWIXRqzs4d6k1SVU8g91DrNRWxWUGhp5KXQb2VA==}
 
@@ -6731,12 +6689,6 @@ packages:
 
   '@types/prismjs@1.26.6':
     resolution: {integrity: sha512-vqlvI7qlMvcCBbVe0AKAb4f97//Hy0EBTaiW8AalRnG/xAN5zOiWWyrNqNXeq8+KAuvRewjCVY1+IPxk4RdNYw==}
-
-  '@types/qs@6.14.0':
-    resolution: {integrity: sha512-eOunJqu0K1923aExK6y8p6fsihYEn/BYuQ4g0CxAAgFc4b/ZLN4CrsRZ55srTdqoiLzU2B2evC+apEIxprEzkQ==}
-
-  '@types/range-parser@1.2.7':
-    resolution: {integrity: sha512-hKormJbkJqzQGhziax5PItDUTMAM9uE2XXQmM37dyd4hVM+5aVl7oVxMVUiVQn2oCQFN/LKCZdvSM0pFRqbSmQ==}
 
   '@types/react-dom@19.3.0':
     resolution: {integrity: sha512-ZI7bU42mZXXKHn/qNLEw2IrbiINU7X5+vfgdixBHkCNpYWXjKgfQ/P+uyGb5CjOLB9UcnTeg3rylQtV2hym44Q==}
@@ -6769,15 +6721,6 @@ packages:
 
   '@types/semver@7.8.0':
     resolution: {integrity: sha512-1mAINjtQCXXeLkJ9ehXkwOcBpqtLxiVtKhpUf83DdRNdQKV0iXZpaHYqRr7nj+wvxuJzoAmAwXI+sCNMv1CzLQ==}
-
-  '@types/send@0.17.5':
-    resolution: {integrity: sha512-z6F2D3cOStZvuk2SaP6YrwkNO65iTZcwA2ZkSABegdkAh/lf+Aa/YQndZVfmEXT5vgAp6zv06VQ3ejSVjAny4w==}
-
-  '@types/send@1.2.0':
-    resolution: {integrity: sha512-zBF6vZJn1IaMpg3xUF25VK3gd3l8zwE0ZLRX7dsQyQi+jp4E8mMDJNGDYnYse+bQhYwWERTxVwHpi3dMOq7RKQ==}
-
-  '@types/serve-static@1.15.9':
-    resolution: {integrity: sha512-dOTIuqpWLyl3BBXU3maNQsS4A3zuuoYRNIvYSxxhebPfXg2mzWQEPne/nlJ37yOse6uGgR386uTpdsx4D0QZWA==}
 
   '@types/stack-utils@2.0.3':
     resolution: {integrity: sha512-9aEbYZ3TbYMznPdcdr3SmIrLXwC/AKZXQeCf9Pgao5CKb8CyHuEX5jzWPTkvregvhRJHcpRO6BFoGW9ycaOkYw==}
@@ -7224,10 +7167,6 @@ packages:
 
   asap@2.0.6:
     resolution: {integrity: sha512-BSHWgDSAiKs50o2Re8ppvp3seVHXSRM44cdSsT9FfNEUUZLOGWVCsiWaRPWM1Znn+mqZ1OfVZ3z3DWEzSp7hRA==}
-
-  asn1js@3.0.6:
-    resolution: {integrity: sha512-UOCGPYbl0tv8+006qks/dTgV9ajs97X2p0FAbyS2iyCRrmLSRolDaHdp+v/CLgnzHc3fVB+CwYiUmei7ndFcgA==}
-    engines: {node: '>=12.0.0'}
 
   asn1js@3.0.7:
     resolution: {integrity: sha512-uLvq6KJu04qoQM6gvBfKFjlh6Gl0vOKQuR5cJMDHQkmwfMOQeN3F3SHCv9SNYSL+CRoHvOGFfllDlVz03GQjvQ==}
@@ -8792,19 +8731,13 @@ packages:
     peerDependencies:
       graphql: 16.15.0
 
-  graphql-query-complexity@1.1.0:
-    resolution: {integrity: sha512-6sfAX+9CgkcPeZ7UiuBwgTGA+M1FYgHrQOXvORhQGd6SiaXbNVkLDcJ9ZSvNgzyChIfH0uPFFOY3Jm4wFZ4qEA==}
+  graphql-query-complexity@1.1.1:
+    resolution: {integrity: sha512-q0u1yrPYdEYnhEL4x6xeEoOHdHUV4hISrI/uDFhOaxLvIN60RqlzV3kW6N0f+0pygGM9wjskl1cD5/55G+TPmw==}
     peerDependencies:
       graphql: 16.15.0
 
-  graphql-scalars@1.25.0:
-    resolution: {integrity: sha512-b0xyXZeRFkne4Eq7NAnL400gStGqG/Sx9VqX0A05nHyEbv57UJnWKsjNnrpVqv5e/8N1MUxkt0wwcRXbiyKcFg==}
-    engines: {node: '>=10'}
-    peerDependencies:
-      graphql: 16.15.0
-
-  graphql-tag@2.12.6:
-    resolution: {integrity: sha512-FdSNcu2QQcWnM2VNvSCCDCVS5PpPqpzgFT8+GXzqJuoDd0CBncxCY278u4mhRO7tMgo2JjgJA5aZ+nWSQ/Z+xg==}
+  graphql-scalars@1.26.0:
+    resolution: {integrity: sha512-o7BnU5yxAFUWTMKpC5yshB12DjzzoxLgEBO9OpOAcxodWrL3sPldD/fqVQoIfcqPH8OclyQilLtg3/7ZRqQUVQ==}
     engines: {node: '>=10'}
     peerDependencies:
       graphql: 16.15.0
@@ -9375,8 +9308,8 @@ packages:
   jwa@2.0.1:
     resolution: {integrity: sha512-hRF04fqJIP8Abbkq5NKGN0Bbr3JxlQ+qhZufXVr0DvujKy93ZCbXZMHDL4EOtodSbCWxOqR8MS1tXA5hwqCXDg==}
 
-  jwks-rsa@3.2.0:
-    resolution: {integrity: sha512-PwchfHcQK/5PSydeKCs1ylNym0w/SSv8a62DgHJ//7x2ZclCoinlsjAfDxAAbpoTPybOum/Jgy+vkvMmKz89Ww==}
+  jwks-rsa@3.2.2:
+    resolution: {integrity: sha512-BqTyEDV+lS8F2trk3A+qJnxV5Q9EqKCBJOPti3W97r7qTympCZjb7h2X6f2kc+0K3rsSTY1/6YG2eaXKoj497w==}
     engines: {node: '>=14'}
 
   jws@4.0.1:
@@ -9719,10 +9652,6 @@ packages:
 
   lowlight@1.20.0:
     resolution: {integrity: sha512-8Ktj+prEb1RoCPkEOrPMYUN/nCggB7qAWe3a7OpMjWQkh3l2RD5wKRQ+o8Q8YuI9RG/xs95waaI/E6ym/7NsTw==}
-
-  lru-cache@11.2.7:
-    resolution: {integrity: sha512-aY/R+aEsRelme17KGQa/1ZSIpLpNYYrhcrepKTZgE+W3WM16YMCaPwOHLHsmopZHELU0Ojin1lPVxKR0MihncA==}
-    engines: {node: 20 || >=22}
 
   lru-cache@11.6.0:
     resolution: {integrity: sha512-YkzBl7mf6lJnQyG73hQg/cP4ScPVne3glI5MWlBRdHawpugolNHSQE6hQQ98JhSLldiMpC0JC38DUgZsKqXrDQ==}
@@ -10696,10 +10625,6 @@ packages:
   pvtsutils@1.3.6:
     resolution: {integrity: sha512-PLgQXQ6H2FWCaeRak8vvk1GW462lMxB5s3Jm673N82zI4vqtVUPuZdffdZbPDFRoU8kAhItWFtPCWiPpp4/EDg==}
 
-  pvutils@1.1.3:
-    resolution: {integrity: sha512-pMpnA0qRdFp32b1sJl1wOJNxZLQ2cbQx+k6tjNtZ8CpvVhNqEPRgivZ2WOUev2YMajecdH7ctUPDvEe87nariQ==}
-    engines: {node: '>=6.0.0'}
-
   pvutils@1.1.5:
     resolution: {integrity: sha512-KTqnxsgGiQ6ZAzZCVlJH5eOjSnvlyEgx1m8bkRJfOhmGRqfo5KLvmAlACQkrjEtOQ4B7wF9TdSLIs9O90MX9xA==}
     engines: {node: '>=16.0.0'}
@@ -11474,6 +11399,10 @@ packages:
     resolution: {integrity: sha512-pk1Q16Yl62iocuQB+RWbg6rFUFkIyzqOFQ6NfysCltRvQqKwfurgj8v/f2X+CKvDhSL4IJ0cCOfCHDg9PWEEYA==}
     engines: {node: '>=18.17'}
 
+  tedious@19.2.2:
+    resolution: {integrity: sha512-ITsLV/XXXAuJ/+pgnod4lcJH83WPK7+y2aqOwK/ERoC4zX73wfRIVc7BofuHCqDTqpd6j1RwTBtjKNuuOLEvfw==}
+    engines: {node: '>=18.17'}
+
   thread-stream@4.2.1:
     resolution: {integrity: sha512-Stg6edJXC/6/xqGwSXwFokrUhChJ18amEjpKH89WrQQ0oVFDF+pUUcTpiwWhFUrE89Vf16FBOlwhaw+lescxMQ==}
     engines: {node: '>=20'}
@@ -11771,10 +11700,6 @@ packages:
   util-deprecate@1.0.2:
     resolution: {integrity: sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==}
 
-  uuid@11.1.0:
-    resolution: {integrity: sha512-0/A9rDy9P7cJ+8w1c9WD9V//9Wj15Ce2MPz8Ri6032usz+NfePxx5AcN3bN+r6ZL6jEo066/yNYB3tn4pQEx+A==}
-    hasBin: true
-
   uuid@8.3.2:
     resolution: {integrity: sha512-+NYs2QeMWy+GWFOEm9xnn6HCDp0l7QBD7ml8zLUmJ+93Q5NF0NocErnwkTkXVFNiX3/fpC6afS8Dhb/gz7R7eg==}
     deprecated: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
@@ -12051,8 +11976,8 @@ packages:
     resolution: {integrity: sha512-h3Fbisa2nKGPxCpm89Hk33lBLsnaGBvctQopaBSOW/uIs6FTe1ATyAnKFJrzVs9vpGdsTe73WF3V4lIsk4Gacw==}
     engines: {node: '>=18'}
 
-  xero-node@13.3.1:
-    resolution: {integrity: sha512-80BpuVUpcn+9xYlxWk5/bjdwvJJ+cxJboz7xVtEu6clRxU2NXUL8bFHrRlgmT+GBxNKfNRX2MtkppaTzZfF+tg==}
+  xero-node@13.5.0:
+    resolution: {integrity: sha512-9Y/mfefh0hCZ82IG6lxLiqZ2M2k7PIyOe/x04cyNTQnEdO5NbhxOMu/oJYeZvGojKCbUpNUcrEU9OYKbJ8Tklg==}
 
   xhr2@0.1.3:
     resolution: {integrity: sha512-6RmGK22QwC7yXB1CRwyLWuS2opPcKOlAu0ViAnyZjDlzrEmCKL4kLHkfvB8oMRWeztMsNoDGAjsMZY15w/4tTw==}
@@ -12155,21 +12080,21 @@ snapshots:
     dependencies:
       graphql: 16.15.0
 
-  '@apollo/client@3.13.5(@types/react@19.3.3)(graphql-ws@6.5.0(graphql@16.15.0)(ws@8.23.2))(graphql@16.15.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(subscriptions-transport-ws@0.11.0(graphql@16.15.0))':
+  '@apollo/client@3.14.1(@types/react@19.3.3)(graphql-ws@6.5.0(graphql@16.15.0)(ws@8.23.2))(graphql@16.15.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(subscriptions-transport-ws@0.11.0(graphql@16.15.0))':
     dependencies:
       '@graphql-typed-document-node/core': 3.2.0(graphql@16.15.0)
       '@wry/caches': 1.0.1
       '@wry/equality': 0.5.7
       '@wry/trie': 0.5.0
       graphql: 16.15.0
-      graphql-tag: 2.12.6(graphql@16.15.0)
+      graphql-tag: 2.13.0(graphql@16.15.0)
       hoist-non-react-statics: 3.3.2
       optimism: 0.18.1
       prop-types: 15.8.1
       rehackt: 0.1.0(@types/react@19.3.3)(react@19.3.1)
       symbol-observable: 4.0.0
       ts-invariant: 0.10.3
-      tslib: 2.8.1
+      tslib: 2.9.1
       zen-observable-ts: 1.2.5
     optionalDependencies:
       graphql-ws: 6.5.0(graphql@16.15.0)(ws@8.23.2)
@@ -12202,7 +12127,7 @@ snapshots:
       '@apollo/utils.logger': 3.0.0
       graphql: 16.15.0
 
-  '@apollo/server@5.5.0(graphql@16.15.0)':
+  '@apollo/server@5.5.4(graphql@16.15.0)':
     dependencies:
       '@apollo/cache-control-types': 1.1.0(graphql@16.15.0)
       '@apollo/server-gateway-interface': 2.2.0(graphql@16.15.0)
@@ -12214,7 +12139,9 @@ snapshots:
       '@apollo/utils.logger': 3.0.0
       '@apollo/utils.usagereporting': 2.1.0(graphql@16.15.0)
       '@apollo/utils.withrequired': 3.0.0
+      '@graphql-tools/merge': 9.1.7(graphql@16.15.0)
       '@graphql-tools/schema': 10.0.31(graphql@16.15.0)
+      '@graphql-tools/utils': 11.2.2(graphql@16.15.0)
       async-retry: 1.3.3
       body-parser: 2.4.0
       content-type: 1.0.5
@@ -12224,7 +12151,6 @@ snapshots:
       loglevel: 1.9.2
       lru-cache: 11.6.0
       negotiator: 1.1.0
-      uuid: 11.1.0
       whatwg-mimetype: 4.0.0
     transitivePeerDependencies:
       - supports-color
@@ -12289,19 +12215,19 @@ snapshots:
       immutable: 5.2.1
       invariant: 2.2.4
 
-  '@as-integrations/aws-lambda@4.1.0(@apollo/server@5.5.0(graphql@16.15.0))':
+  '@as-integrations/aws-lambda@4.1.0(@apollo/server@5.5.4(graphql@16.15.0))':
     dependencies:
-      '@apollo/server': 5.5.0(graphql@16.15.0)
+      '@apollo/server': 5.5.4(graphql@16.15.0)
       '@types/aws-lambda': 8.10.165
 
-  '@as-integrations/azure-functions@0.3.0(@apollo/server@5.5.0(graphql@16.15.0))(@azure/functions@4.17.1)':
+  '@as-integrations/azure-functions@0.3.0(@apollo/server@5.5.4(graphql@16.15.0))(@azure/functions@4.17.1)':
     dependencies:
-      '@apollo/server': 5.5.0(graphql@16.15.0)
+      '@apollo/server': 5.5.4(graphql@16.15.0)
       '@azure/functions': 4.17.1
 
-  '@as-integrations/fastify@3.1.0(@apollo/server@5.5.0(graphql@16.15.0))(fastify@5.12.9)':
+  '@as-integrations/fastify@3.1.0(@apollo/server@5.5.4(graphql@16.15.0))(fastify@5.12.9)':
     dependencies:
-      '@apollo/server': 5.5.0(graphql@16.15.0)
+      '@apollo/server': 5.5.4(graphql@16.15.0)
       fastify: 5.12.9
       fastify-plugin: 5.1.0
 
@@ -12532,18 +12458,18 @@ snapshots:
 
   '@azure-rest/core-client@2.5.1':
     dependencies:
-      '@azure/abort-controller': 2.1.2
-      '@azure/core-auth': 1.10.1
-      '@azure/core-rest-pipeline': 1.22.2
-      '@azure/core-tracing': 1.3.1
-      '@typespec/ts-http-runtime': 0.3.3
-      tslib: 2.8.1
+      '@azure/abort-controller': 2.2.0
+      '@azure/core-auth': 1.11.0
+      '@azure/core-rest-pipeline': 1.25.1
+      '@azure/core-tracing': 1.4.0
+      '@typespec/ts-http-runtime': 0.3.11
+      tslib: 2.9.1
     transitivePeerDependencies:
       - supports-color
 
   '@azure/abort-controller@2.1.2':
     dependencies:
-      tslib: 2.8.1
+      tslib: 2.9.1
 
   '@azure/abort-controller@2.2.0':
     dependencies:
@@ -12553,7 +12479,7 @@ snapshots:
     dependencies:
       '@azure/abort-controller': 2.1.2
       '@azure/core-util': 1.13.1
-      tslib: 2.8.1
+      tslib: 2.9.1
     transitivePeerDependencies:
       - supports-color
 
@@ -12562,18 +12488,6 @@ snapshots:
       '@azure/abort-controller': 2.2.0
       '@azure/core-util': 1.14.0
       tslib: 2.9.1
-    transitivePeerDependencies:
-      - supports-color
-
-  '@azure/core-client@1.10.1':
-    dependencies:
-      '@azure/abort-controller': 2.1.2
-      '@azure/core-auth': 1.10.1
-      '@azure/core-rest-pipeline': 1.22.2
-      '@azure/core-tracing': 1.3.1
-      '@azure/core-util': 1.13.1
-      '@azure/logger': 1.3.0
-      tslib: 2.8.1
     transitivePeerDependencies:
       - supports-color
 
@@ -12589,36 +12503,24 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@azure/core-http-compat@2.3.2(@azure/core-client@1.11.2)(@azure/core-rest-pipeline@1.22.2)':
+  '@azure/core-http-compat@2.3.2(@azure/core-client@1.11.2)(@azure/core-rest-pipeline@1.25.1)':
     dependencies:
-      '@azure/abort-controller': 2.1.2
+      '@azure/abort-controller': 2.2.0
       '@azure/core-client': 1.11.2
-      '@azure/core-rest-pipeline': 1.22.2
+      '@azure/core-rest-pipeline': 1.25.1
 
   '@azure/core-lro@2.7.2':
     dependencies:
-      '@azure/abort-controller': 2.1.2
-      '@azure/core-util': 1.13.1
-      '@azure/logger': 1.3.0
-      tslib: 2.8.1
+      '@azure/abort-controller': 2.2.0
+      '@azure/core-util': 1.14.0
+      '@azure/logger': 1.4.0
+      tslib: 2.9.1
     transitivePeerDependencies:
       - supports-color
 
   '@azure/core-paging@1.6.2':
     dependencies:
-      tslib: 2.8.1
-
-  '@azure/core-rest-pipeline@1.22.2':
-    dependencies:
-      '@azure/abort-controller': 2.1.2
-      '@azure/core-auth': 1.10.1
-      '@azure/core-tracing': 1.3.1
-      '@azure/core-util': 1.13.1
-      '@azure/logger': 1.3.0
-      '@typespec/ts-http-runtime': 0.3.3
-      tslib: 2.8.1
-    transitivePeerDependencies:
-      - supports-color
+      tslib: 2.9.1
 
   '@azure/core-rest-pipeline@1.25.1':
     dependencies:
@@ -12632,19 +12534,15 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@azure/core-tracing@1.3.1':
-    dependencies:
-      tslib: 2.8.1
-
   '@azure/core-tracing@1.4.0':
     dependencies:
       tslib: 2.9.1
 
   '@azure/core-util@1.13.1':
     dependencies:
-      '@azure/abort-controller': 2.1.2
+      '@azure/abort-controller': 2.2.0
       '@typespec/ts-http-runtime': 0.3.3
-      tslib: 2.8.1
+      tslib: 2.9.1
     transitivePeerDependencies:
       - supports-color
 
@@ -12665,56 +12563,49 @@ snapshots:
 
   '@azure/identity@4.13.0':
     dependencies:
-      '@azure/abort-controller': 2.1.2
-      '@azure/core-auth': 1.10.1
-      '@azure/core-client': 1.10.1
-      '@azure/core-rest-pipeline': 1.22.2
-      '@azure/core-tracing': 1.3.1
-      '@azure/core-util': 1.13.1
-      '@azure/logger': 1.3.0
-      '@azure/msal-browser': 4.27.0
+      '@azure/abort-controller': 2.2.0
+      '@azure/core-auth': 1.11.0
+      '@azure/core-client': 1.11.2
+      '@azure/core-rest-pipeline': 1.25.1
+      '@azure/core-tracing': 1.4.0
+      '@azure/core-util': 1.14.0
+      '@azure/logger': 1.4.0
+      '@azure/msal-browser': 4.30.0
       '@azure/msal-node': 3.8.7
       open: 10.2.0
-      tslib: 2.8.1
+      tslib: 2.9.1
     transitivePeerDependencies:
       - supports-color
 
   '@azure/keyvault-common@2.0.0':
     dependencies:
-      '@azure/abort-controller': 2.1.2
-      '@azure/core-auth': 1.10.1
-      '@azure/core-client': 1.10.1
-      '@azure/core-rest-pipeline': 1.22.2
-      '@azure/core-tracing': 1.3.1
-      '@azure/core-util': 1.13.1
-      '@azure/logger': 1.3.0
-      tslib: 2.8.1
+      '@azure/abort-controller': 2.2.0
+      '@azure/core-auth': 1.11.0
+      '@azure/core-client': 1.11.2
+      '@azure/core-rest-pipeline': 1.25.1
+      '@azure/core-tracing': 1.4.0
+      '@azure/core-util': 1.14.0
+      '@azure/logger': 1.4.0
+      tslib: 2.9.1
     transitivePeerDependencies:
       - supports-color
 
   '@azure/keyvault-keys@4.10.0(@azure/core-client@1.11.2)':
     dependencies:
       '@azure-rest/core-client': 2.5.1
-      '@azure/abort-controller': 2.1.2
-      '@azure/core-auth': 1.10.1
-      '@azure/core-http-compat': 2.3.2(@azure/core-client@1.11.2)(@azure/core-rest-pipeline@1.22.2)
+      '@azure/abort-controller': 2.2.0
+      '@azure/core-auth': 1.11.0
+      '@azure/core-http-compat': 2.3.2(@azure/core-client@1.11.2)(@azure/core-rest-pipeline@1.25.1)
       '@azure/core-lro': 2.7.2
       '@azure/core-paging': 1.6.2
-      '@azure/core-rest-pipeline': 1.22.2
-      '@azure/core-tracing': 1.3.1
-      '@azure/core-util': 1.13.1
+      '@azure/core-rest-pipeline': 1.25.1
+      '@azure/core-tracing': 1.4.0
+      '@azure/core-util': 1.14.0
       '@azure/keyvault-common': 2.0.0
-      '@azure/logger': 1.3.0
-      tslib: 2.8.1
+      '@azure/logger': 1.4.0
+      tslib: 2.9.1
     transitivePeerDependencies:
       - '@azure/core-client'
-      - supports-color
-
-  '@azure/logger@1.3.0':
-    dependencies:
-      '@typespec/ts-http-runtime': 0.3.3
-      tslib: 2.8.1
-    transitivePeerDependencies:
       - supports-color
 
   '@azure/logger@1.4.0':
@@ -12724,13 +12615,13 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@azure/msal-browser@4.27.0':
+  '@azure/msal-browser@4.30.0':
     dependencies:
-      '@azure/msal-common': 15.13.3
-
-  '@azure/msal-common@15.13.3': {}
+      '@azure/msal-common': 15.17.0
 
   '@azure/msal-common@15.14.2': {}
+
+  '@azure/msal-common@15.17.0': {}
 
   '@azure/msal-node@3.8.7':
     dependencies:
@@ -12738,9 +12629,9 @@ snapshots:
       jsonwebtoken: 9.0.3
       uuid: 8.3.2
 
-  '@azure/msal-react@3.0.23(@azure/msal-browser@4.27.0)(react@19.3.1)':
+  '@azure/msal-react@3.0.29(@azure/msal-browser@4.30.0)(react@19.3.1)':
     dependencies:
-      '@azure/msal-browser': 4.27.0
+      '@azure/msal-browser': 4.30.0
       react: 19.3.1
 
   '@babel/code-frame@7.29.0':
@@ -12949,8 +12840,6 @@ snapshots:
   '@babel/runtime@7.22.10':
     dependencies:
       regenerator-runtime: 0.14.1
-
-  '@babel/runtime@7.28.4': {}
 
   '@babel/runtime@7.29.19': {}
 
@@ -13287,7 +13176,7 @@ snapshots:
     dependencies:
       graphql: 16.15.0
 
-  '@escape.tech/graphql-armor@3.2.1(@apollo/server@5.5.0(graphql@16.15.0))(@envelop/core@5.6.1)(@escape.tech/graphql-armor-types@0.7.1)':
+  '@escape.tech/graphql-armor@3.2.1(@apollo/server@5.5.4(graphql@16.15.0))(@envelop/core@5.6.1)(@escape.tech/graphql-armor-types@0.7.1)':
     dependencies:
       '@escape.tech/graphql-armor-block-field-suggestions': 3.0.2
       '@escape.tech/graphql-armor-cost-limit': 2.4.4
@@ -13297,7 +13186,7 @@ snapshots:
       '@escape.tech/graphql-armor-max-tokens': 2.5.2
       graphql: 16.15.0
     optionalDependencies:
-      '@apollo/server': 5.5.0(graphql@16.15.0)
+      '@apollo/server': 5.5.4(graphql@16.15.0)
       '@envelop/core': 5.6.1
       '@escape.tech/graphql-armor-types': 0.7.1
 
@@ -14186,10 +14075,10 @@ snapshots:
 
   '@graphql-tools/schema@10.0.31(graphql@16.15.0)':
     dependencies:
-      '@graphql-tools/merge': 9.1.7(graphql@16.15.0)
+      '@graphql-tools/merge': 9.2.8(graphql@16.15.0)
       '@graphql-tools/utils': 11.2.2(graphql@16.15.0)
       graphql: 16.15.0
-      tslib: 2.8.1
+      tslib: 2.9.1
 
   '@graphql-tools/schema@10.1.5(graphql@16.15.0)':
     dependencies:
@@ -15063,6 +14952,8 @@ snapshots:
 
   '@js-joda/core@5.7.0': {}
 
+  '@js-joda/core@6.3.2': {}
+
   '@js-sdsl/ordered-map@4.4.2': {}
 
   '@jsep-plugin/assignment@1.4.0(jsep@1.6.0)':
@@ -15260,6 +15151,22 @@ snapshots:
       '@mikro-orm/core': 6.6.20
       fs-extra: 11.3.3
       knex: 3.2.10(tedious@19.2.1(@azure/core-client@1.11.2))
+      sqlstring: 2.3.3
+    transitivePeerDependencies:
+      - mysql
+      - mysql2
+      - pg
+      - pg-native
+      - pg-query-stream
+      - sqlite3
+      - supports-color
+      - tedious
+
+  '@mikro-orm/knex@6.6.20(@mikro-orm/core@6.6.20)(tedious@19.2.2(@azure/core-client@1.11.2))':
+    dependencies:
+      '@mikro-orm/core': 6.6.20
+      fs-extra: 11.3.3
+      knex: 3.2.10(tedious@19.2.2(@azure/core-client@1.11.2))
       sqlstring: 2.3.3
     transitivePeerDependencies:
       - mysql
@@ -15718,9 +15625,9 @@ snapshots:
       rimraf: 3.0.2
     optional: true
 
-  '@okta/okta-auth-js@7.14.0(encoding@0.1.14)':
+  '@okta/okta-auth-js@7.14.5(encoding@0.1.14)':
     dependencies:
-      '@babel/runtime': 7.28.4
+      '@babel/runtime': 7.29.19
       '@peculiar/webcrypto': 1.5.0
       Base64: 1.1.0
       atob: 2.1.2
@@ -15751,10 +15658,10 @@ snapshots:
       '@opentelemetry/api': 1.10.0
       '@opentelemetry/semantic-conventions': 1.45.0
 
-  '@opentelemetry/core@2.5.1(@opentelemetry/api@1.10.0)':
+  '@opentelemetry/core@2.12.1(@opentelemetry/api@1.10.0)':
     dependencies:
       '@opentelemetry/api': 1.10.0
-      '@opentelemetry/semantic-conventions': 1.39.0
+      '@opentelemetry/semantic-conventions': 1.45.0
 
   '@opentelemetry/core@3.1.2(@opentelemetry/api@1.10.0)':
     dependencies:
@@ -15885,11 +15792,11 @@ snapshots:
       '@opentelemetry/core': 2.12.0(@opentelemetry/api@1.10.0)
       '@opentelemetry/semantic-conventions': 1.45.0
 
-  '@opentelemetry/resources@2.5.1(@opentelemetry/api@1.10.0)':
+  '@opentelemetry/resources@2.12.1(@opentelemetry/api@1.10.0)':
     dependencies:
       '@opentelemetry/api': 1.10.0
-      '@opentelemetry/core': 2.5.1(@opentelemetry/api@1.10.0)
-      '@opentelemetry/semantic-conventions': 1.39.0
+      '@opentelemetry/core': 2.12.1(@opentelemetry/api@1.10.0)
+      '@opentelemetry/semantic-conventions': 1.45.0
 
   '@opentelemetry/resources@3.1.2(@opentelemetry/api@1.10.0)':
     dependencies:
@@ -15968,8 +15875,6 @@ snapshots:
       '@opentelemetry/core': 3.1.2(@opentelemetry/api@1.10.0)
       '@opentelemetry/resources': 3.1.2(@opentelemetry/api@1.10.0)
       '@opentelemetry/semantic-conventions': 1.45.0
-
-  '@opentelemetry/semantic-conventions@1.39.0': {}
 
   '@opentelemetry/semantic-conventions@1.45.0': {}
 
@@ -16241,7 +16146,7 @@ snapshots:
     dependencies:
       '@peculiar/asn1-schema': 2.6.0
       asn1js: 3.0.7
-      tslib: 2.8.1
+      tslib: 2.9.1
 
   '@peculiar/asn1-cms@2.6.1':
     dependencies:
@@ -16249,21 +16154,21 @@ snapshots:
       '@peculiar/asn1-x509': 2.6.1
       '@peculiar/asn1-x509-attr': 2.6.1
       asn1js: 3.0.7
-      tslib: 2.8.1
+      tslib: 2.9.1
 
   '@peculiar/asn1-csr@2.6.1':
     dependencies:
       '@peculiar/asn1-schema': 2.6.0
       '@peculiar/asn1-x509': 2.6.1
       asn1js: 3.0.7
-      tslib: 2.8.1
+      tslib: 2.9.1
 
   '@peculiar/asn1-ecc@2.6.1':
     dependencies:
       '@peculiar/asn1-schema': 2.6.0
       '@peculiar/asn1-x509': 2.6.1
       asn1js: 3.0.7
-      tslib: 2.8.1
+      tslib: 2.9.1
 
   '@peculiar/asn1-pfx@2.6.1':
     dependencies:
@@ -16272,14 +16177,14 @@ snapshots:
       '@peculiar/asn1-rsa': 2.6.1
       '@peculiar/asn1-schema': 2.6.0
       asn1js: 3.0.7
-      tslib: 2.8.1
+      tslib: 2.9.1
 
   '@peculiar/asn1-pkcs8@2.6.1':
     dependencies:
       '@peculiar/asn1-schema': 2.6.0
       '@peculiar/asn1-x509': 2.6.1
       asn1js: 3.0.7
-      tslib: 2.8.1
+      tslib: 2.9.1
 
   '@peculiar/asn1-pkcs9@2.6.1':
     dependencies:
@@ -16290,51 +16195,45 @@ snapshots:
       '@peculiar/asn1-x509': 2.6.1
       '@peculiar/asn1-x509-attr': 2.6.1
       asn1js: 3.0.7
-      tslib: 2.8.1
+      tslib: 2.9.1
 
   '@peculiar/asn1-rsa@2.6.1':
     dependencies:
       '@peculiar/asn1-schema': 2.6.0
       '@peculiar/asn1-x509': 2.6.1
       asn1js: 3.0.7
-      tslib: 2.8.1
-
-  '@peculiar/asn1-schema@2.5.0':
-    dependencies:
-      asn1js: 3.0.6
-      pvtsutils: 1.3.6
-      tslib: 2.8.1
+      tslib: 2.9.1
 
   '@peculiar/asn1-schema@2.6.0':
     dependencies:
       asn1js: 3.0.7
       pvtsutils: 1.3.6
-      tslib: 2.8.1
+      tslib: 2.9.1
 
   '@peculiar/asn1-x509-attr@2.6.1':
     dependencies:
       '@peculiar/asn1-schema': 2.6.0
       '@peculiar/asn1-x509': 2.6.1
       asn1js: 3.0.7
-      tslib: 2.8.1
+      tslib: 2.9.1
 
   '@peculiar/asn1-x509@2.6.1':
     dependencies:
       '@peculiar/asn1-schema': 2.6.0
       asn1js: 3.0.7
       pvtsutils: 1.3.6
-      tslib: 2.8.1
+      tslib: 2.9.1
 
   '@peculiar/json-schema@1.1.12':
     dependencies:
-      tslib: 2.8.1
+      tslib: 2.9.1
 
   '@peculiar/webcrypto@1.5.0':
     dependencies:
-      '@peculiar/asn1-schema': 2.5.0
+      '@peculiar/asn1-schema': 2.6.0
       '@peculiar/json-schema': 1.1.12
       pvtsutils: 1.3.6
-      tslib: 2.8.1
+      tslib: 2.9.1
       webcrypto-core: 1.8.1
 
   '@peculiar/x509@1.14.3':
@@ -16348,7 +16247,7 @@ snapshots:
       '@peculiar/asn1-x509': 2.6.1
       pvtsutils: 1.3.6
       reflect-metadata: 0.2.2
-      tslib: 2.8.1
+      tslib: 2.9.1
       tsyringe: 4.10.0
 
   '@pinojs/redact@0.4.0': {}
@@ -16974,7 +16873,7 @@ snapshots:
 
   '@simplewebauthn/browser@13.3.0': {}
 
-  '@simplewebauthn/server@13.3.0':
+  '@simplewebauthn/server@13.3.3':
     dependencies:
       '@hexagon/base64': 1.1.28
       '@levischuck/tiny-cbor': 0.2.11
@@ -17372,11 +17271,6 @@ snapshots:
     dependencies:
       '@types/node': 26.6.12
 
-  '@types/body-parser@1.19.6':
-    dependencies:
-      '@types/connect': 3.4.38
-      '@types/node': 26.6.12
-
   '@types/cacheable-request@6.0.3':
     dependencies:
       '@types/http-cache-semantics': 4.0.4
@@ -17396,10 +17290,6 @@ snapshots:
   '@types/codemirror@5.60.16':
     dependencies:
       '@types/tern': 0.23.9
-
-  '@types/connect@3.4.38':
-    dependencies:
-      '@types/node': 26.6.12
 
   '@types/convert-source-map@2.0.3': {}
 
@@ -17444,20 +17334,6 @@ snapshots:
 
   '@types/estree@1.0.9': {}
 
-  '@types/express-serve-static-core@4.19.7':
-    dependencies:
-      '@types/node': 26.6.12
-      '@types/qs': 6.14.0
-      '@types/range-parser': 1.2.7
-      '@types/send': 1.2.0
-
-  '@types/express@4.17.23':
-    dependencies:
-      '@types/body-parser': 1.19.6
-      '@types/express-serve-static-core': 4.19.7
-      '@types/qs': 6.14.0
-      '@types/serve-static': 1.15.9
-
   '@types/gensync@1.0.5': {}
 
   '@types/graphql-deduplicator@2.0.2': {}
@@ -17472,8 +17348,6 @@ snapshots:
       hoist-non-react-statics: 3.3.2
 
   '@types/http-cache-semantics@4.0.4': {}
-
-  '@types/http-errors@2.0.5': {}
 
   '@types/istanbul-lib-coverage@2.0.6': {}
 
@@ -17528,8 +17402,6 @@ snapshots:
 
   '@types/methods@1.1.4': {}
 
-  '@types/mime@1.3.5': {}
-
   '@types/ms@2.1.0': {}
 
   '@types/node@26.6.12':
@@ -17557,10 +17429,6 @@ snapshots:
   '@types/pluralize@0.0.33': {}
 
   '@types/prismjs@1.26.6': {}
-
-  '@types/qs@6.14.0': {}
-
-  '@types/range-parser@1.2.7': {}
 
   '@types/react-dom@19.3.0(@types/react@19.3.3)':
     dependencies:
@@ -17598,21 +17466,6 @@ snapshots:
       '@types/node': 26.6.12
 
   '@types/semver@7.8.0': {}
-
-  '@types/send@0.17.5':
-    dependencies:
-      '@types/mime': 1.3.5
-      '@types/node': 26.6.12
-
-  '@types/send@1.2.0':
-    dependencies:
-      '@types/node': 26.6.12
-
-  '@types/serve-static@1.15.9':
-    dependencies:
-      '@types/http-errors': 2.0.5
-      '@types/node': 26.6.12
-      '@types/send': 0.17.5
 
   '@types/stack-utils@2.0.3': {}
 
@@ -17779,7 +17632,7 @@ snapshots:
     dependencies:
       http-proxy-agent: 7.0.2
       https-proxy-agent: 7.0.6
-      tslib: 2.8.1
+      tslib: 2.9.1
     transitivePeerDependencies:
       - supports-color
 
@@ -17874,7 +17727,7 @@ snapshots:
 
   '@whatwg-node/promise-helpers@1.3.2':
     dependencies:
-      tslib: 2.8.1
+      tslib: 2.9.1
 
   '@whatwg-node/promise-helpers@2.0.2':
     dependencies:
@@ -17882,19 +17735,19 @@ snapshots:
 
   '@wry/caches@1.0.1':
     dependencies:
-      tslib: 2.8.1
+      tslib: 2.9.1
 
   '@wry/context@0.7.4':
     dependencies:
-      tslib: 2.8.1
+      tslib: 2.9.1
 
   '@wry/equality@0.5.7':
     dependencies:
-      tslib: 2.8.1
+      tslib: 2.9.1
 
   '@wry/trie@0.5.0':
     dependencies:
-      tslib: 2.8.1
+      tslib: 2.9.1
 
   Base64@1.1.0: {}
 
@@ -18015,17 +17868,11 @@ snapshots:
 
   asap@2.0.6: {}
 
-  asn1js@3.0.6:
-    dependencies:
-      pvtsutils: 1.3.6
-      pvutils: 1.1.3
-      tslib: 2.8.1
-
   asn1js@3.0.7:
     dependencies:
       pvtsutils: 1.3.6
       pvutils: 1.1.5
-      tslib: 2.8.1
+      tslib: 2.9.1
 
   assertion-error@2.0.1: {}
 
@@ -18670,7 +18517,7 @@ snapshots:
 
   cross-inspect@1.0.1:
     dependencies:
-      tslib: 2.8.1
+      tslib: 2.9.1
 
   cross-spawn@7.1.2:
     dependencies:
@@ -19859,20 +19706,15 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  graphql-query-complexity@1.1.0(graphql@16.15.0):
+  graphql-query-complexity@1.1.1(graphql@16.15.0):
     dependencies:
       graphql: 16.15.0
       lodash.get: 4.4.2
 
-  graphql-scalars@1.25.0(graphql@16.15.0):
+  graphql-scalars@1.26.0(graphql@16.15.0):
     dependencies:
       graphql: 16.15.0
-      tslib: 2.8.1
-
-  graphql-tag@2.12.6(graphql@16.15.0):
-    dependencies:
-      graphql: 16.15.0
-      tslib: 2.8.1
+      tslib: 2.9.1
 
   graphql-tag@2.13.0(graphql@16.15.0):
     dependencies:
@@ -20475,9 +20317,8 @@ snapshots:
       ecdsa-sig-formatter: 1.0.11
       safe-buffer: 5.2.1
 
-  jwks-rsa@3.2.0:
+  jwks-rsa@3.2.2:
     dependencies:
-      '@types/express': 4.17.23
       '@types/jsonwebtoken': 9.0.10
       debug: 4.4.3
       jose: 4.15.9
@@ -20662,6 +20503,27 @@ snapshots:
       tildify: 2.0.0
     optionalDependencies:
       tedious: 19.2.1(@azure/core-client@1.11.2)
+    transitivePeerDependencies:
+      - supports-color
+
+  knex@3.2.10(tedious@19.2.2(@azure/core-client@1.11.2)):
+    dependencies:
+      colorette: 2.0.19
+      commander: 10.0.1
+      debug: 4.3.4
+      escalade: 3.2.0
+      esm: 3.2.25
+      get-package-type: 0.1.0
+      getopts: 2.3.0
+      interpret: 2.2.0
+      lodash: 4.18.1
+      pg-connection-string: 2.6.2
+      rechoir: 0.8.0
+      resolve-from: 5.0.0
+      tarn: 3.1.2
+      tildify: 2.0.0
+    optionalDependencies:
+      tedious: 19.2.2(@azure/core-client@1.11.2)
     transitivePeerDependencies:
       - supports-color
 
@@ -20919,8 +20781,6 @@ snapshots:
     dependencies:
       fault: 1.0.4
       highlight.js: 10.7.3
-
-  lru-cache@11.2.7: {}
 
   lru-cache@11.6.0: {}
 
@@ -21384,7 +21244,7 @@ snapshots:
       '@wry/caches': 1.0.1
       '@wry/context': 0.7.4
       '@wry/trie': 0.5.0
-      tslib: 2.8.1
+      tslib: 2.9.1
 
   optionator@0.9.4:
     dependencies:
@@ -21645,7 +21505,7 @@ snapshots:
 
   path-scurry@2.0.2:
     dependencies:
-      lru-cache: 11.2.7
+      lru-cache: 11.6.0
       minipass: 7.1.3
 
   path-scurry@4.1.2: {}
@@ -22006,9 +21866,7 @@ snapshots:
 
   pvtsutils@1.3.6:
     dependencies:
-      tslib: 2.8.1
-
-  pvutils@1.1.3: {}
+      tslib: 2.9.1
 
   pvutils@1.1.5: {}
 
@@ -22912,6 +22770,22 @@ snapshots:
       - '@azure/core-client'
       - supports-color
 
+  tedious@19.2.2(@azure/core-client@1.11.2):
+    dependencies:
+      '@azure/core-auth': 1.11.0
+      '@azure/identity': 4.13.0
+      '@azure/keyvault-keys': 4.10.0(@azure/core-client@1.11.2)
+      '@js-joda/core': 6.3.2
+      '@types/node': 26.6.12
+      bl: 6.1.6
+      iconv-lite: 0.7.3
+      js-md4: 0.3.2
+      native-duplexpair: 1.0.0
+      sprintf-js: 1.1.3
+    transitivePeerDependencies:
+      - '@azure/core-client'
+      - supports-color
+
   thread-stream@4.2.1:
     dependencies:
       real-require: 1.0.0
@@ -23004,7 +22878,7 @@ snapshots:
 
   ts-invariant@0.10.3:
     dependencies:
-      tslib: 2.8.1
+      tslib: 2.9.1
 
   ts-log@2.2.7: {}
 
@@ -23207,8 +23081,6 @@ snapshots:
 
   util-deprecate@1.0.2: {}
 
-  uuid@11.1.0: {}
-
   uuid@8.3.2: {}
 
   validate-npm-package-name@8.0.0: {}
@@ -23297,9 +23169,9 @@ snapshots:
     dependencies:
       '@peculiar/asn1-schema': 2.6.0
       '@peculiar/json-schema': 1.1.12
-      asn1js: 3.0.6
+      asn1js: 3.0.7
       pvtsutils: 1.3.6
-      tslib: 2.8.1
+      tslib: 2.9.1
 
   webcrypto-shim@0.1.7: {}
 
@@ -23406,7 +23278,7 @@ snapshots:
     dependencies:
       is-wsl: 3.1.1
 
-  xero-node@13.3.1:
+  xero-node@13.5.0:
     dependencies:
       axios: 1.13.2
       openid-client: 5.7.1

@@ -29,7 +29,7 @@
 		"graphql": "16"
 	},
 	"dependencies": {
-		"@apollo/client": "3.13.5",
+		"@apollo/client": "3.14.1",
 		"@exogee/graphweaver-admin-ui-components": "workspace:*",
 		"@exogee/graphweaver-ui": "workspace:*",
 		"@mantine/core": "9.9.1",

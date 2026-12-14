@@ -16,7 +16,7 @@
 		"version": "npm version --no-git-tag-version"
 	},
 	"dependencies": {
-		"@apollo/server": "5.5.0",
+		"@apollo/server": "5.5.4",
 		"@as-integrations/aws-lambda": "4.1.0",
 		"@exogee/graphweaver": "workspace:*",
 		"@exogee/graphweaver-admin-ui-components": "workspace:*",
@@ -30,7 +30,7 @@
 		"@mikro-orm/core": "6.6.20",
 		"@mikro-orm/knex": "6.6.20",
 		"@mikro-orm/sqlite": "6.6.20",
-		"@okta/okta-auth-js": "7.14.0",
+		"@okta/okta-auth-js": "7.14.5",
 		"graphql": "16.15.0",
 		"graphweaver": "workspace:*",
 		"mikro-orm-sqlite-wasm": "workspace:*",

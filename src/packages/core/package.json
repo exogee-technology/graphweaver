@@ -26,14 +26,14 @@
 		"lib"
 	],
 	"dependencies": {
-		"@apollo/server": "5.5.0",
+		"@apollo/server": "5.5.4",
 		"@exogee/graphweaver-scalars": "workspace:*",
 		"@exogee/logger": "workspace:*",
 		"@graphql-tools/utils": "13.2.3",
 		"@opentelemetry/api": "1.10.0",
-		"@opentelemetry/core": "2.5.1",
+		"@opentelemetry/core": "2.12.1",
 		"@opentelemetry/exporter-trace-otlp-http": "0.302.0",
-		"@opentelemetry/resources": "2.5.1",
+		"@opentelemetry/resources": "2.12.1",
 		"@opentelemetry/sdk-node": "0.302.0",
 		"@opentelemetry/sdk-trace-base": "2.12.0",
 		"async-mutex": "0.5.0",
@@ -41,7 +41,7 @@
 		"dataloader": "2.2.3",
 		"graphql": "16.15.0",
 		"graphql-parse-resolve-info": "4.14.1",
-		"graphql-query-complexity": "1.1.0",
+		"graphql-query-complexity": "1.1.1",
 		"pluralize": "8.0.0"
 	},
 	"devDependencies": {

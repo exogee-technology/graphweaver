@@ -22,7 +22,7 @@
 		"version": "npm version --no-git-tag-version"
 	},
 	"dependencies": {
-		"@apollo/server": "5.5.0",
+		"@apollo/server": "5.5.4",
 		"@as-integrations/aws-lambda": "4.1.0",
 		"@exogee/graphweaver": "workspace:*",
 		"@exogee/graphweaver-admin-ui-components": "workspace:*",
@@ -38,7 +38,7 @@
 		"@mikro-orm/postgresql": "6.6.20",
 		"class-validator": "0.15.1",
 		"graphql": "16.15.0",
-		"graphql-scalars": "1.25.0",
+		"graphql-scalars": "1.26.0",
 		"graphweaver": "workspace:*",
 		"json-bigint-patch": "0.0.9",
 		"mysql2": "3.26.6",
