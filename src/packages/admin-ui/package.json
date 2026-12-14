@@ -26,7 +26,7 @@
 		"version": "npm version --no-git-tag-version"
 	},
 	"peerDependencies": {
-		"graphql": "16"
+		"graphql": "^17.1.0"
 	},
 	"dependencies": {
 		"@apollo/client": "3.14.1",
@@ -52,7 +52,7 @@
 		"esbuild": "0.28.2",
 		"esbuild-plugin-copy": "2.1.1",
 		"glob": "15.0.3",
-		"graphql": "16.15.0",
+		"graphql": "17.1.0",
 		"typescript": "7.0.2",
 		"vite": "8.4.2"
 	},

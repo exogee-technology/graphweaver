@@ -29,7 +29,7 @@
 		"lib"
 	],
 	"dependencies": {
-		"@apollo/server": "5.5.4",
+		"@apollo/server": "6.0.0",
 		"@aws-sdk/client-secrets-manager": "3.1189.0",
 		"@exogee/graphweaver": "workspace:*",
 		"@exogee/graphweaver-server": "workspace:*",
@@ -48,7 +48,7 @@
 		"@mikro-orm/mysql": "7",
 		"@mikro-orm/postgresql": "7",
 		"@mikro-orm/sqlite": "7",
-		"graphql": "16",
+		"graphql": "^17.1.0",
 		"mikro-orm-sqlite-wasm": "workspace:*"
 	},
 	"peerDependenciesMeta": {
@@ -83,7 +83,7 @@
 		"@types/pluralize": "0.0.33",
 		"esbuild": "0.28.2",
 		"glob": "15.0.3",
-		"graphql": "16.15.0",
+		"graphql": "17.1.0",
 		"mikro-orm-sqlite-wasm": "workspace:*",
 		"tsx": "4.23.16",
 		"typescript": "7.0.2",

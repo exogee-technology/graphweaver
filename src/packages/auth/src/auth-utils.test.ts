@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { ForbiddenError } from 'apollo-server-errors';
+import { ForbiddenError } from './graphql-errors';
 import { requiredPermissionsForAction } from './auth-utils';
 import { AccessType } from './types';
 

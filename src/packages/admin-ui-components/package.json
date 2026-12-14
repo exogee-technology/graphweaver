@@ -77,7 +77,7 @@
 		"@mantine/notifications": "^9.7.0",
 		"dayjs": "^1.11.0",
 		"formik": "^2.4.6",
-		"graphql": "16",
+		"graphql": "^17.1.0",
 		"react": "^19.2.0",
 		"react-dom": "^19.2.0"
 	},
@@ -100,7 +100,7 @@
 		"eslint-plugin-storybook": "11.0.5",
 		"formik": "2.4.9",
 		"glob": "15.0.3",
-		"graphql": "16.15.0",
+		"graphql": "17.1.0",
 		"react": "19.3.1",
 		"react-dom": "19.3.1",
 		"storybook": "11.0.5",

@@ -1,6 +1,6 @@
 import { ApolloServerPlugin } from '@apollo/server';
 import { logger } from '@exogee/logger';
-import { AuthenticationError } from 'apollo-server-errors';
+import { AuthenticationError } from '../../graphql-errors';
 
 import {
 	AccessControlList,

@@ -25,7 +25,7 @@
 		"lib"
 	],
 	"dependencies": {
-		"@apollo/server": "5.5.4",
+		"@apollo/server": "6.0.0",
 		"@exogee/graphweaver": "workspace:*",
 		"@exogee/logger": "workspace:*",
 		"class-validator": "0.15.1",
@@ -33,13 +33,13 @@
 		"xero-node": "13.5.0"
 	},
 	"peerDependencies": {
-		"graphql": "16"
+		"graphql": "^17.1.0"
 	},
 	"devDependencies": {
 		"@types/node": "26.6.12",
 		"esbuild": "0.28.2",
 		"glob": "15.0.3",
-		"graphql": "16.15.0",
+		"graphql": "17.1.0",
 		"prettier": "3.10.2",
 		"react": "19.3.1",
 		"react-dom": "19.3.1",

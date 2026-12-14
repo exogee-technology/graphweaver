@@ -13,6 +13,8 @@ import {
 	GraphQLInt,
 	GraphQLList,
 	GraphQLNonNull,
+	GraphQLNullableInputType,
+	GraphQLNullableOutputType,
 	GraphQLObjectType,
 	GraphQLObjectTypeExtensions,
 	GraphQLOutputType,
@@ -20,6 +22,7 @@ import {
 	GraphQLSchema,
 	GraphQLString,
 	GraphQLUnionType,
+	assertNullableType,
 	isListType,
 	isNonNullType,
 	isObjectType,
@@ -309,13 +312,13 @@ const graphQLTypeForScalarEnumOrUnion = (
 	return graphQLScalarForTypeScriptType(type);
 };
 
-type GraphQLInputTypes =
-	| GraphQLInputType
-	| GraphQLScalarType
-	| GraphQLEnumType
-	| GraphQLUnionType
-	| GraphQLList<any>
-	| GraphQLNonNull<any>;
+// graphql types GraphQLNonNull by the nullable type it wraps. These keep the field types built
+// here typed as output or input types, and throw for a type that is already non-null, as graphql does.
+const nonNullOutputType = (type: GraphQLOutputType) =>
+	new GraphQLNonNull(assertNullableType(type) as GraphQLNullableOutputType);
+
+const nonNullInputType = (type: GraphQLInputType) =>
+	new GraphQLNonNull(assertNullableType(type) as GraphQLNullableInputType);
 
 const graphQLTypeForInput = (
 	input: InputTypeMetadata<any, any>,
@@ -336,22 +339,26 @@ const graphQLTypeForInput = (
 					try {
 						// Let's try to resolve the GraphQL type involved here.
 						const { fieldType, isList, metadata } = getFieldTypeWithMetadata(field.getType);
-						let graphQLType: GraphQLInputTypes | undefined = undefined;
+						let graphQLType: GraphQLInputType;
 
 						if (isInputMetadata(metadata)) {
 							graphQLType = graphQLTypeForInput(metadata, entityFilter);
 						} else {
-							graphQLType = graphQLTypeForScalarEnumOrUnion(metadata, fieldType, entityFilter);
+							graphQLType = graphQLTypeForScalarEnumOrUnion(
+								metadata,
+								fieldType,
+								entityFilter
+							) as GraphQLInputType;
 						}
 
 						// If it's an array, wrap it in a list and make it not nullable within the list.
 						if (isList) {
-							graphQLType = new GraphQLList(new GraphQLNonNull(graphQLType));
+							graphQLType = new GraphQLList(nonNullInputType(graphQLType));
 						}
 
 						// And finally, if it's not marked as nullable, wrap whatever it is in Non Null.
 						if (!field.nullable) {
-							graphQLType = new GraphQLNonNull(graphQLType);
+							graphQLType = nonNullInputType(graphQLType);
 						}
 
 						fields[field.name] = { type: graphQLType };
@@ -397,7 +404,7 @@ export const graphQLTypeForEntity = (
 				for (const field of Object.values(entity.fields)) {
 					// Let's try to resolve the GraphQL type involved here.
 					const { fieldType, isList, metadata } = getFieldTypeWithMetadata(field.getType);
-					let graphQLType: GraphQLOutputType | undefined;
+					let graphQLType: GraphQLOutputType;
 					let resolve = undefined;
 					const args: ObjMap<GraphQLArgumentConfig> = {};
 
@@ -426,12 +433,12 @@ export const graphQLTypeForEntity = (
 
 						// If it's an array, wrap it in a list and make it not nullable within the list.
 						if (isList) {
-							graphQLType = new GraphQLList(new GraphQLNonNull(graphQLType));
+							graphQLType = new GraphQLList(nonNullOutputType(graphQLType));
 						}
 
 						// And finally, if it's not marked as nullable, wrap whatever it is in Non Null.
 						if (!field.nullable) {
-							graphQLType = new GraphQLNonNull(graphQLType);
+							graphQLType = nonNullOutputType(graphQLType);
 						}
 
 						if (fields[field.name]) {
@@ -719,7 +726,7 @@ const generateGraphQLInputFieldsForEntity =
 				typeof field.defaultValue === 'undefined' &&
 				field.relationshipInfo === undefined
 			) {
-				fields[field.name] = { type: new GraphQLNonNull(fields[field.name].type) };
+				fields[field.name] = { type: nonNullInputType(fields[field.name].type) };
 			}
 		}
 
@@ -918,15 +925,19 @@ class SchemaBuilderImplementation {
 
 				const { fieldType, metadata, isList } = getFieldTypeWithMetadata(getType);
 
-				let inputType: GraphQLInputTypes;
+				let inputType: GraphQLInputType;
 				if (isInputMetadata(metadata)) {
 					inputType = graphQLTypeForInput(metadata, entityFilter);
 				} else {
-					inputType = graphQLTypeForScalarEnumOrUnion(metadata, fieldType, entityFilter);
+					inputType = graphQLTypeForScalarEnumOrUnion(
+						metadata,
+						fieldType,
+						entityFilter
+					) as GraphQLInputType;
 				}
 
 				if (isArgMetadata(details) && !details.nullable) {
-					inputType = new GraphQLNonNull(inputType);
+					inputType = nonNullInputType(inputType);
 				}
 
 				if (isList) {

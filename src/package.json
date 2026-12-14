@@ -55,9 +55,15 @@
 			"@mikro-orm/postgresql": "7.2.14",
 			"@mikro-orm/mysql": "7.2.14",
 			"@mikro-orm/sqlite": "7.2.14",
-			"graphql": "16.15.0"
+			"graphql": "17.1.0"
 		},
 		"peerDependencyRules": {
+			"allowedVersions": {
+				"@as-integrations/aws-lambda>@apollo/server": "6",
+				"@as-integrations/azure-functions>@apollo/server": "6",
+				"@as-integrations/fastify>@apollo/server": "6",
+				"@escape.tech/graphql-armor>@apollo/server": "6"
+			},
 			"ignoreMissing": [
 				"serverless"
 			]

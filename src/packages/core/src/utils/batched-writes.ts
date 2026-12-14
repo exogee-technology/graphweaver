@@ -104,7 +104,7 @@ export const generateOperationBatches = async <G = unknown, D = unknown>(
 		(targetNodeId: string, foreignKey: string, isRelatedFieldList = false) =>
 		(value: (G & (object | undefined)) | null) => {
 			const targetNode = nodes.get(targetNodeId);
-			if (!targetNode || !value || !value.hasOwnProperty(primaryKey)) {
+			if (!targetNode || !value || !Object.hasOwn(value, primaryKey)) {
 				throw new Error(`Source node ${targetNodeId} not found`);
 			}
 

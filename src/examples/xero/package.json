@@ -27,8 +27,7 @@
 	],
 	"dependencies": {
 		"@apollo/client": "3.14.1",
-		"@apollo/server": "5.5.4",
-		"@as-integrations/aws-lambda": "4.1.0",
+		"@apollo/server": "6.0.0",
 		"@exogee/graphweaver": "workspace:*",
 		"@exogee/graphweaver-admin-ui": "workspace:*",
 		"@exogee/graphweaver-admin-ui-components": "workspace:*",
@@ -46,7 +45,7 @@
 		"async-mutex": "0.5.0",
 		"class-validator": "0.15.1",
 		"decimal.js": "10.6.0",
-		"graphql": "16.15.0",
+		"graphql": "17.1.0",
 		"graphweaver": "workspace:*",
 		"prop-types": "15.8.1",
 		"react": "19.3.1",

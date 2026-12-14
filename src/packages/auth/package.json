@@ -28,14 +28,13 @@
 		"lib"
 	],
 	"dependencies": {
-		"@apollo/server": "5.5.4",
+		"@apollo/server": "6.0.0",
 		"@exogee/graphweaver": "workspace:*",
 		"@exogee/graphweaver-scalars": "workspace:*",
 		"@exogee/graphweaver-server": "workspace:*",
 		"@exogee/logger": "workspace:*",
 		"@simplewebauthn/server": "14.2.0",
-		"apollo-server-errors": "3.3.1",
-		"graphql": "16.15.0",
+		"graphql": "17.1.0",
 		"hash-wasm": "4.13.0",
 		"jsonwebtoken": "9.0.3",
 		"jwks-rsa": "4.1.0",

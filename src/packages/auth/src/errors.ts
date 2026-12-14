@@ -1,10 +1,10 @@
-import { ApolloError } from 'apollo-server-errors';
 import { graphweaverMetadata } from '@exogee/graphweaver';
 
+import { ApolloError } from './graphql-errors';
 import { AuthenticationMethod } from './types';
 import { FieldDetails } from './auth-utils';
 
-export { ForbiddenError } from 'apollo-server-errors';
+export { AuthenticationError, ForbiddenError, ValidationError } from './graphql-errors';
 
 export enum ErrorCodes {
 	CHALLENGE = 'CHALLENGE',
@@ -12,18 +12,20 @@ export enum ErrorCodes {
 }
 
 export class ChallengeError extends ApolloError {
+	declare readonly extensions: {
+		code: ErrorCodes.CHALLENGE;
+		providers: AuthenticationMethod[];
+	};
+
 	constructor(
 		message: string,
-		public extensions: {
+		extensions: {
 			code?: ErrorCodes.CHALLENGE;
 			providers: AuthenticationMethod[];
 		}
 	) {
 		super(message, ErrorCodes.CHALLENGE, extensions);
-		this.code = ErrorCodes.CHALLENGE;
-		this.extensions = { ...this.extensions, code: this.code };
-
-		Object.defineProperty(this, 'name', { value: 'ChallengeError' });
+		this.name = 'ChallengeError';
 	}
 }
 
@@ -39,52 +41,35 @@ export enum FieldLocation {
 	INPUT = 'INPUT',
 }
 
-export class RestrictedFieldError extends ApolloError {
-	constructor(
-		private entityName: string,
-		private field: FieldDetails
-	) {
-		super('');
-
-		switch (this.field.location) {
-			case FieldLocation.FIELD:
-				this.formatFieldMessage();
-				break;
-			case FieldLocation.NESTED_FILTER:
-				this.formatFilterMessage();
-				break;
-			case FieldLocation.FILTER:
-				this.formatArgMessage();
-				break;
-			case FieldLocation.INPUT:
-				this.formatArgMessage();
-				break;
-			default:
-				throw new Error(`Unknown field location: ${this.field.location}`);
+const restrictedFieldMessage = (entityName: string, field: FieldDetails) => {
+	switch (field.location) {
+		case FieldLocation.FIELD:
+			return {
+				message: `Cannot query field "${field.name}" on type "${entityName}". [Suggestion hidden]?`,
+				code: RestrictedFieldErrorCode.GRAPHQL_VALIDATION_FAILED,
+			};
+		case FieldLocation.NESTED_FILTER: {
+			const entity = graphweaverMetadata.getEntityByName(entityName);
+			return {
+				message: `Field "${field.name}" is not defined by type "${entity?.plural ?? entityName}ListFilter". [Suggestion hidden]?`,
+				code: RestrictedFieldErrorCode.GRAPHQL_VALIDATION_FAILED,
+			};
 		}
+		case FieldLocation.FILTER:
+		case FieldLocation.INPUT:
+			return {
+				message: `Field "${field.name}" is not defined by type "${entityName}". [Suggestion hidden]?`,
+				code: RestrictedFieldErrorCode.BAD_USER_INPUT,
+			};
+		default:
+			throw new Error(`Unknown field location: ${field.location}`);
 	}
+};
 
-	private setExtensions(code: RestrictedFieldErrorCode) {
-		this.extensions = {
-			...this.extensions,
-			code,
-			isRestrictedFieldError: true,
-		};
-	}
-
-	private formatFieldMessage() {
-		this.message = `Cannot query field "${this.field.name}" on type "${this.entityName}". [Suggestion hidden]?`;
-		this.setExtensions(RestrictedFieldErrorCode.GRAPHQL_VALIDATION_FAILED);
-	}
-
-	private formatFilterMessage() {
-		const entity = graphweaverMetadata.getEntityByName(this.entityName);
-		this.message = `Field "${this.field.name}" is not defined by type "${entity?.plural ?? this.entityName}ListFilter". [Suggestion hidden]?`;
-		this.setExtensions(RestrictedFieldErrorCode.GRAPHQL_VALIDATION_FAILED);
-	}
-
-	private formatArgMessage() {
-		this.message = `Field "${this.field.name}" is not defined by type "${this.entityName}". [Suggestion hidden]?`;
-		this.setExtensions(RestrictedFieldErrorCode.BAD_USER_INPUT);
+export class RestrictedFieldError extends ApolloError {
+	constructor(entityName: string, field: FieldDetails) {
+		const { message, code } = restrictedFieldMessage(entityName, field);
+		super(message, code, { isRestrictedFieldError: true });
+		this.name = 'RestrictedFieldError';
 	}
 }

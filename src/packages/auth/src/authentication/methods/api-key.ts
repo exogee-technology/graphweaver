@@ -12,7 +12,7 @@ import {
 	runWritableBeforeHooks,
 } from '@exogee/graphweaver';
 import { logger, safeErrorLog } from '@exogee/logger';
-import { AuthenticationError, ForbiddenError, ValidationError } from 'apollo-server-errors';
+import { AuthenticationError, ForbiddenError, ValidationError } from '../../graphql-errors';
 
 import { AccessControlList, AuthorizationContext } from '../../types';
 import { ApiKeyEntity } from '../entities';
@@ -177,8 +177,8 @@ export class ApiKey<R extends string> extends BaseAuthMethod {
 				const newApiKey = await this.provider.createOne({
 					key: item.key,
 					secret: secretHash,
-					...(Object(item).hasOwnProperty('revoked') ? { revoked: item.revoked } : {}),
-					...(Object(item).hasOwnProperty('roles') ? { roles: item.roles } : {}),
+					...(Object.hasOwn(Object(item), 'revoked') ? { revoked: item.revoked } : {}),
+					...(Object.hasOwn(Object(item), 'roles') ? { roles: item.roles } : {}),
 				});
 
 				const entities = await this.runAfterHooks(HookRegister.AFTER_CREATE, params, [newApiKey]);
@@ -234,8 +234,8 @@ export class ApiKey<R extends string> extends BaseAuthMethod {
 				const newApiKey = await this.provider.updateOne(item.id, {
 					...(item.key ? { key: item.key } : {}),
 					...(secretHash ? { secret: secretHash } : {}),
-					...(Object(item).hasOwnProperty('revoked') ? { revoked: item.revoked } : {}),
-					...(Object(item).hasOwnProperty('roles') ? { roles: item.roles } : {}),
+					...(Object.hasOwn(Object(item), 'revoked') ? { revoked: item.revoked } : {}),
+					...(Object.hasOwn(Object(item), 'roles') ? { roles: item.roles } : {}),
 				});
 
 				const [entity] = await this.runAfterHooks(HookRegister.AFTER_UPDATE, params, [newApiKey]);

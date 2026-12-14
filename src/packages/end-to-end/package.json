@@ -51,7 +51,7 @@
 		"@mikro-orm/sqlite": "7.2.14",
 		"dotenv-cli": "11.1.0",
 		"ethers": "5.8.0",
-		"graphql": "16.15.0",
+		"graphql": "17.1.0",
 		"graphweaver": "workspace:*",
 		"jimp": "2.3.1",
 		"promisify-child-process": "5.0.1",

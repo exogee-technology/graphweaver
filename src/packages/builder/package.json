@@ -43,7 +43,7 @@
 		"esbuild": "0.28.2",
 		"esbuild-css-modules-plugin": "3.1.5",
 		"glob": "15.0.3",
-		"graphql": "16.15.0",
+		"graphql": "17.1.0",
 		"hash-wasm": "4.13.0",
 		"log-node": "8.0.3",
 		"omgopass": "3.2.1",

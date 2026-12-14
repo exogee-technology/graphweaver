@@ -2,7 +2,6 @@ import { writeFileSync, mkdirSync } from 'fs';
 import { packagesForBackend } from './backend';
 import {
 	graphweaverVersion,
-	AS_INTEGRATIONS_AWS_LAMBDA_TARGET_VERSION,
 	GRAPHQL_TARGET_VERSION,
 	NODE_TYPES_TARGET_VERSION,
 	TYPESCRIPT_TARGET_VERSION,
@@ -26,7 +25,6 @@ export const makePackageJson = (projectName: string, backends: Backend[], versio
 			import: 'graphweaver import',
 		},
 		dependencies: {
-			'@as-integrations/aws-lambda': AS_INTEGRATIONS_AWS_LAMBDA_TARGET_VERSION,
 			'@exogee/graphweaver': graphweaverVersion(version, '@exogee/graphweaver'),
 			'@exogee/graphweaver-scalars': graphweaverVersion(version, '@exogee/graphweaver-scalars'),
 			'@exogee/graphweaver-server': graphweaverVersion(version, '@exogee/graphweaver-server'),

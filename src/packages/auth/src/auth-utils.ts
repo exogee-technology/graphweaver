@@ -1,6 +1,6 @@
 import { Filter, graphweaverMetadata, isEntityMetadata } from '@exogee/graphweaver';
 import { logger, safeErrorLog } from '@exogee/logger';
-import { ForbiddenError } from 'apollo-server-errors';
+import { ForbiddenError } from './graphql-errors';
 
 import { getAuthorizationContext, getRolesFromAuthorizationContext } from './authorization-context';
 import { FieldLocation, RestrictedFieldError } from './errors';
@@ -226,7 +226,7 @@ export async function checkEntityPermission<G = unknown, D = unknown>(
 	// Some filters will work by filtering by ID so we need to check that they match. IDs from
 	// GraphQL input are strings, so compare them as strings.
 	if (
-		Object(accessFilter).hasOwnProperty(primaryKeyField) &&
+		Object.hasOwn(Object(accessFilter), primaryKeyField) &&
 		String(Object(accessFilter)[primaryKeyField]) !== String(id)
 	) {
 		logger.trace('Raising ForbiddenError: Request rejected because ID based filter did not match');
