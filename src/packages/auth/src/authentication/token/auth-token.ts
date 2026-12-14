@@ -21,6 +21,22 @@ const privateKey = process.env.AUTH_PRIVATE_KEY_PEM_BASE64
 
 const jwksUri = process.env.AUTH_JWKS_URI ? process.env.AUTH_JWKS_URI : undefined;
 
+// Tokens from an external provider (AUTH_JWKS_URI) are signed with keys that provider shares across
+// every application, and in some cases every tenant, it issues tokens for. Checking who a token was
+// issued for and by keeps out tokens issued for anything else. Space separated, any may match.
+const listFromEnvironment = (value?: string) => {
+	const list = value?.split(/\s+/).filter((item) => item.length > 0) ?? [];
+	return list.length > 0 ? (list as [string, ...string[]]) : undefined;
+};
+const audience = listFromEnvironment(process.env.AUTH_JWT_AUDIENCE);
+const issuer = listFromEnvironment(process.env.AUTH_JWT_ISSUER);
+
+if (jwksUri && !audience) {
+	logger.warn(
+		'AUTH_JWKS_URI is set without AUTH_JWT_AUDIENCE, so tokens the provider issued for any of its applications will be accepted. Set AUTH_JWT_AUDIENCE, and AUTH_JWT_ISSUER, to the values in the tokens issued for this API.'
+	);
+}
+
 // There should be only one method to verify the token therefore we throw and error if both public key and JWKS URI are provided
 if (publicKey && jwksUri) {
 	throw new Error(`
@@ -91,7 +107,12 @@ export class AuthTokenProvider implements BaseAuthTokenProvider {
 			jwt.verify(
 				token,
 				this.getSigningKey.bind(this),
-				{ algorithms: [algorithm] },
+				{
+					algorithms: [algorithm],
+					// Graphweaver's own tokens carry no audience or issuer, so these apply to external ones.
+					...(jwksUri && audience ? { audience } : {}),
+					...(jwksUri && issuer ? { issuer } : {}),
+				},
 				(err, payload) => {
 					if (err) {
 						safeErrorLog(logger, err);
