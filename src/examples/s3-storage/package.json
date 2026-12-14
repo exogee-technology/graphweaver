@@ -33,21 +33,19 @@
 		"@mantine/core": "9.9.1",
 		"@mikro-orm/core": "7.2.14",
 		"@mikro-orm/decorators": "7.2.14",
-		"@mikro-orm/sql": "7.2.14",
 		"@mikro-orm/postgresql": "7.2.14",
+		"@mikro-orm/sql": "7.2.14",
 		"graphql": "17.1.0",
 		"graphweaver": "workspace:*",
 		"jimp": "2.3.1",
 		"pg": "8.23.1",
 		"react": "19.3.1",
-		"react-dom": "19.3.1",
-		"react-syntax-highlighter": "16.1.2"
+		"react-dom": "19.3.1"
 	},
 	"devDependencies": {
 		"@types/node": "26.6.12",
 		"@types/react": "19.3.3",
 		"@types/react-dom": "19.3.0",
-		"@types/react-syntax-highlighter": "15.5.13",
 		"dotenv-cli": "11.1.0",
 		"typescript": "7.0.2"
 	},

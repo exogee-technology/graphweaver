@@ -1,6 +1,7 @@
 export * from './404-page';
 export * from './apollo';
 export * from './assets';
+export * from './code-viewer';
 export * from './config';
 export * from './custom-page-config';
 export * from './default-error-fallback';

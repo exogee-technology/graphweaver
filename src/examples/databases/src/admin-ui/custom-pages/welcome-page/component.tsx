@@ -1,12 +1,11 @@
 import { Space } from '@mantine/core';
 import { Button } from '@exogee/graphweaver-ui';
-import { Arrow, WelcomePage as WelcomePageLayout } from '@exogee/graphweaver-admin-ui-components';
-import { PrismLight as SyntaxHighlighter } from 'react-syntax-highlighter';
-import graphql from 'react-syntax-highlighter/dist/esm/languages/prism/graphql';
-import theme from 'react-syntax-highlighter/dist/esm/styles/prism/coldark-dark';
+import {
+	Arrow,
+	CodeViewer,
+	WelcomePage as WelcomePageLayout,
+} from '@exogee/graphweaver-admin-ui-components';
 import styles from './styles.module.css';
-
-SyntaxHighlighter.registerLanguage('graphql', graphql);
 
 export const WelcomePage = () => (
 	<WelcomePageLayout skipPath="/User">
@@ -24,13 +23,9 @@ export const WelcomePage = () => (
 			This is useful to demonstrate how cross datasource filtering works. For example, when you run
 			this query:
 		</p>
-		<SyntaxHighlighter
+		<CodeViewer
 			language="graphql"
-			style={theme}
-			showLineNumbers
-			customStyle={{ background: 'hsl(264, 40%, 10%)' }}
-		>
-			{`query CrossDatasourceFiltering {
+			code={`query CrossDatasourceFiltering {
     tasks(filter: {user: {username_in: ["mike_jones", "jane_smith"]}}) {
         description
         user {
@@ -38,7 +33,7 @@ export const WelcomePage = () => (
         }
     }
 }`}
-		</SyntaxHighlighter>
+		/>
 		<p>
 			Graphweaver does something really special. It will go to the Postgres database, find user IDs
 			matching the filter, then go to the MySQL database and find tasks where the user ID is one of

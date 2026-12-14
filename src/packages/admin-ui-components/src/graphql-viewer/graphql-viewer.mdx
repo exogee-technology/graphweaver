@@ -10,7 +10,7 @@ A syntax-highlighted viewer for displaying GraphQL queries, mutations, and other
 
 ## Overview
 
-The GraphQlViewer component provides syntax highlighting for GraphQL code using PrismJS. It's designed to display GraphQL queries in a readable, properly formatted way with syntax coloring.
+The GraphQlViewer component provides syntax highlighting for GraphQL code using Mantine's `CodeHighlight`. It's designed to display GraphQL queries in a readable, properly formatted way with syntax coloring.
 
 ## Examples
 
@@ -59,8 +59,8 @@ Example showing how to document potential errors in GraphQL:
 
 The GraphQlViewer uses:
 
-- `react-syntax-highlighter` with PrismJS for syntax highlighting
-- The Coldark Dark theme for consistent coloring
+- Mantine's `CodeHighlight` with a highlight.js adapter, so the colours follow the Mantine theme
+- A copy button for the whole query
 - Line numbers to make code more readable
 
 ## Styling

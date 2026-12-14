@@ -1,0 +1,61 @@
+.fill {
+	height: 100%;
+	overflow-y: auto;
+	flex: 1;
+	/* The code element carries the background, so paint the rest of the pane to match. */
+	background-color: var(--ch-background);
+}
+
+/*
+ * Mantine's highlight.js adapter only adds the hljs classes, and highlight.js's own themes also
+ * restyle the background and padding that Mantine owns, so the token colours live here. They
+ * follow the Coldark Dark palette the viewers used before.
+ */
+.codeViewer :global(.hljs) {
+	color: #e3eaf2;
+	tab-size: 4;
+}
+
+.codeViewer :global(.hljs-comment),
+.codeViewer :global(.hljs-doctag) {
+	color: #8da1b9;
+}
+
+.codeViewer :global(.hljs-punctuation) {
+	color: #e3eaf2;
+}
+
+.codeViewer :global(.hljs-keyword),
+.codeViewer :global(.hljs-operator) {
+	color: #e9ae7e;
+}
+
+.codeViewer :global(.hljs-attr),
+.codeViewer :global(.hljs-property),
+.codeViewer :global(.hljs-variable),
+.codeViewer :global(.hljs-params),
+.codeViewer :global(.hljs-title.class_) {
+	color: #6cb8e6;
+}
+
+.codeViewer :global(.hljs-string),
+.codeViewer :global(.hljs-subst) {
+	color: #91d076;
+}
+
+.codeViewer :global(.hljs-number),
+.codeViewer :global(.hljs-literal),
+.codeViewer :global(.hljs-variable.constant_) {
+	color: #e6d37a;
+}
+
+.codeViewer :global(.hljs-title.function_),
+.codeViewer :global(.hljs-symbol) {
+	color: #c699e3;
+}
+
+.codeViewer :global(.hljs-built_in),
+.codeViewer :global(.hljs-type),
+.codeViewer :global(.hljs-meta) {
+	color: #f4adf4;
+}

@@ -120,8 +120,8 @@ function ApiResponseViewer() {
 
 Under the hood, the JsonViewer uses:
 
-- `react-syntax-highlighter` with the Prism.js syntax highlighter
-- The "coldark-dark" theme for consistent and readable highlighting
+- Mantine's `CodeHighlight` with a highlight.js adapter, so the colours follow the Mantine theme
+- A copy button for the whole document
 - Auto-formatting of JSON objects with proper indentation
 - Line numbers for easier reference
 - Automatic conversion of objects to formatted JSON strings
