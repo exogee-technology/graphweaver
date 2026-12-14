@@ -7,10 +7,14 @@ import * as Types from '../../../../../types.generated';
 import { gql } from '@apollo/client';
 import * as Apollo from '@apollo/client';
 const defaultOptions = {} as const;
-export type SalesPerEmployeeQueryVariables = Types.Exact<{ [key: string]: never; }>;
+/** Internal type. DO NOT USE DIRECTLY. */
+type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
+/** Internal type. DO NOT USE DIRECTLY. */
+export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
+export type SalesPerEmployeeQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type SalesPerEmployeeQuery = { __typename?: 'Query', employees?: Array<{ __typename?: 'Employee', employeeId: string, firstName: string, lastName: string, customers: Array<{ __typename?: 'Customer', customerId: string, invoices: Array<{ __typename?: 'Invoice', invoiceId: string, invoiceDate: any, total: string }> }> } | null> | null };
+export type SalesPerEmployeeQuery = { employees: Array<{ employeeId: string, firstName: string, lastName: string, customers: Array<{ customerId: string, invoices: Array<{ invoiceId: string, invoiceDate: unknown, total: string }> }> } | null> | null };
 
 
 export const SalesPerEmployeeDocument = gql`
