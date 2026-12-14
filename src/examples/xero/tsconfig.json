@@ -21,7 +21,6 @@
 		{ "path": "../../packages/admin-ui" },
 		{ "path": "../../packages/builder" },
 		{ "path": "../../packages/core" },
-		{ "path": "../../packages/logger" },
 		{ "path": "../../packages/rest" },
 		{ "path": "../../packages/scalars" },
 		{ "path": "../../packages/server" },

@@ -66,7 +66,6 @@
 		"dotenv": "18.0.10",
 		"expect": "30.5.2",
 		"graphql-tag": "2.13.0",
-		"http-server": "14.1.1",
 		"mockdate": "3.0.5",
 		"mysql2": "3.26.6",
 		"pg": "8.23.1",

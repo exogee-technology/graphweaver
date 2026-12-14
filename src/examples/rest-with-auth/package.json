@@ -37,7 +37,6 @@
 		"@mikro-orm/decorators": "7.2.14",
 		"@mikro-orm/mysql": "7.2.14",
 		"dotenv": "18.0.10",
-		"got-cjs": "12.5.4",
 		"graphql": "17.1.0",
 		"graphweaver": "workspace:*",
 		"mysql2": "3.26.6",

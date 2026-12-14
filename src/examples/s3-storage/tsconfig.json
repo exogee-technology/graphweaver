@@ -30,9 +30,6 @@
 			"path": "../../packages/mikroorm"
 		},
 		{
-			"path": "../../packages/scalars"
-		},
-		{
 			"path": "../../packages/server"
 		},
 		{

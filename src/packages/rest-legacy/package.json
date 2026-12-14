@@ -28,15 +28,11 @@
 	"dependencies": {
 		"@exogee/graphweaver": "workspace:*",
 		"@exogee/logger": "workspace:*",
-		"class-validator": "0.15.1",
 		"dataloader": "2.2.3",
-		"dotenv": "18.0.10",
 		"graphql": "17.1.0",
-		"lodash": "4.18.1",
 		"luxon": "3.7.2"
 	},
 	"devDependencies": {
-		"@types/lodash": "4.17.28",
 		"@types/luxon": "3.7.6",
 		"@types/node": "26.6.12",
 		"esbuild": "0.28.2",

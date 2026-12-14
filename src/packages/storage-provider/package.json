@@ -28,8 +28,7 @@
 		"@aws-sdk/client-s3": "3.1189.0",
 		"@aws-sdk/s3-request-presigner": "3.1189.0",
 		"@exogee/graphweaver": "workspace:*",
-		"@exogee/graphweaver-scalars": "workspace:*",
-		"@exogee/logger": "workspace:*"
+		"@exogee/graphweaver-scalars": "workspace:*"
 	},
 	"devDependencies": {
 		"esbuild": "0.28.2",

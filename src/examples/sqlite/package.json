@@ -17,7 +17,6 @@
 	},
 	"dependencies": {
 		"@apollo/client": "3.14.1",
-		"@apollo/server": "6.0.0",
 		"@exogee/graphweaver": "workspace:*",
 		"@exogee/graphweaver-admin-ui-components": "workspace:*",
 		"@exogee/graphweaver-mikroorm": "workspace:*",
@@ -30,7 +29,6 @@
 		"@mikro-orm/sql": "7.2.14",
 		"@mikro-orm/sqlite": "7.2.14",
 		"@nivo/bar": "0.99.0",
-		"@nivo/core": "0.99.0",
 		"@nivo/line": "0.99.0",
 		"@nivo/pie": "0.99.0",
 		"clsx": "2.1.1",
