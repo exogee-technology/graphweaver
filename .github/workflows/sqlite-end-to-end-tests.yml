@@ -54,7 +54,7 @@ jobs:
         timeout-minutes: 7
         run: |
           pnpm start-server &
-          sleep 5 &&
+          pnpm wait-for-server &&
           pnpm test-sqlite &&
           pnpm test-ui-sqlite &&
           killall node

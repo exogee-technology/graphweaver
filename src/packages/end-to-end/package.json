@@ -19,6 +19,7 @@
 		"dev-postgres": "createdb gw && pnpm seed-postgres && pnpm import-database-postgres  && pnpm start-server",
 		"dev-mysql": "pnpm import-database-mysql && pnpm start-server",
 		"unpack": "tsx ./scripts/unpack.ts",
+		"wait-for-server": "node ./scripts/wait-for-server.mjs",
 		"node-test": "node --import tsx --import ./node-test-setup.ts --test --test-concurrency=1 --test-force-exit",
 		"test-auth": "pnpm node-test 'src/__tests__/api/auth/**/*.ts'",
 		"test-metadata": "pnpm node-test 'src/__tests__/api/metadata/**/*.ts'",

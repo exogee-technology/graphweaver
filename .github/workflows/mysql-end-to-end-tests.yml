@@ -60,6 +60,6 @@ jobs:
         timeout-minutes: 7
         run: |
           pnpm start-server &
-          sleep 5 &&
+          pnpm wait-for-server &&
           pnpm test-mysql &&
           killall node
