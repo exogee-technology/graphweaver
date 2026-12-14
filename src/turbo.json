@@ -10,11 +10,11 @@
 	"tasks": {
 		"build:types": {
 			"dependsOn": ["^build:types"],
-			"outputs": ["dist/**", "lib/**", "bin/index.js*", "tsconfig.tsbuildinfo"]
+			"outputs": ["dist/**/*.d.ts", "lib/**/*.d.ts", "tsconfig.tsbuildinfo"]
 		},
 		"build:js": {
 			"dependsOn": ["^build:js"],
-			"outputs": ["dist/**", "lib/**", "bin/index.js*", "tsconfig.tsbuildinfo"]
+			"outputs": ["dist/**", "lib/**", "!dist/**/*.d.ts", "!lib/**/*.d.ts", "bin/index.js*"]
 		},
 		"package:pack": {
 			"dependsOn": ["^build"],
