@@ -53,12 +53,17 @@ const buildRedirectUri = (
 };
 
 const isURLWhitelisted = (authRedirect: URL) => {
-	const whitelist = requireEnvironmentVariable('AUTH_WHITELIST_DOMAINS')?.split?.(' ');
+	const whitelist = requireEnvironmentVariable('AUTH_WHITELIST_DOMAINS')
+		.split(/\s+/)
+		.map((domain) => domain.toLowerCase().replace(/^\.+/, ''))
+		.filter((domain) => domain.length > 0);
 
 	const redirectDomain = authRedirect.hostname.toLowerCase();
-	// Check if the current domain matches any domain in the whitelist
-	return whitelist.some((whitelistedDomain) =>
-		redirectDomain.includes(whitelistedDomain.toLowerCase())
+	// The domain must be a whitelisted domain or a subdomain of one. Containing one isn't enough,
+	// or example.com.attacker.example would pass for example.com.
+	return whitelist.some(
+		(whitelistedDomain) =>
+			redirectDomain === whitelistedDomain || redirectDomain.endsWith(`.${whitelistedDomain}`)
 	);
 };
 
