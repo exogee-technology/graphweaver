@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { hashPassword, verifyPassword, generateSalt } from './argon2id';
+import { argon2IdOptions, hashPassword, verifyPassword, generateSalt } from './argon2id';
 
 describe('Argon2', () => {
 	it('should hash and verify a password', async () => {
@@ -22,5 +22,21 @@ describe('Argon2', () => {
 		expect(salt.length).toBe(16);
 		// The salt should be random each time
 		expect(salt).not.toEqual(generateSalt());
+	});
+
+	it('should use a different salt for each hash', async () => {
+		const saltOf = (hash: string) => hash.split('$')[4];
+		const first = await hashPassword('password');
+		const second = await hashPassword('password');
+
+		expect(saltOf(first)).not.toEqual(saltOf(second));
+		expect(first).not.toEqual(second);
+	});
+
+	it('should give a new salt each time the options are spread', () => {
+		const { salt: first } = { ...argon2IdOptions };
+		const { salt: second } = { ...argon2IdOptions };
+
+		expect(first).not.toEqual(second);
 	});
 });

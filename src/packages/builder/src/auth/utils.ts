@@ -8,7 +8,11 @@ export const generateSalt = (): Uint8Array => {
 };
 
 export const argon2IdOptions = {
-	salt: generateSalt(),
+	// A getter, so that every hash made by spreading these options gets its own salt. A salt
+	// generated once here would be shared by every hash the process makes.
+	get salt() {
+		return generateSalt();
+	},
 	parallelism: 4,
 	iterations: 3,
 	memorySize: 65536,

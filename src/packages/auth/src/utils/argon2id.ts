@@ -15,7 +15,11 @@ export const verifyPassword = async (password: string, hash: string): Promise<bo
 	});
 
 export const argon2IdOptions = {
-	salt: generateSalt(),
+	// A getter, so that every hash made by spreading these options gets its own salt. A salt
+	// generated once here would be shared by every hash the process makes.
+	get salt() {
+		return generateSalt();
+	},
 	parallelism: 4,
 	iterations: 3,
 	memorySize: 65536,
@@ -29,4 +33,5 @@ export const hashPassword = async (password: string): Promise<string> =>
 	argon2id({
 		password,
 		...argon2IdOptions,
+		salt: generateSalt(),
 	});
