@@ -24,7 +24,7 @@
 		"version": "npm version --no-git-tag-version"
 	},
 	"dependencies": {
-		"@apollo/client": "3.14.1",
+		"@apollo/client": "4.3.10",
 		"@apollo/server": "6.0.0",
 		"@exogee/graphweaver": "workspace:*",
 		"@exogee/graphweaver-admin-ui-components": "workspace:*",
