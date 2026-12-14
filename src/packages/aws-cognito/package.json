@@ -22,9 +22,9 @@
 	"license": "Apache-2.0",
 	"devDependencies": {
 		"@exogee/graphweaver": "workspace:*",
-		"esbuild": "0.28.1",
+		"esbuild": "0.28.2",
 		"graphql-type-json": "0.3.2",
-		"prettier": "3.9.6",
+		"prettier": "3.10.2",
 		"typescript": "7.0.2"
 	},
 	"peerDependencies": {
@@ -33,7 +33,7 @@
 		"graphql-type-json": "^0.3.2"
 	},
 	"dependencies": {
-		"@aws-sdk/client-cognito-identity-provider": "3.1029.0",
+		"@aws-sdk/client-cognito-identity-provider": "3.1189.0",
 		"@exogee/graphweaver-rest-legacy": "workspace:*"
 	},
 	"repository": {

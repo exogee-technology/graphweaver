@@ -26,15 +26,19 @@
 		"lib"
 	],
 	"dependencies": {
-		"@mikro-orm/knex": "6.6.2",
-		"@mikro-orm/sqlite": "6.6.2",
-		"node-sqlite3-wasm": "0.8.53"
+		"@mikro-orm/knex": "6.6.20",
+		"@mikro-orm/sqlite": "6.6.20",
+		"node-sqlite3-wasm": "0.8.62"
+	},
+	"peerDependencies": {
+		"@mikro-orm/core": "6"
 	},
 	"devDependencies": {
-		"@types/node": "26.6.2",
-		"esbuild": "0.28.1",
+		"@mikro-orm/core": "6.6.20",
+		"@types/node": "26.6.12",
+		"esbuild": "0.28.2",
 		"glob": "13.0.6",
-		"tsx": "4.20.6",
+		"tsx": "4.23.16",
 		"typescript": "7.0.2"
 	},
 	"keywords": [

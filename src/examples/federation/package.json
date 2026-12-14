@@ -28,12 +28,13 @@
 		"@exogee/graphweaver": "workspace:*",
 		"@exogee/graphweaver-admin-ui-components": "workspace:*",
 		"@exogee/graphweaver-server": "workspace:*",
-		"dotenv": "17.2.3"
+		"dotenv": "17.2.3",
+		"graphql": "16.15.0"
 	},
 	"devDependencies": {
-		"@types/node": "26.6.2",
+		"@types/node": "26.6.12",
 		"graphweaver": "workspace:*",
-		"tsx": "4.20.6",
+		"tsx": "4.23.16",
 		"typescript": "7.0.2"
 	},
 	"keywords": [
