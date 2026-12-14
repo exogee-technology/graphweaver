@@ -23,7 +23,7 @@ export type WalletAddress = {
 
 type Web3AuthProvider = BackendProvider<AuthenticationBaseEntity<WalletAddress>>;
 
-const sensitiveFields = new Set('token');
+const sensitiveFields = new Set(['token']);
 
 export class Web3 extends BaseAuthMethod {
 	private provider: Web3AuthProvider;
