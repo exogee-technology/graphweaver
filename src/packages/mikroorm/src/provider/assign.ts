@@ -211,7 +211,7 @@ export const assign = async <T extends AnyEntity<T>>(
 						clientGeneratedPrimaryKeys,
 					});
 
-					(relatedEntity as any)[property] = Reference.create(newEntity);
+					(entity as any)[property] = Reference.create(newEntity);
 				}
 			}
 		} else {
