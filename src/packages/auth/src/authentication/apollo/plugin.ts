@@ -173,25 +173,22 @@ export const authApolloPlugin = <R>(
 
 				const [key, secret] = Buffer.from(apiKeyHeader, 'base64').toString('utf-8').split(':');
 
-				const apiKey = await apiKeyProvider?.findOne({
+				const storedKey = await apiKeyProvider?.findOne({
 					key,
 				});
 
-				// Only the stored key's ID is logged when authentication fails: never the key or its secret.
-				const storedKeyId = apiKey?.id;
-
-				if (!apiKey || !apiKey.secret) {
+				if (!storedKey || !storedKey.secret) {
 					apiKeyVerificationFailedMessage = 'Bad Request: API Key Authentication Failed.';
 					logger.error(
 						`API Key Authentication Failed. No API Key was received, or it had no secret.`
 					);
-				} else if (apiKey.revoked) {
+				} else if (storedKey.revoked) {
 					apiKeyVerificationFailedMessage = 'Bad Request: API Key Authentication Failed.';
-					logger.error({ id: storedKeyId }, `API Key Authentication Failed. API Key is revoked.`);
-				} else if (await verifyPassword(secret, apiKey.secret)) {
+					logger.error({ id: storedKey.id }, `API Key Authentication Failed. API Key is revoked.`);
+				} else if (await verifyPassword(secret, storedKey.secret)) {
 					contextValue.user = new UserProfile({
-						id: String(apiKey.id),
-						roles: apiKey.roles ?? [],
+						id: String(storedKey.id),
+						roles: storedKey.roles ?? [],
 						type: UserProfileType.SERVICE,
 					});
 					contextValue.token = {};
@@ -199,7 +196,7 @@ export const authApolloPlugin = <R>(
 				} else {
 					apiKeyVerificationFailedMessage = 'Bad Request: API Key Authentication Failed.';
 					logger.error(
-						{ id: storedKeyId },
+						{ id: storedKey.id },
 						`API Key Authentication Failed. Verify password call did not succeed.`
 					);
 				}
