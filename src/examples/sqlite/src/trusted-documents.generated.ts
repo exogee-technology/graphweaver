@@ -15,8 +15,18 @@ export const trustedDocuments = {
 				"operationName": "WebAlbumList",
 				"operationType": "query"
 			},
+			"775d610b5dd2123a81a2b424a4302e895482fe359eb2cb4ab55bde376c6632b6": {
+				"body": "query WebAlbumList($filter: AlbumsListFilter, $pagination: AlbumsPaginationInput) {\n  albums(filter: $filter, pagination: $pagination) {\n    ...WebAlbumSummary\n    __typename\n  }\n}\n\nfragment WebAlbumSummary on Album {\n  albumId\n  title\n  artist {\n    artistId\n    name\n    __typename\n  }\n  __typename\n}",
+				"operationName": "WebAlbumList",
+				"operationType": "query"
+			},
 			"8dcda932a4c5a1f1ddd69742ebb7898f04060d5b04a2cfa2f5a77a2f41636dd0": {
 				"body": "query WebAlbumDetail($id: ID!) {\n  album(id: $id) {\n    ...WebAlbumSummary\n    tracks {\n      trackId\n      name\n    }\n  }\n}\n\nfragment WebAlbumSummary on Album {\n  albumId\n  title\n  artist {\n    artistId\n    name\n  }\n}",
+				"operationName": "WebAlbumDetail",
+				"operationType": "query"
+			},
+			"afe518134a6a24458bb170418865ba89871d45856235b20950e0045c94d8a3d7": {
+				"body": "query WebAlbumDetail($id: ID!) {\n  album(id: $id) {\n    ...WebAlbumSummary\n    tracks {\n      trackId\n      name\n      __typename\n    }\n    __typename\n  }\n}\n\nfragment WebAlbumSummary on Album {\n  albumId\n  title\n  artist {\n    artistId\n    name\n    __typename\n  }\n  __typename\n}",
 				"operationName": "WebAlbumDetail",
 				"operationType": "query"
 			}
@@ -27,8 +37,18 @@ export const trustedDocuments = {
 				"operationName": "GraphweaverMetadata",
 				"operationType": "query"
 			},
+			"74356895159fad1624510b36be1b2e6948419cce388e4149c953f96b95a28729": {
+				"body": "query GraphweaverMetadata {\n  result: _graphweaver {\n    entities {\n      name\n      plural\n      backendId\n      backendDisplayName\n      excludeFromTracing\n      summaryField\n      fieldForDetailPanelNavigationId\n      primaryKeyField\n      defaultFilter\n      defaultSort\n      hideInSideBar\n      supportedAggregationTypes\n      supportsPseudoCursorPagination\n      fields {\n        name\n        type\n        isArray\n        relationshipType\n        relatedEntity\n        filter {\n          type\n          options\n          __typename\n        }\n        format {\n          type\n          timezone\n          format\n          variant\n          __typename\n        }\n        attributes {\n          isReadOnly\n          isRequiredForCreate\n          isRequiredForUpdate\n          __typename\n        }\n        extensions {\n          key\n          __typename\n        }\n        hideInTable\n        hideInFilterBar\n        hideInDetailForm\n        detailPanelInputComponent {\n          name\n          options\n          __typename\n        }\n        relationshipBehaviour\n        __typename\n      }\n      attributes {\n        isReadOnly\n        exportPageSize\n        clientGeneratedPrimaryKeys\n        __typename\n      }\n      __typename\n    }\n    enums {\n      name\n      values {\n        name\n        value\n        __typename\n      }\n      __typename\n    }\n    __typename\n  }\n}",
+				"operationName": "GraphweaverMetadata",
+				"operationType": "query"
+			},
 			"8990119249ca62312f773411b42fa6d83cbb186aa0b014f46dc8692084ba42fa": {
 				"body": "query ArtistsList($detailFilter: ArtistsListFilter, $countFilter: ArtistsListFilter, $pagination: ArtistsPaginationInput) {\n  result: artists(filter: $detailFilter, pagination: $pagination) {\n    artistId\n    name\n    albums {\n      albumId\n      title\n    }\n  }\n  aggregate: artists_aggregate(filter: $countFilter) {\n    count\n  }\n}",
+				"operationName": "ArtistsList",
+				"operationType": "query"
+			},
+			"26a025626696223d915617f8b630b3ab5eb4cce41f2049f83ae0c1b4b256430e": {
+				"body": "query ArtistsList($detailFilter: ArtistsListFilter, $countFilter: ArtistsListFilter, $pagination: ArtistsPaginationInput) {\n  result: artists(filter: $detailFilter, pagination: $pagination) {\n    artistId\n    name\n    albums {\n      albumId\n      title\n      __typename\n    }\n    __typename\n  }\n  aggregate: artists_aggregate(filter: $countFilter) {\n    count\n    __typename\n  }\n}",
 				"operationName": "ArtistsList",
 				"operationType": "query"
 			},
@@ -37,8 +57,18 @@ export const trustedDocuments = {
 				"operationName": "ArtistDetail",
 				"operationType": "query"
 			},
+			"3e0bdf4545daf329979f6c0d529e85a915832e637ddf1ebaae31ef1c958ca69e": {
+				"body": "query ArtistDetail($id: ID!) {\n  result: artist(id: $id) {\n    artistId\n    name\n    albums {\n      albumId\n      title\n      __typename\n    }\n    __typename\n  }\n}",
+				"operationName": "ArtistDetail",
+				"operationType": "query"
+			},
 			"7ba797140e8ed6880f3fceb3a9cc50165937e1ff0b43d5231ee3d6ec646bfdad": {
 				"body": "query ArtistCsvExport($filter: ArtistsListFilter, $pagination: ArtistsPaginationInput) {\n  result: artists(filter: $filter, pagination: $pagination) {\n    artistId\n    name\n    albums {\n      albumId\n      title\n    }\n  }\n  aggregate: artists_aggregate(filter: $filter) {\n    count\n  }\n}",
+				"operationName": "ArtistCsvExport",
+				"operationType": "query"
+			},
+			"9ac51a8954fcd6147d114f35d46223414adcd4b05150f77d78364b83daa243ce": {
+				"body": "query ArtistCsvExport($filter: ArtistsListFilter, $pagination: ArtistsPaginationInput) {\n  result: artists(filter: $filter, pagination: $pagination) {\n    artistId\n    name\n    albums {\n      albumId\n      title\n      __typename\n    }\n    __typename\n  }\n  aggregate: artists_aggregate(filter: $filter) {\n    count\n    __typename\n  }\n}",
 				"operationName": "ArtistCsvExport",
 				"operationType": "query"
 			},
@@ -47,8 +77,18 @@ export const trustedDocuments = {
 				"operationName": "CreateArtist",
 				"operationType": "mutation"
 			},
+			"9e552b672b35b3ed0d85cd4d3f7462c4c2b8ab3576c1637b3486a979fc4b99ad": {
+				"body": "mutation CreateArtist($input: ArtistInsertInput!) {\n  createArtist(input: $input) {\n    artistId\n    name\n    albums {\n      albumId\n      title\n      __typename\n    }\n    __typename\n  }\n}",
+				"operationName": "CreateArtist",
+				"operationType": "mutation"
+			},
 			"feab6af9fdcb3a68fd2937fd7d4585723e807c83e35d0125bffa6ed35eabfb30": {
 				"body": "mutation UpdateArtist($input: ArtistUpdateInput!) {\n  updateArtist(input: $input) {\n    artistId\n    name\n    albums {\n      albumId\n      title\n    }\n  }\n}",
+				"operationName": "UpdateArtist",
+				"operationType": "mutation"
+			},
+			"b793c18362cac4ec4f8a41487e73f0c53234548f74d751944e50d2eecf72173e": {
+				"body": "mutation UpdateArtist($input: ArtistUpdateInput!) {\n  updateArtist(input: $input) {\n    artistId\n    name\n    albums {\n      albumId\n      title\n      __typename\n    }\n    __typename\n  }\n}",
 				"operationName": "UpdateArtist",
 				"operationType": "mutation"
 			},
@@ -62,8 +102,18 @@ export const trustedDocuments = {
 				"operationName": "ArtistRelationship",
 				"operationType": "query"
 			},
+			"fbd0812d8789eee1239c672f424cf21b97f95e6ac28267bf5317a13e3a7f36ad": {
+				"body": "query ArtistRelationship($filter: ArtistsListFilter, $pagination: ArtistsPaginationInput) {\n  result: artists(filter: $filter, pagination: $pagination) {\n    artistId\n    name\n    __typename\n  }\n}",
+				"operationName": "ArtistRelationship",
+				"operationType": "query"
+			},
 			"49fcc6d0da097f2d49891cd9f1abb1434dfd9a06024a8efd22331b57fe0f334e": {
 				"body": "query ArtistRelationshipCount($filter: ArtistsListFilter) {\n  result: artists_aggregate(filter: $filter) {\n    count\n  }\n}",
+				"operationName": "ArtistRelationshipCount",
+				"operationType": "query"
+			},
+			"a68e977a294f9bc48c87a3625799b61b01a887faa3cf9f009cade2dc13ab8314": {
+				"body": "query ArtistRelationshipCount($filter: ArtistsListFilter) {\n  result: artists_aggregate(filter: $filter) {\n    count\n    __typename\n  }\n}",
 				"operationName": "ArtistRelationshipCount",
 				"operationType": "query"
 			},
@@ -72,8 +122,18 @@ export const trustedDocuments = {
 				"operationName": "ArtistFilterRelationship",
 				"operationType": "query"
 			},
+			"fd01f1febef9533ccef3390148a1db5ae3e9893a85cf1904e174c9e751cc0c71": {
+				"body": "query ArtistFilterRelationship($filter: ArtistsListFilter, $pagination: ArtistsPaginationInput) {\n  result: artists(filter: $filter, pagination: $pagination) {\n    artistId\n    name\n    __typename\n  }\n}",
+				"operationName": "ArtistFilterRelationship",
+				"operationType": "query"
+			},
 			"39525a4817cfded039b8f133263630a72c7da19d1622a690e8f59cfdb46a9b6f": {
 				"body": "query ArtistFilterOptionsForArtistId($filter: ArtistsListFilter, $pagination: ArtistsPaginationInput) {\n  result: artists(filter: $filter, pagination: $pagination) {\n    artistId\n  }\n}",
+				"operationName": "ArtistFilterOptionsForArtistId",
+				"operationType": "query"
+			},
+			"4baee6079ecf713e0e65b293e28c824dd11bcfe113e13dfa7cb21a884525faee": {
+				"body": "query ArtistFilterOptionsForArtistId($filter: ArtistsListFilter, $pagination: ArtistsPaginationInput) {\n  result: artists(filter: $filter, pagination: $pagination) {\n    artistId\n    __typename\n  }\n}",
 				"operationName": "ArtistFilterOptionsForArtistId",
 				"operationType": "query"
 			},
@@ -82,8 +142,18 @@ export const trustedDocuments = {
 				"operationName": "ArtistFilterOptionsForName",
 				"operationType": "query"
 			},
+			"be5a469f7f19f9746761d37eea09763b9bc71fe90f3b82e1aa50d359558e3187": {
+				"body": "query ArtistFilterOptionsForName($filter: ArtistsListFilter, $pagination: ArtistsPaginationInput) {\n  result: artists(filter: $filter, pagination: $pagination) {\n    artistId\n    name\n    __typename\n  }\n}",
+				"operationName": "ArtistFilterOptionsForName",
+				"operationType": "query"
+			},
 			"58105e4c151776aac7cfdc3b58e6acb38d5b05b8944bb66289047d0f5cc363b2": {
 				"body": "query GenresList($detailFilter: GenresListFilter, $countFilter: GenresListFilter, $pagination: GenresPaginationInput) {\n  result: genres(filter: $detailFilter, pagination: $pagination) {\n    genreId\n    name\n    tracks_aggregate {\n      count\n    }\n  }\n  aggregate: genres_aggregate(filter: $countFilter) {\n    count\n  }\n}",
+				"operationName": "GenresList",
+				"operationType": "query"
+			},
+			"047e3ff353400c43d9b40d33abe634c89ce6cee6e6660400302e8762c6c90e2a": {
+				"body": "query GenresList($detailFilter: GenresListFilter, $countFilter: GenresListFilter, $pagination: GenresPaginationInput) {\n  result: genres(filter: $detailFilter, pagination: $pagination) {\n    genreId\n    name\n    tracks_aggregate {\n      count\n      __typename\n    }\n    __typename\n  }\n  aggregate: genres_aggregate(filter: $countFilter) {\n    count\n    __typename\n  }\n}",
 				"operationName": "GenresList",
 				"operationType": "query"
 			},
@@ -92,8 +162,18 @@ export const trustedDocuments = {
 				"operationName": "GenreDetail",
 				"operationType": "query"
 			},
+			"0615ac6f5840c79af56cbcb4386074263f2ee494ea442571fa8e5df15e8b1051": {
+				"body": "query GenreDetail($id: ID!) {\n  result: genre(id: $id) {\n    genreId\n    name\n    tracks_aggregate {\n      count\n      __typename\n    }\n    __typename\n  }\n}",
+				"operationName": "GenreDetail",
+				"operationType": "query"
+			},
 			"58e9daa5101baa968d87857f065af7c37d40482abe7afabb4a588f03a6326e50": {
 				"body": "query GenreCsvExport($filter: GenresListFilter, $pagination: GenresPaginationInput) {\n  result: genres(filter: $filter, pagination: $pagination) {\n    genreId\n    name\n    tracks_aggregate {\n      count\n    }\n  }\n  aggregate: genres_aggregate(filter: $filter) {\n    count\n  }\n}",
+				"operationName": "GenreCsvExport",
+				"operationType": "query"
+			},
+			"fa41bdb4d2f121f6938c0c034a41b26a2bc08773496373a4b59967c2f44f10f4": {
+				"body": "query GenreCsvExport($filter: GenresListFilter, $pagination: GenresPaginationInput) {\n  result: genres(filter: $filter, pagination: $pagination) {\n    genreId\n    name\n    tracks_aggregate {\n      count\n      __typename\n    }\n    __typename\n  }\n  aggregate: genres_aggregate(filter: $filter) {\n    count\n    __typename\n  }\n}",
 				"operationName": "GenreCsvExport",
 				"operationType": "query"
 			},
@@ -102,8 +182,18 @@ export const trustedDocuments = {
 				"operationName": "CreateGenre",
 				"operationType": "mutation"
 			},
+			"be1fd56111873bdf569a1d1f8de729b193e591eef99cb69b75901631472542e8": {
+				"body": "mutation CreateGenre($input: GenreInsertInput!) {\n  createGenre(input: $input) {\n    genreId\n    name\n    tracks_aggregate {\n      count\n      __typename\n    }\n    __typename\n  }\n}",
+				"operationName": "CreateGenre",
+				"operationType": "mutation"
+			},
 			"0c45feec5dfd357b9d07859e804be4a75c11c65d207481e1568999129a297bf6": {
 				"body": "mutation UpdateGenre($input: GenreUpdateInput!) {\n  updateGenre(input: $input) {\n    genreId\n    name\n    tracks_aggregate {\n      count\n    }\n  }\n}",
+				"operationName": "UpdateGenre",
+				"operationType": "mutation"
+			},
+			"f5ff56f30705909904bc8024c595e029773bc421760c04bfc0e0968794dbdfc1": {
+				"body": "mutation UpdateGenre($input: GenreUpdateInput!) {\n  updateGenre(input: $input) {\n    genreId\n    name\n    tracks_aggregate {\n      count\n      __typename\n    }\n    __typename\n  }\n}",
 				"operationName": "UpdateGenre",
 				"operationType": "mutation"
 			},
@@ -117,8 +207,18 @@ export const trustedDocuments = {
 				"operationName": "GenreRelationship",
 				"operationType": "query"
 			},
+			"605fe65994dab1fe8f87dacf69b442769f8dc76707b61af01a8f3a79a24a5e93": {
+				"body": "query GenreRelationship($filter: GenresListFilter, $pagination: GenresPaginationInput) {\n  result: genres(filter: $filter, pagination: $pagination) {\n    genreId\n    name\n    __typename\n  }\n}",
+				"operationName": "GenreRelationship",
+				"operationType": "query"
+			},
 			"14bb100d486982424b0ef12223f3b7473e9eb499e19fac749746f1e0db0cfb8c": {
 				"body": "query GenreRelationshipCount($filter: GenresListFilter) {\n  result: genres_aggregate(filter: $filter) {\n    count\n  }\n}",
+				"operationName": "GenreRelationshipCount",
+				"operationType": "query"
+			},
+			"d4943ac8ea40766c592ab47e870e8a6ef3864381dbff2355a4926f0489dace63": {
+				"body": "query GenreRelationshipCount($filter: GenresListFilter) {\n  result: genres_aggregate(filter: $filter) {\n    count\n    __typename\n  }\n}",
 				"operationName": "GenreRelationshipCount",
 				"operationType": "query"
 			},
@@ -127,8 +227,18 @@ export const trustedDocuments = {
 				"operationName": "GenreFilterRelationship",
 				"operationType": "query"
 			},
+			"63ca21317526abebf5a7e7e5896f33f5a9876eac420816bd0742d31dbf7a0888": {
+				"body": "query GenreFilterRelationship($filter: GenresListFilter, $pagination: GenresPaginationInput) {\n  result: genres(filter: $filter, pagination: $pagination) {\n    genreId\n    name\n    __typename\n  }\n}",
+				"operationName": "GenreFilterRelationship",
+				"operationType": "query"
+			},
 			"fc04c97aad4a695f502c77dc56fd89dabd8c911420c3e999363425a89fc52939": {
 				"body": "query GenreFilterOptionsForGenreId($filter: GenresListFilter, $pagination: GenresPaginationInput) {\n  result: genres(filter: $filter, pagination: $pagination) {\n    genreId\n  }\n}",
+				"operationName": "GenreFilterOptionsForGenreId",
+				"operationType": "query"
+			},
+			"b9bdc3a023141733ae1eb5367923a3a93ef2725742ec57eb939ed9d54d06d190": {
+				"body": "query GenreFilterOptionsForGenreId($filter: GenresListFilter, $pagination: GenresPaginationInput) {\n  result: genres(filter: $filter, pagination: $pagination) {\n    genreId\n    __typename\n  }\n}",
 				"operationName": "GenreFilterOptionsForGenreId",
 				"operationType": "query"
 			},
@@ -137,8 +247,18 @@ export const trustedDocuments = {
 				"operationName": "GenreFilterOptionsForName",
 				"operationType": "query"
 			},
+			"1e81b61de7419403c815153b7dd0625c5c5f599a59a1d66ea1f609629a546f15": {
+				"body": "query GenreFilterOptionsForName($filter: GenresListFilter, $pagination: GenresPaginationInput) {\n  result: genres(filter: $filter, pagination: $pagination) {\n    genreId\n    name\n    __typename\n  }\n}",
+				"operationName": "GenreFilterOptionsForName",
+				"operationType": "query"
+			},
 			"66b279b02c292b9176857ec0ae59a85b41e8ccb9a8207570f9911b8f0fdee59d": {
 				"body": "query EmployeesList($detailFilter: EmployeesListFilter, $countFilter: EmployeesListFilter, $pagination: EmployeesPaginationInput) {\n  result: employees(filter: $detailFilter, pagination: $pagination) {\n    employeeId\n    lastName\n    firstName\n    title\n    employee {\n      employeeId\n      title\n    }\n    birthDate\n    hireDate\n    address\n    city\n    state\n    country\n    postalCode\n    phone\n    fax\n    email\n    customers {\n      customerId\n    }\n    employees {\n      employeeId\n      title\n    }\n  }\n  aggregate: employees_aggregate(filter: $countFilter) {\n    count\n  }\n}",
+				"operationName": "EmployeesList",
+				"operationType": "query"
+			},
+			"e66e1ad1665541b1ba86e0d10a8d089a30d044b764552d36191e0c6748ff40ea": {
+				"body": "query EmployeesList($detailFilter: EmployeesListFilter, $countFilter: EmployeesListFilter, $pagination: EmployeesPaginationInput) {\n  result: employees(filter: $detailFilter, pagination: $pagination) {\n    employeeId\n    lastName\n    firstName\n    title\n    employee {\n      employeeId\n      title\n      __typename\n    }\n    birthDate\n    hireDate\n    address\n    city\n    state\n    country\n    postalCode\n    phone\n    fax\n    email\n    customers {\n      customerId\n      __typename\n    }\n    employees {\n      employeeId\n      title\n      __typename\n    }\n    __typename\n  }\n  aggregate: employees_aggregate(filter: $countFilter) {\n    count\n    __typename\n  }\n}",
 				"operationName": "EmployeesList",
 				"operationType": "query"
 			},
@@ -147,8 +267,18 @@ export const trustedDocuments = {
 				"operationName": "EmployeeDetail",
 				"operationType": "query"
 			},
+			"d0c430b850caa9ff792c2fbb1eb89fdd89e9822459b6ebedba0de26ee52f91c7": {
+				"body": "query EmployeeDetail($id: ID!) {\n  result: employee(id: $id) {\n    employeeId\n    lastName\n    firstName\n    title\n    employee {\n      employeeId\n      title\n      __typename\n    }\n    birthDate\n    hireDate\n    address\n    city\n    state\n    country\n    postalCode\n    phone\n    fax\n    email\n    customers {\n      customerId\n      __typename\n    }\n    employees {\n      employeeId\n      title\n      __typename\n    }\n    __typename\n  }\n}",
+				"operationName": "EmployeeDetail",
+				"operationType": "query"
+			},
 			"23ab3f23c1701037f3efb3542ce16826970cbfc36f0a1f788556b6ab8b4802a0": {
 				"body": "query EmployeeCsvExport($filter: EmployeesListFilter, $pagination: EmployeesPaginationInput) {\n  result: employees(filter: $filter, pagination: $pagination) {\n    employeeId\n    lastName\n    firstName\n    title\n    employee {\n      employeeId\n      title\n    }\n    birthDate\n    hireDate\n    address\n    city\n    state\n    country\n    postalCode\n    phone\n    fax\n    email\n    customers {\n      customerId\n    }\n    employees {\n      employeeId\n      title\n    }\n  }\n  aggregate: employees_aggregate(filter: $filter) {\n    count\n  }\n}",
+				"operationName": "EmployeeCsvExport",
+				"operationType": "query"
+			},
+			"bdf4d97bb1957a6dfe765c0c8d850efad577a3c646ae093ba009c06af704ad48": {
+				"body": "query EmployeeCsvExport($filter: EmployeesListFilter, $pagination: EmployeesPaginationInput) {\n  result: employees(filter: $filter, pagination: $pagination) {\n    employeeId\n    lastName\n    firstName\n    title\n    employee {\n      employeeId\n      title\n      __typename\n    }\n    birthDate\n    hireDate\n    address\n    city\n    state\n    country\n    postalCode\n    phone\n    fax\n    email\n    customers {\n      customerId\n      __typename\n    }\n    employees {\n      employeeId\n      title\n      __typename\n    }\n    __typename\n  }\n  aggregate: employees_aggregate(filter: $filter) {\n    count\n    __typename\n  }\n}",
 				"operationName": "EmployeeCsvExport",
 				"operationType": "query"
 			},
@@ -157,8 +287,18 @@ export const trustedDocuments = {
 				"operationName": "CreateEmployee",
 				"operationType": "mutation"
 			},
+			"7772ad01d81d1e2871bee3b69dd1a0be716c420e70434092dd44b1c0dc7635ec": {
+				"body": "mutation CreateEmployee($input: EmployeeInsertInput!) {\n  createEmployee(input: $input) {\n    employeeId\n    lastName\n    firstName\n    title\n    employee {\n      employeeId\n      title\n      __typename\n    }\n    birthDate\n    hireDate\n    address\n    city\n    state\n    country\n    postalCode\n    phone\n    fax\n    email\n    customers {\n      customerId\n      __typename\n    }\n    employees {\n      employeeId\n      title\n      __typename\n    }\n    __typename\n  }\n}",
+				"operationName": "CreateEmployee",
+				"operationType": "mutation"
+			},
 			"17905c7ccb01c45ab82653ae900e0fc312bb39129b7439c5c4815e9c1abc311b": {
 				"body": "mutation UpdateEmployee($input: EmployeeUpdateInput!) {\n  updateEmployee(input: $input) {\n    employeeId\n    lastName\n    firstName\n    title\n    employee {\n      employeeId\n      title\n    }\n    birthDate\n    hireDate\n    address\n    city\n    state\n    country\n    postalCode\n    phone\n    fax\n    email\n    customers {\n      customerId\n    }\n    employees {\n      employeeId\n      title\n    }\n  }\n}",
+				"operationName": "UpdateEmployee",
+				"operationType": "mutation"
+			},
+			"fe4f7bda6cb685723ac5e5b6b3c64d549ba535e9caf6f48dde53b6b1a5e225c9": {
+				"body": "mutation UpdateEmployee($input: EmployeeUpdateInput!) {\n  updateEmployee(input: $input) {\n    employeeId\n    lastName\n    firstName\n    title\n    employee {\n      employeeId\n      title\n      __typename\n    }\n    birthDate\n    hireDate\n    address\n    city\n    state\n    country\n    postalCode\n    phone\n    fax\n    email\n    customers {\n      customerId\n      __typename\n    }\n    employees {\n      employeeId\n      title\n      __typename\n    }\n    __typename\n  }\n}",
 				"operationName": "UpdateEmployee",
 				"operationType": "mutation"
 			},
@@ -172,8 +312,18 @@ export const trustedDocuments = {
 				"operationName": "EmployeeRelationship",
 				"operationType": "query"
 			},
+			"3d5d29f8064616da1506a4c69e46602b46fcd65e02a7d7fc284ac421bc9fe4a0": {
+				"body": "query EmployeeRelationship($filter: EmployeesListFilter, $pagination: EmployeesPaginationInput) {\n  result: employees(filter: $filter, pagination: $pagination) {\n    employeeId\n    title\n    __typename\n  }\n}",
+				"operationName": "EmployeeRelationship",
+				"operationType": "query"
+			},
 			"2ced9aae3f985cc52390c9b2d85e7adfda1c54de73750cdf4b5a20ee4f850a3b": {
 				"body": "query EmployeeRelationshipCount($filter: EmployeesListFilter) {\n  result: employees_aggregate(filter: $filter) {\n    count\n  }\n}",
+				"operationName": "EmployeeRelationshipCount",
+				"operationType": "query"
+			},
+			"56d94b6dae9241e1a8a1632a56d913654901f83368082267fbff59fb71d03564": {
+				"body": "query EmployeeRelationshipCount($filter: EmployeesListFilter) {\n  result: employees_aggregate(filter: $filter) {\n    count\n    __typename\n  }\n}",
 				"operationName": "EmployeeRelationshipCount",
 				"operationType": "query"
 			},
@@ -182,8 +332,18 @@ export const trustedDocuments = {
 				"operationName": "EmployeeFilterRelationship",
 				"operationType": "query"
 			},
+			"0b0e5884a06aa0a11d7c348fa72453f6fa85d80011334f77474c4e2d6cd63241": {
+				"body": "query EmployeeFilterRelationship($filter: EmployeesListFilter, $pagination: EmployeesPaginationInput) {\n  result: employees(filter: $filter, pagination: $pagination) {\n    employeeId\n    title\n    __typename\n  }\n}",
+				"operationName": "EmployeeFilterRelationship",
+				"operationType": "query"
+			},
 			"c545900fbe2f19bad71a4df7e6d5af79c49662e3b98c0d0e1343bc4197a5ef9c": {
 				"body": "query EmployeeFilterOptionsForEmployeeId($filter: EmployeesListFilter, $pagination: EmployeesPaginationInput) {\n  result: employees(filter: $filter, pagination: $pagination) {\n    employeeId\n  }\n}",
+				"operationName": "EmployeeFilterOptionsForEmployeeId",
+				"operationType": "query"
+			},
+			"1469ef5811d6178975505bd6a9f8e8d407118a0c57a6d90bf0dc4b778c7627fd": {
+				"body": "query EmployeeFilterOptionsForEmployeeId($filter: EmployeesListFilter, $pagination: EmployeesPaginationInput) {\n  result: employees(filter: $filter, pagination: $pagination) {\n    employeeId\n    __typename\n  }\n}",
 				"operationName": "EmployeeFilterOptionsForEmployeeId",
 				"operationType": "query"
 			},
@@ -192,8 +352,18 @@ export const trustedDocuments = {
 				"operationName": "EmployeeFilterOptionsForLastName",
 				"operationType": "query"
 			},
+			"fd753996b82b8d2dbf5df5d540ff7412ede404a95140c6335856aab1c77742d1": {
+				"body": "query EmployeeFilterOptionsForLastName($filter: EmployeesListFilter, $pagination: EmployeesPaginationInput) {\n  result: employees(filter: $filter, pagination: $pagination) {\n    employeeId\n    lastName\n    __typename\n  }\n}",
+				"operationName": "EmployeeFilterOptionsForLastName",
+				"operationType": "query"
+			},
 			"736e94841a650d71deb8481298f053a4cc7f809d179fbf1fc186f286e65a3c65": {
 				"body": "query EmployeeFilterOptionsForFirstName($filter: EmployeesListFilter, $pagination: EmployeesPaginationInput) {\n  result: employees(filter: $filter, pagination: $pagination) {\n    employeeId\n    firstName\n  }\n}",
+				"operationName": "EmployeeFilterOptionsForFirstName",
+				"operationType": "query"
+			},
+			"33213a2258a7db962ae16de1b985b0e568566d1abc41e40c44ded665b71e49b9": {
+				"body": "query EmployeeFilterOptionsForFirstName($filter: EmployeesListFilter, $pagination: EmployeesPaginationInput) {\n  result: employees(filter: $filter, pagination: $pagination) {\n    employeeId\n    firstName\n    __typename\n  }\n}",
 				"operationName": "EmployeeFilterOptionsForFirstName",
 				"operationType": "query"
 			},
@@ -202,8 +372,18 @@ export const trustedDocuments = {
 				"operationName": "EmployeeFilterOptionsForTitle",
 				"operationType": "query"
 			},
+			"43373b26f90024ff5e1e24e1f60b8ebc6ab2f11e93bebfcc41a815fc0ddd7b47": {
+				"body": "query EmployeeFilterOptionsForTitle($filter: EmployeesListFilter, $pagination: EmployeesPaginationInput) {\n  result: employees(filter: $filter, pagination: $pagination) {\n    employeeId\n    title\n    __typename\n  }\n}",
+				"operationName": "EmployeeFilterOptionsForTitle",
+				"operationType": "query"
+			},
 			"339913dd5bed8910b3f23b2395a3be76addb9925113ed5bd22ddad1d83cb385d": {
 				"body": "query EmployeeFilterOptionsForBirthDate($filter: EmployeesListFilter, $pagination: EmployeesPaginationInput) {\n  result: employees(filter: $filter, pagination: $pagination) {\n    employeeId\n    birthDate\n  }\n}",
+				"operationName": "EmployeeFilterOptionsForBirthDate",
+				"operationType": "query"
+			},
+			"418a55d0738d24a0db276b8300a84f728787338f8a2a13031b227a021de3a5ce": {
+				"body": "query EmployeeFilterOptionsForBirthDate($filter: EmployeesListFilter, $pagination: EmployeesPaginationInput) {\n  result: employees(filter: $filter, pagination: $pagination) {\n    employeeId\n    birthDate\n    __typename\n  }\n}",
 				"operationName": "EmployeeFilterOptionsForBirthDate",
 				"operationType": "query"
 			},
@@ -212,8 +392,18 @@ export const trustedDocuments = {
 				"operationName": "EmployeeFilterOptionsForHireDate",
 				"operationType": "query"
 			},
+			"1705ba5c91a7a5ff10d5885f3eff4abd6a38bfc2cf6a1829cf7c589e65b21317": {
+				"body": "query EmployeeFilterOptionsForHireDate($filter: EmployeesListFilter, $pagination: EmployeesPaginationInput) {\n  result: employees(filter: $filter, pagination: $pagination) {\n    employeeId\n    hireDate\n    __typename\n  }\n}",
+				"operationName": "EmployeeFilterOptionsForHireDate",
+				"operationType": "query"
+			},
 			"46755fc56085925a20c76efb3a3206813e66241b383fa9bf92db4b536115e7a1": {
 				"body": "query EmployeeFilterOptionsForAddress($filter: EmployeesListFilter, $pagination: EmployeesPaginationInput) {\n  result: employees(filter: $filter, pagination: $pagination) {\n    employeeId\n    address\n  }\n}",
+				"operationName": "EmployeeFilterOptionsForAddress",
+				"operationType": "query"
+			},
+			"6a3e1b7aa6ee492f43df6432916a84bf7c7933209fc493e3d7e946011eea7121": {
+				"body": "query EmployeeFilterOptionsForAddress($filter: EmployeesListFilter, $pagination: EmployeesPaginationInput) {\n  result: employees(filter: $filter, pagination: $pagination) {\n    employeeId\n    address\n    __typename\n  }\n}",
 				"operationName": "EmployeeFilterOptionsForAddress",
 				"operationType": "query"
 			},
@@ -222,8 +412,18 @@ export const trustedDocuments = {
 				"operationName": "EmployeeFilterOptionsForCity",
 				"operationType": "query"
 			},
+			"52d3560f6a6ae325116aa702d97f94ead0bbf93cd8788234b91786f473943bed": {
+				"body": "query EmployeeFilterOptionsForCity($filter: EmployeesListFilter, $pagination: EmployeesPaginationInput) {\n  result: employees(filter: $filter, pagination: $pagination) {\n    employeeId\n    city\n    __typename\n  }\n}",
+				"operationName": "EmployeeFilterOptionsForCity",
+				"operationType": "query"
+			},
 			"815143f698bc80e7030fdab96bc46879790b74399bed7e98146c70c76d7f52ea": {
 				"body": "query EmployeeFilterOptionsForState($filter: EmployeesListFilter, $pagination: EmployeesPaginationInput) {\n  result: employees(filter: $filter, pagination: $pagination) {\n    employeeId\n    state\n  }\n}",
+				"operationName": "EmployeeFilterOptionsForState",
+				"operationType": "query"
+			},
+			"0f29de8785cf8bc42c6ddbeb65181a29f4ab1cacaf5f4dc4d507d034a337ef28": {
+				"body": "query EmployeeFilterOptionsForState($filter: EmployeesListFilter, $pagination: EmployeesPaginationInput) {\n  result: employees(filter: $filter, pagination: $pagination) {\n    employeeId\n    state\n    __typename\n  }\n}",
 				"operationName": "EmployeeFilterOptionsForState",
 				"operationType": "query"
 			},
@@ -232,8 +432,18 @@ export const trustedDocuments = {
 				"operationName": "EmployeeFilterOptionsForCountry",
 				"operationType": "query"
 			},
+			"bc4c7d1f9306b58a68aeb75a7c0c8d3ae6cb4c7bc9185304f7aef4485c945fd5": {
+				"body": "query EmployeeFilterOptionsForCountry($filter: EmployeesListFilter, $pagination: EmployeesPaginationInput) {\n  result: employees(filter: $filter, pagination: $pagination) {\n    employeeId\n    country\n    __typename\n  }\n}",
+				"operationName": "EmployeeFilterOptionsForCountry",
+				"operationType": "query"
+			},
 			"66800138d57680842077804a36ffaf1d442b6548df5f87a8fd658579f760a5f7": {
 				"body": "query EmployeeFilterOptionsForPostalCode($filter: EmployeesListFilter, $pagination: EmployeesPaginationInput) {\n  result: employees(filter: $filter, pagination: $pagination) {\n    employeeId\n    postalCode\n  }\n}",
+				"operationName": "EmployeeFilterOptionsForPostalCode",
+				"operationType": "query"
+			},
+			"389d4943ed4a697a21eba2fe5e8a65e0181008d93fb27ece501cf62c6816f275": {
+				"body": "query EmployeeFilterOptionsForPostalCode($filter: EmployeesListFilter, $pagination: EmployeesPaginationInput) {\n  result: employees(filter: $filter, pagination: $pagination) {\n    employeeId\n    postalCode\n    __typename\n  }\n}",
 				"operationName": "EmployeeFilterOptionsForPostalCode",
 				"operationType": "query"
 			},
@@ -242,8 +452,18 @@ export const trustedDocuments = {
 				"operationName": "EmployeeFilterOptionsForPhone",
 				"operationType": "query"
 			},
+			"1caa28e7b64e49efc610c5f48e3a115dcfa31f84cc519b4bedd5d5eaee6a99c4": {
+				"body": "query EmployeeFilterOptionsForPhone($filter: EmployeesListFilter, $pagination: EmployeesPaginationInput) {\n  result: employees(filter: $filter, pagination: $pagination) {\n    employeeId\n    phone\n    __typename\n  }\n}",
+				"operationName": "EmployeeFilterOptionsForPhone",
+				"operationType": "query"
+			},
 			"426dc7512b5f615f4ef37d66f2dca6db3fa0533b14a4830d5ab30828a8a4f7e9": {
 				"body": "query EmployeeFilterOptionsForFax($filter: EmployeesListFilter, $pagination: EmployeesPaginationInput) {\n  result: employees(filter: $filter, pagination: $pagination) {\n    employeeId\n    fax\n  }\n}",
+				"operationName": "EmployeeFilterOptionsForFax",
+				"operationType": "query"
+			},
+			"a2e70c024e237509a524fa9916d9db356385868aeeb00fd44f57c249beea0fec": {
+				"body": "query EmployeeFilterOptionsForFax($filter: EmployeesListFilter, $pagination: EmployeesPaginationInput) {\n  result: employees(filter: $filter, pagination: $pagination) {\n    employeeId\n    fax\n    __typename\n  }\n}",
 				"operationName": "EmployeeFilterOptionsForFax",
 				"operationType": "query"
 			},
@@ -252,8 +472,18 @@ export const trustedDocuments = {
 				"operationName": "EmployeeFilterOptionsForEmail",
 				"operationType": "query"
 			},
+			"80f1696941aaa2d8f0a9b3e9aa322ecbc6d37265f687b175df60e76314c0b4e0": {
+				"body": "query EmployeeFilterOptionsForEmail($filter: EmployeesListFilter, $pagination: EmployeesPaginationInput) {\n  result: employees(filter: $filter, pagination: $pagination) {\n    employeeId\n    email\n    __typename\n  }\n}",
+				"operationName": "EmployeeFilterOptionsForEmail",
+				"operationType": "query"
+			},
 			"a27ef87394f84bcd75b6208731ad1d689d62439496b8eed7d3ed1a725650b582": {
 				"body": "query CustomersList($detailFilter: CustomersListFilter, $countFilter: CustomersListFilter, $pagination: CustomersPaginationInput) {\n  result: customers(filter: $detailFilter, pagination: $pagination) {\n    customerId\n    firstName\n    lastName\n    company\n    address\n    city\n    state\n    country\n    postalCode\n    phone\n    fax\n    email\n    employee {\n      employeeId\n      title\n    }\n    invoices {\n      invoiceId\n    }\n  }\n  aggregate: customers_aggregate(filter: $countFilter) {\n    count\n  }\n}",
+				"operationName": "CustomersList",
+				"operationType": "query"
+			},
+			"dcad2897cb0f7d85c61419e6288f1827e6f2095f879e9dd9b96fdc4ef97c2afb": {
+				"body": "query CustomersList($detailFilter: CustomersListFilter, $countFilter: CustomersListFilter, $pagination: CustomersPaginationInput) {\n  result: customers(filter: $detailFilter, pagination: $pagination) {\n    customerId\n    firstName\n    lastName\n    company\n    address\n    city\n    state\n    country\n    postalCode\n    phone\n    fax\n    email\n    employee {\n      employeeId\n      title\n      __typename\n    }\n    invoices {\n      invoiceId\n      __typename\n    }\n    __typename\n  }\n  aggregate: customers_aggregate(filter: $countFilter) {\n    count\n    __typename\n  }\n}",
 				"operationName": "CustomersList",
 				"operationType": "query"
 			},
@@ -262,8 +492,18 @@ export const trustedDocuments = {
 				"operationName": "CustomerDetail",
 				"operationType": "query"
 			},
+			"6f3bca3af07f6cdd782299c1ce8a883fc8057f22603dc4a6bbc117c8960382f1": {
+				"body": "query CustomerDetail($id: ID!) {\n  result: customer(id: $id) {\n    customerId\n    firstName\n    lastName\n    company\n    address\n    city\n    state\n    country\n    postalCode\n    phone\n    fax\n    email\n    employee {\n      employeeId\n      title\n      __typename\n    }\n    invoices {\n      invoiceId\n      __typename\n    }\n    __typename\n  }\n}",
+				"operationName": "CustomerDetail",
+				"operationType": "query"
+			},
 			"4cd1f3e96132587b572f6be39780425e3fdd7058d0fd6c5d7c5b121b364ae044": {
 				"body": "query CustomerCsvExport($filter: CustomersListFilter, $pagination: CustomersPaginationInput) {\n  result: customers(filter: $filter, pagination: $pagination) {\n    customerId\n    firstName\n    lastName\n    company\n    address\n    city\n    state\n    country\n    postalCode\n    phone\n    fax\n    email\n    employee {\n      employeeId\n      title\n    }\n    invoices {\n      invoiceId\n    }\n  }\n  aggregate: customers_aggregate(filter: $filter) {\n    count\n  }\n}",
+				"operationName": "CustomerCsvExport",
+				"operationType": "query"
+			},
+			"2067e92302936819a4df713f4330104a14018032ba4b479e97253e7ce9bf7d00": {
+				"body": "query CustomerCsvExport($filter: CustomersListFilter, $pagination: CustomersPaginationInput) {\n  result: customers(filter: $filter, pagination: $pagination) {\n    customerId\n    firstName\n    lastName\n    company\n    address\n    city\n    state\n    country\n    postalCode\n    phone\n    fax\n    email\n    employee {\n      employeeId\n      title\n      __typename\n    }\n    invoices {\n      invoiceId\n      __typename\n    }\n    __typename\n  }\n  aggregate: customers_aggregate(filter: $filter) {\n    count\n    __typename\n  }\n}",
 				"operationName": "CustomerCsvExport",
 				"operationType": "query"
 			},
@@ -272,8 +512,18 @@ export const trustedDocuments = {
 				"operationName": "CreateCustomer",
 				"operationType": "mutation"
 			},
+			"52ddffc3424074c784f04921bda7a0992c134f893442f7f3f8f6e9dde60fd171": {
+				"body": "mutation CreateCustomer($input: CustomerInsertInput!) {\n  createCustomer(input: $input) {\n    customerId\n    firstName\n    lastName\n    company\n    address\n    city\n    state\n    country\n    postalCode\n    phone\n    fax\n    email\n    employee {\n      employeeId\n      title\n      __typename\n    }\n    invoices {\n      invoiceId\n      __typename\n    }\n    __typename\n  }\n}",
+				"operationName": "CreateCustomer",
+				"operationType": "mutation"
+			},
 			"f1cce7537a99e3e022791c042fb6f62a67de483ef95679a97fb8e57f4dc564de": {
 				"body": "mutation UpdateCustomer($input: CustomerUpdateInput!) {\n  updateCustomer(input: $input) {\n    customerId\n    firstName\n    lastName\n    company\n    address\n    city\n    state\n    country\n    postalCode\n    phone\n    fax\n    email\n    employee {\n      employeeId\n      title\n    }\n    invoices {\n      invoiceId\n    }\n  }\n}",
+				"operationName": "UpdateCustomer",
+				"operationType": "mutation"
+			},
+			"d652d5e850160c0fb51de745e5cd0e26c4e4da6161822387f699cb6d25b4d862": {
+				"body": "mutation UpdateCustomer($input: CustomerUpdateInput!) {\n  updateCustomer(input: $input) {\n    customerId\n    firstName\n    lastName\n    company\n    address\n    city\n    state\n    country\n    postalCode\n    phone\n    fax\n    email\n    employee {\n      employeeId\n      title\n      __typename\n    }\n    invoices {\n      invoiceId\n      __typename\n    }\n    __typename\n  }\n}",
 				"operationName": "UpdateCustomer",
 				"operationType": "mutation"
 			},
@@ -287,8 +537,18 @@ export const trustedDocuments = {
 				"operationName": "CustomerRelationship",
 				"operationType": "query"
 			},
+			"e2c34cd782a42417dd456287f195ccc720f29db70da04c2495d725db5e2564dd": {
+				"body": "query CustomerRelationship($filter: CustomersListFilter, $pagination: CustomersPaginationInput) {\n  result: customers(filter: $filter, pagination: $pagination) {\n    customerId\n    __typename\n  }\n}",
+				"operationName": "CustomerRelationship",
+				"operationType": "query"
+			},
 			"404fc589f915b8a3f12c89272154a74eb3de60f2272f2a3c17860566cf7537f5": {
 				"body": "query CustomerRelationshipCount($filter: CustomersListFilter) {\n  result: customers_aggregate(filter: $filter) {\n    count\n  }\n}",
+				"operationName": "CustomerRelationshipCount",
+				"operationType": "query"
+			},
+			"49f832d79d2e3658780949c8037dd7b786eb985cd4e3abc874339bee39fc1724": {
+				"body": "query CustomerRelationshipCount($filter: CustomersListFilter) {\n  result: customers_aggregate(filter: $filter) {\n    count\n    __typename\n  }\n}",
 				"operationName": "CustomerRelationshipCount",
 				"operationType": "query"
 			},
@@ -297,8 +557,18 @@ export const trustedDocuments = {
 				"operationName": "CustomerFilterRelationship",
 				"operationType": "query"
 			},
+			"5a8577adff818151a1d78d094a46fabf98af114f3009ff30f053916ef8e3ce15": {
+				"body": "query CustomerFilterRelationship($filter: CustomersListFilter, $pagination: CustomersPaginationInput) {\n  result: customers(filter: $filter, pagination: $pagination) {\n    customerId\n    __typename\n  }\n}",
+				"operationName": "CustomerFilterRelationship",
+				"operationType": "query"
+			},
 			"a2b0dc8ee512e2feb40437f7f55e6a776a6ea9d718884e6d98d4415640ee245e": {
 				"body": "query CustomerFilterOptionsForCustomerId($filter: CustomersListFilter, $pagination: CustomersPaginationInput) {\n  result: customers(filter: $filter, pagination: $pagination) {\n    customerId\n  }\n}",
+				"operationName": "CustomerFilterOptionsForCustomerId",
+				"operationType": "query"
+			},
+			"fd13c9d8c49af6761026b98027f12e5aa5f9996f83d17709a3c86d48af7940a3": {
+				"body": "query CustomerFilterOptionsForCustomerId($filter: CustomersListFilter, $pagination: CustomersPaginationInput) {\n  result: customers(filter: $filter, pagination: $pagination) {\n    customerId\n    __typename\n  }\n}",
 				"operationName": "CustomerFilterOptionsForCustomerId",
 				"operationType": "query"
 			},
@@ -307,8 +577,18 @@ export const trustedDocuments = {
 				"operationName": "CustomerFilterOptionsForFirstName",
 				"operationType": "query"
 			},
+			"cc9557de326cec6a23de34d5eca652d87249887c559bd8ac402d1204829160d2": {
+				"body": "query CustomerFilterOptionsForFirstName($filter: CustomersListFilter, $pagination: CustomersPaginationInput) {\n  result: customers(filter: $filter, pagination: $pagination) {\n    customerId\n    firstName\n    __typename\n  }\n}",
+				"operationName": "CustomerFilterOptionsForFirstName",
+				"operationType": "query"
+			},
 			"fab9aff816ccadae0c3384810b9c37c01fc5c64dcc8a5f98b73437b73c1015da": {
 				"body": "query CustomerFilterOptionsForLastName($filter: CustomersListFilter, $pagination: CustomersPaginationInput) {\n  result: customers(filter: $filter, pagination: $pagination) {\n    customerId\n    lastName\n  }\n}",
+				"operationName": "CustomerFilterOptionsForLastName",
+				"operationType": "query"
+			},
+			"24ec0e68ea70f3373b515372a631b61ad8d89ebd017377be90434905797b9220": {
+				"body": "query CustomerFilterOptionsForLastName($filter: CustomersListFilter, $pagination: CustomersPaginationInput) {\n  result: customers(filter: $filter, pagination: $pagination) {\n    customerId\n    lastName\n    __typename\n  }\n}",
 				"operationName": "CustomerFilterOptionsForLastName",
 				"operationType": "query"
 			},
@@ -317,8 +597,18 @@ export const trustedDocuments = {
 				"operationName": "CustomerFilterOptionsForCompany",
 				"operationType": "query"
 			},
+			"865167ce7248d952bd93dcedc09b109755bc79252d9bc18d362e8b8e7883fdfe": {
+				"body": "query CustomerFilterOptionsForCompany($filter: CustomersListFilter, $pagination: CustomersPaginationInput) {\n  result: customers(filter: $filter, pagination: $pagination) {\n    customerId\n    company\n    __typename\n  }\n}",
+				"operationName": "CustomerFilterOptionsForCompany",
+				"operationType": "query"
+			},
 			"922daa2a24e3f4ec9dd1c512bdc53d04673e559a1e60d3479648184a728aff4a": {
 				"body": "query CustomerFilterOptionsForAddress($filter: CustomersListFilter, $pagination: CustomersPaginationInput) {\n  result: customers(filter: $filter, pagination: $pagination) {\n    customerId\n    address\n  }\n}",
+				"operationName": "CustomerFilterOptionsForAddress",
+				"operationType": "query"
+			},
+			"7a70c007dd263a6969aa740c2d7b0357a9a6e6e3d9cbcc4efb3f67ea05c250c0": {
+				"body": "query CustomerFilterOptionsForAddress($filter: CustomersListFilter, $pagination: CustomersPaginationInput) {\n  result: customers(filter: $filter, pagination: $pagination) {\n    customerId\n    address\n    __typename\n  }\n}",
 				"operationName": "CustomerFilterOptionsForAddress",
 				"operationType": "query"
 			},
@@ -327,8 +617,18 @@ export const trustedDocuments = {
 				"operationName": "CustomerFilterOptionsForCity",
 				"operationType": "query"
 			},
+			"d04a10d4d9fa77cfded3ff70ca23e33fcb3ce59cb2798c105f248fe773d1b7f9": {
+				"body": "query CustomerFilterOptionsForCity($filter: CustomersListFilter, $pagination: CustomersPaginationInput) {\n  result: customers(filter: $filter, pagination: $pagination) {\n    customerId\n    city\n    __typename\n  }\n}",
+				"operationName": "CustomerFilterOptionsForCity",
+				"operationType": "query"
+			},
 			"3592b40b6621465573fe48e3403b65b75f8bcf2e368780dcbca3179264f38a9b": {
 				"body": "query CustomerFilterOptionsForState($filter: CustomersListFilter, $pagination: CustomersPaginationInput) {\n  result: customers(filter: $filter, pagination: $pagination) {\n    customerId\n    state\n  }\n}",
+				"operationName": "CustomerFilterOptionsForState",
+				"operationType": "query"
+			},
+			"b65316b9755cf2f67bc838dff7c9845e668e3db0bf66d45cd8c1ce82a53334b0": {
+				"body": "query CustomerFilterOptionsForState($filter: CustomersListFilter, $pagination: CustomersPaginationInput) {\n  result: customers(filter: $filter, pagination: $pagination) {\n    customerId\n    state\n    __typename\n  }\n}",
 				"operationName": "CustomerFilterOptionsForState",
 				"operationType": "query"
 			},
@@ -337,8 +637,18 @@ export const trustedDocuments = {
 				"operationName": "CustomerFilterOptionsForCountry",
 				"operationType": "query"
 			},
+			"c4d8b1c66f9e1d6cad93da70f4f0cdc67a3d33a4dfad1164206d8e9925fa1f54": {
+				"body": "query CustomerFilterOptionsForCountry($filter: CustomersListFilter, $pagination: CustomersPaginationInput) {\n  result: customers(filter: $filter, pagination: $pagination) {\n    customerId\n    country\n    __typename\n  }\n}",
+				"operationName": "CustomerFilterOptionsForCountry",
+				"operationType": "query"
+			},
 			"5a5d92437e1f668520e837754004f44b6488df04cfc96da647ffcd79a1967198": {
 				"body": "query CustomerFilterOptionsForPostalCode($filter: CustomersListFilter, $pagination: CustomersPaginationInput) {\n  result: customers(filter: $filter, pagination: $pagination) {\n    customerId\n    postalCode\n  }\n}",
+				"operationName": "CustomerFilterOptionsForPostalCode",
+				"operationType": "query"
+			},
+			"06779e91df4c93db83bb39bc7a10a74b98d049cb28ac926b6bb136ec7257645b": {
+				"body": "query CustomerFilterOptionsForPostalCode($filter: CustomersListFilter, $pagination: CustomersPaginationInput) {\n  result: customers(filter: $filter, pagination: $pagination) {\n    customerId\n    postalCode\n    __typename\n  }\n}",
 				"operationName": "CustomerFilterOptionsForPostalCode",
 				"operationType": "query"
 			},
@@ -347,8 +657,18 @@ export const trustedDocuments = {
 				"operationName": "CustomerFilterOptionsForPhone",
 				"operationType": "query"
 			},
+			"6c58684aad357fc54fbae559fcdf40a6d708ad90bacd5bc01dfea63e83364f61": {
+				"body": "query CustomerFilterOptionsForPhone($filter: CustomersListFilter, $pagination: CustomersPaginationInput) {\n  result: customers(filter: $filter, pagination: $pagination) {\n    customerId\n    phone\n    __typename\n  }\n}",
+				"operationName": "CustomerFilterOptionsForPhone",
+				"operationType": "query"
+			},
 			"06d61243817ad6f5b76682ce27f26edefd264416915b33d7820646b3ed55d867": {
 				"body": "query CustomerFilterOptionsForFax($filter: CustomersListFilter, $pagination: CustomersPaginationInput) {\n  result: customers(filter: $filter, pagination: $pagination) {\n    customerId\n    fax\n  }\n}",
+				"operationName": "CustomerFilterOptionsForFax",
+				"operationType": "query"
+			},
+			"eeed25d9b8b2ef9a72df1701add53cb50b29e0a1ad4410701eec81050a089c52": {
+				"body": "query CustomerFilterOptionsForFax($filter: CustomersListFilter, $pagination: CustomersPaginationInput) {\n  result: customers(filter: $filter, pagination: $pagination) {\n    customerId\n    fax\n    __typename\n  }\n}",
 				"operationName": "CustomerFilterOptionsForFax",
 				"operationType": "query"
 			},
@@ -357,8 +677,18 @@ export const trustedDocuments = {
 				"operationName": "CustomerFilterOptionsForEmail",
 				"operationType": "query"
 			},
+			"7c43e5a026f4059caba30aa54c3643dd33bad3515c00451310acd875fd2e0e58": {
+				"body": "query CustomerFilterOptionsForEmail($filter: CustomersListFilter, $pagination: CustomersPaginationInput) {\n  result: customers(filter: $filter, pagination: $pagination) {\n    customerId\n    email\n    __typename\n  }\n}",
+				"operationName": "CustomerFilterOptionsForEmail",
+				"operationType": "query"
+			},
 			"44034ae30ec021612550635686db5c54fad3040472c9f0e814aeb93e654dae5a": {
 				"body": "query InvoicesList($detailFilter: InvoicesListFilter, $countFilter: InvoicesListFilter, $pagination: InvoicesPaginationInput) {\n  result: invoices(filter: $detailFilter, pagination: $pagination) {\n    invoiceId\n    customer {\n      customerId\n    }\n    invoiceDate\n    billingAddress\n    billingCity\n    billingState\n    billingCountry\n    billingPostalCode\n    total\n    invoiceLines {\n      invoiceLineId\n    }\n  }\n  aggregate: invoices_aggregate(filter: $countFilter) {\n    count\n  }\n}",
+				"operationName": "InvoicesList",
+				"operationType": "query"
+			},
+			"91b5bdecb790c1da047f47c2e1dcd1f6fac9a6ce95c2e08ca193264ce2376fc0": {
+				"body": "query InvoicesList($detailFilter: InvoicesListFilter, $countFilter: InvoicesListFilter, $pagination: InvoicesPaginationInput) {\n  result: invoices(filter: $detailFilter, pagination: $pagination) {\n    invoiceId\n    customer {\n      customerId\n      __typename\n    }\n    invoiceDate\n    billingAddress\n    billingCity\n    billingState\n    billingCountry\n    billingPostalCode\n    total\n    invoiceLines {\n      invoiceLineId\n      __typename\n    }\n    __typename\n  }\n  aggregate: invoices_aggregate(filter: $countFilter) {\n    count\n    __typename\n  }\n}",
 				"operationName": "InvoicesList",
 				"operationType": "query"
 			},
@@ -367,8 +697,18 @@ export const trustedDocuments = {
 				"operationName": "InvoiceDetail",
 				"operationType": "query"
 			},
+			"e3cced3d22855c07178dce91e1191feab55d9cef80d4bf511309b2a62e32963e": {
+				"body": "query InvoiceDetail($id: ID!) {\n  result: invoice(id: $id) {\n    invoiceId\n    customer {\n      customerId\n      __typename\n    }\n    invoiceDate\n    billingAddress\n    billingCity\n    billingState\n    billingCountry\n    billingPostalCode\n    total\n    invoiceLines {\n      invoiceLineId\n      __typename\n    }\n    __typename\n  }\n}",
+				"operationName": "InvoiceDetail",
+				"operationType": "query"
+			},
 			"07e638f18a40e335aa7375e4489177d467e5eb2aced49d1ba857c01443ffcbde": {
 				"body": "query InvoiceCsvExport($filter: InvoicesListFilter, $pagination: InvoicesPaginationInput) {\n  result: invoices(filter: $filter, pagination: $pagination) {\n    invoiceId\n    customer {\n      customerId\n    }\n    invoiceDate\n    billingAddress\n    billingCity\n    billingState\n    billingCountry\n    billingPostalCode\n    total\n    invoiceLines {\n      invoiceLineId\n    }\n  }\n  aggregate: invoices_aggregate(filter: $filter) {\n    count\n  }\n}",
+				"operationName": "InvoiceCsvExport",
+				"operationType": "query"
+			},
+			"8bc04a833da3f45ec8adfd39d40b583e8c4c8b0868cd1a5a58d77a526f152afe": {
+				"body": "query InvoiceCsvExport($filter: InvoicesListFilter, $pagination: InvoicesPaginationInput) {\n  result: invoices(filter: $filter, pagination: $pagination) {\n    invoiceId\n    customer {\n      customerId\n      __typename\n    }\n    invoiceDate\n    billingAddress\n    billingCity\n    billingState\n    billingCountry\n    billingPostalCode\n    total\n    invoiceLines {\n      invoiceLineId\n      __typename\n    }\n    __typename\n  }\n  aggregate: invoices_aggregate(filter: $filter) {\n    count\n    __typename\n  }\n}",
 				"operationName": "InvoiceCsvExport",
 				"operationType": "query"
 			},
@@ -377,8 +717,18 @@ export const trustedDocuments = {
 				"operationName": "CreateInvoice",
 				"operationType": "mutation"
 			},
+			"c69e7b28d8f98df974d101a8e122a81d80c679d7eddd3a2143a21d8822215be3": {
+				"body": "mutation CreateInvoice($input: InvoiceInsertInput!) {\n  createInvoice(input: $input) {\n    invoiceId\n    customer {\n      customerId\n      __typename\n    }\n    invoiceDate\n    billingAddress\n    billingCity\n    billingState\n    billingCountry\n    billingPostalCode\n    total\n    invoiceLines {\n      invoiceLineId\n      __typename\n    }\n    __typename\n  }\n}",
+				"operationName": "CreateInvoice",
+				"operationType": "mutation"
+			},
 			"12e32235793e1869f6f3f26eb59807c2b1710dcdc4f32a83a2dd6b2805a2fbd3": {
 				"body": "mutation UpdateInvoice($input: InvoiceUpdateInput!) {\n  updateInvoice(input: $input) {\n    invoiceId\n    customer {\n      customerId\n    }\n    invoiceDate\n    billingAddress\n    billingCity\n    billingState\n    billingCountry\n    billingPostalCode\n    total\n    invoiceLines {\n      invoiceLineId\n    }\n  }\n}",
+				"operationName": "UpdateInvoice",
+				"operationType": "mutation"
+			},
+			"2496972b981d05ef664816c1d643c2f0d871bfad5175800cdb5cd17817073b1d": {
+				"body": "mutation UpdateInvoice($input: InvoiceUpdateInput!) {\n  updateInvoice(input: $input) {\n    invoiceId\n    customer {\n      customerId\n      __typename\n    }\n    invoiceDate\n    billingAddress\n    billingCity\n    billingState\n    billingCountry\n    billingPostalCode\n    total\n    invoiceLines {\n      invoiceLineId\n      __typename\n    }\n    __typename\n  }\n}",
 				"operationName": "UpdateInvoice",
 				"operationType": "mutation"
 			},
@@ -392,8 +742,18 @@ export const trustedDocuments = {
 				"operationName": "InvoiceRelationship",
 				"operationType": "query"
 			},
+			"7c78e64cd8ea835302594f5f9c3c9bba6617feb72b42e87c328b080acb0bdda5": {
+				"body": "query InvoiceRelationship($filter: InvoicesListFilter, $pagination: InvoicesPaginationInput) {\n  result: invoices(filter: $filter, pagination: $pagination) {\n    invoiceId\n    __typename\n  }\n}",
+				"operationName": "InvoiceRelationship",
+				"operationType": "query"
+			},
 			"300d78c0e26722711eb6b32568d422710f6810772b989a018990fc8cd79937f0": {
 				"body": "query InvoiceRelationshipCount($filter: InvoicesListFilter) {\n  result: invoices_aggregate(filter: $filter) {\n    count\n  }\n}",
+				"operationName": "InvoiceRelationshipCount",
+				"operationType": "query"
+			},
+			"42d71cd063880ee4b53c69b30aa02373d6313037e09dcbcf2af42efcd1e84d48": {
+				"body": "query InvoiceRelationshipCount($filter: InvoicesListFilter) {\n  result: invoices_aggregate(filter: $filter) {\n    count\n    __typename\n  }\n}",
 				"operationName": "InvoiceRelationshipCount",
 				"operationType": "query"
 			},
@@ -402,8 +762,18 @@ export const trustedDocuments = {
 				"operationName": "InvoiceFilterRelationship",
 				"operationType": "query"
 			},
+			"a7180e86eae13ff279f38d4aa83f1caacbe7daf6f77dd84e18602bf4b375fbc9": {
+				"body": "query InvoiceFilterRelationship($filter: InvoicesListFilter, $pagination: InvoicesPaginationInput) {\n  result: invoices(filter: $filter, pagination: $pagination) {\n    invoiceId\n    __typename\n  }\n}",
+				"operationName": "InvoiceFilterRelationship",
+				"operationType": "query"
+			},
 			"32b0e080f4ae7e4a1cc0e57ef326b5742f88a970a830328015af31d4cd4c03e4": {
 				"body": "query InvoiceFilterOptionsForInvoiceId($filter: InvoicesListFilter, $pagination: InvoicesPaginationInput) {\n  result: invoices(filter: $filter, pagination: $pagination) {\n    invoiceId\n  }\n}",
+				"operationName": "InvoiceFilterOptionsForInvoiceId",
+				"operationType": "query"
+			},
+			"06536c3a4646c8036d73e3871b35267eeffd405ed22c6b58e3a4f1344f7d7706": {
+				"body": "query InvoiceFilterOptionsForInvoiceId($filter: InvoicesListFilter, $pagination: InvoicesPaginationInput) {\n  result: invoices(filter: $filter, pagination: $pagination) {\n    invoiceId\n    __typename\n  }\n}",
 				"operationName": "InvoiceFilterOptionsForInvoiceId",
 				"operationType": "query"
 			},
@@ -412,8 +782,18 @@ export const trustedDocuments = {
 				"operationName": "InvoiceFilterOptionsForInvoiceDate",
 				"operationType": "query"
 			},
+			"d9920b94e0240605018bca5701fa3a6eea609538a3878e62becb7e8316a1968d": {
+				"body": "query InvoiceFilterOptionsForInvoiceDate($filter: InvoicesListFilter, $pagination: InvoicesPaginationInput) {\n  result: invoices(filter: $filter, pagination: $pagination) {\n    invoiceId\n    invoiceDate\n    __typename\n  }\n}",
+				"operationName": "InvoiceFilterOptionsForInvoiceDate",
+				"operationType": "query"
+			},
 			"057ff88c83fea0619021084da7983e8c43fa4d8f807f5b1f7959d8f3f9360c98": {
 				"body": "query InvoiceFilterOptionsForBillingAddress($filter: InvoicesListFilter, $pagination: InvoicesPaginationInput) {\n  result: invoices(filter: $filter, pagination: $pagination) {\n    invoiceId\n    billingAddress\n  }\n}",
+				"operationName": "InvoiceFilterOptionsForBillingAddress",
+				"operationType": "query"
+			},
+			"6bd5922c025ed897b6ccba555e2847e1d259faf36d9d850af78a8eced021829d": {
+				"body": "query InvoiceFilterOptionsForBillingAddress($filter: InvoicesListFilter, $pagination: InvoicesPaginationInput) {\n  result: invoices(filter: $filter, pagination: $pagination) {\n    invoiceId\n    billingAddress\n    __typename\n  }\n}",
 				"operationName": "InvoiceFilterOptionsForBillingAddress",
 				"operationType": "query"
 			},
@@ -422,8 +802,18 @@ export const trustedDocuments = {
 				"operationName": "InvoiceFilterOptionsForBillingCity",
 				"operationType": "query"
 			},
+			"4d002b019333498c185dde908fd9b2599efa61baa1d8cd48dfe3b32c44fd241b": {
+				"body": "query InvoiceFilterOptionsForBillingCity($filter: InvoicesListFilter, $pagination: InvoicesPaginationInput) {\n  result: invoices(filter: $filter, pagination: $pagination) {\n    invoiceId\n    billingCity\n    __typename\n  }\n}",
+				"operationName": "InvoiceFilterOptionsForBillingCity",
+				"operationType": "query"
+			},
 			"7b2d757acfa94f70cd69555ce6df22832d144af08316a4caf5252c164929d1e9": {
 				"body": "query InvoiceFilterOptionsForBillingState($filter: InvoicesListFilter, $pagination: InvoicesPaginationInput) {\n  result: invoices(filter: $filter, pagination: $pagination) {\n    invoiceId\n    billingState\n  }\n}",
+				"operationName": "InvoiceFilterOptionsForBillingState",
+				"operationType": "query"
+			},
+			"6461758a488b1bed40b63fc8d5a4c6ae1b06133271956468dcf968100a241c33": {
+				"body": "query InvoiceFilterOptionsForBillingState($filter: InvoicesListFilter, $pagination: InvoicesPaginationInput) {\n  result: invoices(filter: $filter, pagination: $pagination) {\n    invoiceId\n    billingState\n    __typename\n  }\n}",
 				"operationName": "InvoiceFilterOptionsForBillingState",
 				"operationType": "query"
 			},
@@ -432,8 +822,18 @@ export const trustedDocuments = {
 				"operationName": "InvoiceFilterOptionsForBillingCountry",
 				"operationType": "query"
 			},
+			"d96b0f15d42e9bdaa156cf280e4e256d64d9c5d5bc00e846d6034b66a3de0b5e": {
+				"body": "query InvoiceFilterOptionsForBillingCountry($filter: InvoicesListFilter, $pagination: InvoicesPaginationInput) {\n  result: invoices(filter: $filter, pagination: $pagination) {\n    invoiceId\n    billingCountry\n    __typename\n  }\n}",
+				"operationName": "InvoiceFilterOptionsForBillingCountry",
+				"operationType": "query"
+			},
 			"9c51e7b15d29e884418a431369d9dc9c8628dae376997aea1a1338a1a87b9611": {
 				"body": "query InvoiceFilterOptionsForBillingPostalCode($filter: InvoicesListFilter, $pagination: InvoicesPaginationInput) {\n  result: invoices(filter: $filter, pagination: $pagination) {\n    invoiceId\n    billingPostalCode\n  }\n}",
+				"operationName": "InvoiceFilterOptionsForBillingPostalCode",
+				"operationType": "query"
+			},
+			"c952af0009d5fa289cffe365746c743242c36b6edf87614c3e77dc42bf91a185": {
+				"body": "query InvoiceFilterOptionsForBillingPostalCode($filter: InvoicesListFilter, $pagination: InvoicesPaginationInput) {\n  result: invoices(filter: $filter, pagination: $pagination) {\n    invoiceId\n    billingPostalCode\n    __typename\n  }\n}",
 				"operationName": "InvoiceFilterOptionsForBillingPostalCode",
 				"operationType": "query"
 			},
@@ -442,8 +842,18 @@ export const trustedDocuments = {
 				"operationName": "InvoiceFilterOptionsForTotal",
 				"operationType": "query"
 			},
+			"ad9fe9193719573d03e85145194464bc70a92a9d6b55a862bf9d96087a033eed": {
+				"body": "query InvoiceFilterOptionsForTotal($filter: InvoicesListFilter, $pagination: InvoicesPaginationInput) {\n  result: invoices(filter: $filter, pagination: $pagination) {\n    invoiceId\n    total\n    __typename\n  }\n}",
+				"operationName": "InvoiceFilterOptionsForTotal",
+				"operationType": "query"
+			},
 			"314a3b54756031573a7a4795e2cce4adca25867f8bf8560cfc1fef163b90138b": {
 				"body": "query InvoiceLinesList($detailFilter: InvoiceLinesListFilter, $countFilter: InvoiceLinesListFilter, $pagination: InvoiceLinesPaginationInput) {\n  result: invoiceLines(filter: $detailFilter, pagination: $pagination) {\n    invoiceLineId\n    invoice {\n      invoiceId\n    }\n    track {\n      trackId\n      name\n    }\n    unitPrice\n    quantity\n  }\n  aggregate: invoiceLines_aggregate(filter: $countFilter) {\n    count\n  }\n}",
+				"operationName": "InvoiceLinesList",
+				"operationType": "query"
+			},
+			"37684c751de169a5661ccab4a99093cb0f3f2f8f9db612757e22d93c4ec22cc1": {
+				"body": "query InvoiceLinesList($detailFilter: InvoiceLinesListFilter, $countFilter: InvoiceLinesListFilter, $pagination: InvoiceLinesPaginationInput) {\n  result: invoiceLines(filter: $detailFilter, pagination: $pagination) {\n    invoiceLineId\n    invoice {\n      invoiceId\n      __typename\n    }\n    track {\n      trackId\n      name\n      __typename\n    }\n    unitPrice\n    quantity\n    __typename\n  }\n  aggregate: invoiceLines_aggregate(filter: $countFilter) {\n    count\n    __typename\n  }\n}",
 				"operationName": "InvoiceLinesList",
 				"operationType": "query"
 			},
@@ -452,8 +862,18 @@ export const trustedDocuments = {
 				"operationName": "InvoiceLineDetail",
 				"operationType": "query"
 			},
+			"056de79d80fcd80d7b80a2b38babbe75afd22c416d2e59d719b05ee52a391c8f": {
+				"body": "query InvoiceLineDetail($id: ID!) {\n  result: invoiceLine(id: $id) {\n    invoiceLineId\n    invoice {\n      invoiceId\n      __typename\n    }\n    track {\n      trackId\n      name\n      __typename\n    }\n    unitPrice\n    quantity\n    __typename\n  }\n}",
+				"operationName": "InvoiceLineDetail",
+				"operationType": "query"
+			},
 			"f7e75d84f96b1126b3d541ff7ee9952f55d2297dd0d231200503edd85ac78d85": {
 				"body": "query InvoiceLineCsvExport($filter: InvoiceLinesListFilter, $pagination: InvoiceLinesPaginationInput) {\n  result: invoiceLines(filter: $filter, pagination: $pagination) {\n    invoiceLineId\n    invoice {\n      invoiceId\n    }\n    track {\n      trackId\n      name\n    }\n    unitPrice\n    quantity\n  }\n  aggregate: invoiceLines_aggregate(filter: $filter) {\n    count\n  }\n}",
+				"operationName": "InvoiceLineCsvExport",
+				"operationType": "query"
+			},
+			"025ae7b3eaf1973d8a19685f995ffaf230212850aa545bc8e1a497ed50557619": {
+				"body": "query InvoiceLineCsvExport($filter: InvoiceLinesListFilter, $pagination: InvoiceLinesPaginationInput) {\n  result: invoiceLines(filter: $filter, pagination: $pagination) {\n    invoiceLineId\n    invoice {\n      invoiceId\n      __typename\n    }\n    track {\n      trackId\n      name\n      __typename\n    }\n    unitPrice\n    quantity\n    __typename\n  }\n  aggregate: invoiceLines_aggregate(filter: $filter) {\n    count\n    __typename\n  }\n}",
 				"operationName": "InvoiceLineCsvExport",
 				"operationType": "query"
 			},
@@ -462,8 +882,18 @@ export const trustedDocuments = {
 				"operationName": "CreateInvoiceLine",
 				"operationType": "mutation"
 			},
+			"6069d24ef5cf50423be82d4aa97793f8f781dc349d83b971221de91f7d1bebef": {
+				"body": "mutation CreateInvoiceLine($input: InvoiceLineInsertInput!) {\n  createInvoiceLine(input: $input) {\n    invoiceLineId\n    invoice {\n      invoiceId\n      __typename\n    }\n    track {\n      trackId\n      name\n      __typename\n    }\n    unitPrice\n    quantity\n    __typename\n  }\n}",
+				"operationName": "CreateInvoiceLine",
+				"operationType": "mutation"
+			},
 			"5cf3f3207659dab4905b5aeab2eb27d7deb3b2eb689d34d57b7231c9948259da": {
 				"body": "mutation UpdateInvoiceLine($input: InvoiceLineUpdateInput!) {\n  updateInvoiceLine(input: $input) {\n    invoiceLineId\n    invoice {\n      invoiceId\n    }\n    track {\n      trackId\n      name\n    }\n    unitPrice\n    quantity\n  }\n}",
+				"operationName": "UpdateInvoiceLine",
+				"operationType": "mutation"
+			},
+			"7ad8ba5311d5d5f60af21cc09d87d4944696d9d77737763696bcd4e55c5157c2": {
+				"body": "mutation UpdateInvoiceLine($input: InvoiceLineUpdateInput!) {\n  updateInvoiceLine(input: $input) {\n    invoiceLineId\n    invoice {\n      invoiceId\n      __typename\n    }\n    track {\n      trackId\n      name\n      __typename\n    }\n    unitPrice\n    quantity\n    __typename\n  }\n}",
 				"operationName": "UpdateInvoiceLine",
 				"operationType": "mutation"
 			},
@@ -477,8 +907,18 @@ export const trustedDocuments = {
 				"operationName": "InvoiceLineRelationship",
 				"operationType": "query"
 			},
+			"5fd5217f90596f571070b19a58c3f066f4aa4c040a5e183a3a8f61e485b2d3d0": {
+				"body": "query InvoiceLineRelationship($filter: InvoiceLinesListFilter, $pagination: InvoiceLinesPaginationInput) {\n  result: invoiceLines(filter: $filter, pagination: $pagination) {\n    invoiceLineId\n    __typename\n  }\n}",
+				"operationName": "InvoiceLineRelationship",
+				"operationType": "query"
+			},
 			"d7faaf7c91bdd0871a02a91a9cf1f7a490c004dd59fca5dfd48d3325d2d048cc": {
 				"body": "query InvoiceLineRelationshipCount($filter: InvoiceLinesListFilter) {\n  result: invoiceLines_aggregate(filter: $filter) {\n    count\n  }\n}",
+				"operationName": "InvoiceLineRelationshipCount",
+				"operationType": "query"
+			},
+			"473c8ccd4f609c275d1a8695893aa074bae55c66b858e7a4e41aaf6c29addfaf": {
+				"body": "query InvoiceLineRelationshipCount($filter: InvoiceLinesListFilter) {\n  result: invoiceLines_aggregate(filter: $filter) {\n    count\n    __typename\n  }\n}",
 				"operationName": "InvoiceLineRelationshipCount",
 				"operationType": "query"
 			},
@@ -487,8 +927,18 @@ export const trustedDocuments = {
 				"operationName": "InvoiceLineFilterRelationship",
 				"operationType": "query"
 			},
+			"9cb93fbb58a4e2b568f9325c6af296608ff020441b248e6076f830b2e27e14d0": {
+				"body": "query InvoiceLineFilterRelationship($filter: InvoiceLinesListFilter, $pagination: InvoiceLinesPaginationInput) {\n  result: invoiceLines(filter: $filter, pagination: $pagination) {\n    invoiceLineId\n    __typename\n  }\n}",
+				"operationName": "InvoiceLineFilterRelationship",
+				"operationType": "query"
+			},
 			"655fdbbc5924ec1f2da6e8ba7f94ae962703a530b8110343176885be95981f0e": {
 				"body": "query InvoiceLineFilterOptionsForInvoiceLineId($filter: InvoiceLinesListFilter, $pagination: InvoiceLinesPaginationInput) {\n  result: invoiceLines(filter: $filter, pagination: $pagination) {\n    invoiceLineId\n  }\n}",
+				"operationName": "InvoiceLineFilterOptionsForInvoiceLineId",
+				"operationType": "query"
+			},
+			"6daec23b50603bd9bc28d0fddd623cc1c879927ad0274c5ab0f6e35eed757c10": {
+				"body": "query InvoiceLineFilterOptionsForInvoiceLineId($filter: InvoiceLinesListFilter, $pagination: InvoiceLinesPaginationInput) {\n  result: invoiceLines(filter: $filter, pagination: $pagination) {\n    invoiceLineId\n    __typename\n  }\n}",
 				"operationName": "InvoiceLineFilterOptionsForInvoiceLineId",
 				"operationType": "query"
 			},
@@ -497,8 +947,18 @@ export const trustedDocuments = {
 				"operationName": "InvoiceLineFilterOptionsForUnitPrice",
 				"operationType": "query"
 			},
+			"f9dfa80d7321fa6f2ba02059f96b475a80d8505de5d5d6a76e10a67cfb4e2972": {
+				"body": "query InvoiceLineFilterOptionsForUnitPrice($filter: InvoiceLinesListFilter, $pagination: InvoiceLinesPaginationInput) {\n  result: invoiceLines(filter: $filter, pagination: $pagination) {\n    invoiceLineId\n    unitPrice\n    __typename\n  }\n}",
+				"operationName": "InvoiceLineFilterOptionsForUnitPrice",
+				"operationType": "query"
+			},
 			"0c3a9f0c2ead0a664519da9579d5f49cc1b33c3f38f608431b5bbb0bbed57c56": {
 				"body": "query InvoiceLineFilterOptionsForQuantity($filter: InvoiceLinesListFilter, $pagination: InvoiceLinesPaginationInput) {\n  result: invoiceLines(filter: $filter, pagination: $pagination) {\n    invoiceLineId\n    quantity\n  }\n}",
+				"operationName": "InvoiceLineFilterOptionsForQuantity",
+				"operationType": "query"
+			},
+			"7d54dfba99116da3297260864ffea7714c8f2495593c361a9e81b101858c9b6e": {
+				"body": "query InvoiceLineFilterOptionsForQuantity($filter: InvoiceLinesListFilter, $pagination: InvoiceLinesPaginationInput) {\n  result: invoiceLines(filter: $filter, pagination: $pagination) {\n    invoiceLineId\n    quantity\n    __typename\n  }\n}",
 				"operationName": "InvoiceLineFilterOptionsForQuantity",
 				"operationType": "query"
 			},
@@ -507,8 +967,18 @@ export const trustedDocuments = {
 				"operationName": "MediaTypesList",
 				"operationType": "query"
 			},
+			"1c717508509ca979d3ff41438c2d0cd64274110f482baae9cd01f000a83ef008": {
+				"body": "query MediaTypesList($detailFilter: MediaTypesListFilter, $countFilter: MediaTypesListFilter, $pagination: MediaTypesPaginationInput) {\n  result: mediaTypes(filter: $detailFilter, pagination: $pagination) {\n    mediaTypeId\n    name\n    tracks {\n      trackId\n      name\n      __typename\n    }\n    __typename\n  }\n  aggregate: mediaTypes_aggregate(filter: $countFilter) {\n    count\n    __typename\n  }\n}",
+				"operationName": "MediaTypesList",
+				"operationType": "query"
+			},
 			"b439105fe9f4f355e2e5f5092adbdc772fc06a9df1a43b1d5231b35f9369d14c": {
 				"body": "query MediaTypeDetail($id: ID!) {\n  result: mediaType(id: $id) {\n    mediaTypeId\n    name\n    tracks {\n      trackId\n      name\n    }\n  }\n}",
+				"operationName": "MediaTypeDetail",
+				"operationType": "query"
+			},
+			"fc8aa3df3fb0f6d9c2f7b4b13f64fc0ff8ed193b46b8b51c0cb1546c5e6eb531": {
+				"body": "query MediaTypeDetail($id: ID!) {\n  result: mediaType(id: $id) {\n    mediaTypeId\n    name\n    tracks {\n      trackId\n      name\n      __typename\n    }\n    __typename\n  }\n}",
 				"operationName": "MediaTypeDetail",
 				"operationType": "query"
 			},
@@ -517,13 +987,28 @@ export const trustedDocuments = {
 				"operationName": "MediaTypeCsvExport",
 				"operationType": "query"
 			},
+			"ec4bf64150b8ebc1fe17d0d764db2d9092f57d4c0d31d3a188431adb5be7d433": {
+				"body": "query MediaTypeCsvExport($filter: MediaTypesListFilter, $pagination: MediaTypesPaginationInput) {\n  result: mediaTypes(filter: $filter, pagination: $pagination) {\n    mediaTypeId\n    name\n    tracks {\n      trackId\n      name\n      __typename\n    }\n    __typename\n  }\n  aggregate: mediaTypes_aggregate(filter: $filter) {\n    count\n    __typename\n  }\n}",
+				"operationName": "MediaTypeCsvExport",
+				"operationType": "query"
+			},
 			"1dca2596f721339200f4cd55120bf395a2ce6eef1540e668d367d868b2ab9b5c": {
 				"body": "mutation CreateMediaType($input: MediaTypeInsertInput!) {\n  createMediaType(input: $input) {\n    mediaTypeId\n    name\n    tracks {\n      trackId\n      name\n    }\n  }\n}",
 				"operationName": "CreateMediaType",
 				"operationType": "mutation"
 			},
+			"38e83d158bce8391df2d9ae3df90d8435d78a1d125a41fec0310fd3f7ee831a8": {
+				"body": "mutation CreateMediaType($input: MediaTypeInsertInput!) {\n  createMediaType(input: $input) {\n    mediaTypeId\n    name\n    tracks {\n      trackId\n      name\n      __typename\n    }\n    __typename\n  }\n}",
+				"operationName": "CreateMediaType",
+				"operationType": "mutation"
+			},
 			"8ca05368be8a739fde0a537bfecba90c2862f78c0dfdc2e86b2f950d1c0f842a": {
 				"body": "mutation UpdateMediaType($input: MediaTypeUpdateInput!) {\n  updateMediaType(input: $input) {\n    mediaTypeId\n    name\n    tracks {\n      trackId\n      name\n    }\n  }\n}",
+				"operationName": "UpdateMediaType",
+				"operationType": "mutation"
+			},
+			"4cb80f8deddd5fef1b5301ae436705bced1b227bd0654fbd8ea79743d8965014": {
+				"body": "mutation UpdateMediaType($input: MediaTypeUpdateInput!) {\n  updateMediaType(input: $input) {\n    mediaTypeId\n    name\n    tracks {\n      trackId\n      name\n      __typename\n    }\n    __typename\n  }\n}",
 				"operationName": "UpdateMediaType",
 				"operationType": "mutation"
 			},
@@ -537,8 +1022,18 @@ export const trustedDocuments = {
 				"operationName": "MediaTypeRelationship",
 				"operationType": "query"
 			},
+			"b8b37ee688079a5c88ef0828bfcf2a8f024416c1c23801324e7be9ee859311bf": {
+				"body": "query MediaTypeRelationship($filter: MediaTypesListFilter, $pagination: MediaTypesPaginationInput) {\n  result: mediaTypes(filter: $filter, pagination: $pagination) {\n    mediaTypeId\n    name\n    __typename\n  }\n}",
+				"operationName": "MediaTypeRelationship",
+				"operationType": "query"
+			},
 			"c9ddb42ea6ce26664067a59ec895a0fa802aab09542606a87e4c149b0eb99301": {
 				"body": "query MediaTypeRelationshipCount($filter: MediaTypesListFilter) {\n  result: mediaTypes_aggregate(filter: $filter) {\n    count\n  }\n}",
+				"operationName": "MediaTypeRelationshipCount",
+				"operationType": "query"
+			},
+			"6bb9526c30f2ce1a0aef1781573170295b30272099d48215ad6bd6a8d23f06c4": {
+				"body": "query MediaTypeRelationshipCount($filter: MediaTypesListFilter) {\n  result: mediaTypes_aggregate(filter: $filter) {\n    count\n    __typename\n  }\n}",
 				"operationName": "MediaTypeRelationshipCount",
 				"operationType": "query"
 			},
@@ -547,8 +1042,18 @@ export const trustedDocuments = {
 				"operationName": "MediaTypeFilterRelationship",
 				"operationType": "query"
 			},
+			"6522c81770a4f6a1349b4c959e0911c8701c450b173145b97a0e439f30d20107": {
+				"body": "query MediaTypeFilterRelationship($filter: MediaTypesListFilter, $pagination: MediaTypesPaginationInput) {\n  result: mediaTypes(filter: $filter, pagination: $pagination) {\n    mediaTypeId\n    name\n    __typename\n  }\n}",
+				"operationName": "MediaTypeFilterRelationship",
+				"operationType": "query"
+			},
 			"4e65d71b93cc7eb617dc08a2b0c2cc5fea028e601b88b96f0feee5017a58b639": {
 				"body": "query MediaTypeFilterOptionsForMediaTypeId($filter: MediaTypesListFilter, $pagination: MediaTypesPaginationInput) {\n  result: mediaTypes(filter: $filter, pagination: $pagination) {\n    mediaTypeId\n  }\n}",
+				"operationName": "MediaTypeFilterOptionsForMediaTypeId",
+				"operationType": "query"
+			},
+			"73321607feedfd6c7b27841db847e097635d6681c771cd12334a02a3f7598410": {
+				"body": "query MediaTypeFilterOptionsForMediaTypeId($filter: MediaTypesListFilter, $pagination: MediaTypesPaginationInput) {\n  result: mediaTypes(filter: $filter, pagination: $pagination) {\n    mediaTypeId\n    __typename\n  }\n}",
 				"operationName": "MediaTypeFilterOptionsForMediaTypeId",
 				"operationType": "query"
 			},
@@ -557,8 +1062,18 @@ export const trustedDocuments = {
 				"operationName": "MediaTypeFilterOptionsForName",
 				"operationType": "query"
 			},
+			"923eb5e34bb8761f52edb3ba9e8ea8eb11eade4a2ab1e871e7a2ff13fed99b50": {
+				"body": "query MediaTypeFilterOptionsForName($filter: MediaTypesListFilter, $pagination: MediaTypesPaginationInput) {\n  result: mediaTypes(filter: $filter, pagination: $pagination) {\n    mediaTypeId\n    name\n    __typename\n  }\n}",
+				"operationName": "MediaTypeFilterOptionsForName",
+				"operationType": "query"
+			},
 			"667d990558d5f301981b2265bfb441f58ab4205341d2d60333edb83e7fd5c992": {
 				"body": "query PlaylistsList($detailFilter: PlaylistsListFilter, $countFilter: PlaylistsListFilter, $pagination: PlaylistsPaginationInput) {\n  result: playlists(filter: $detailFilter, pagination: $pagination) {\n    playlistId\n    name\n    tracks {\n      trackId\n      name\n    }\n  }\n  aggregate: playlists_aggregate(filter: $countFilter) {\n    count\n  }\n}",
+				"operationName": "PlaylistsList",
+				"operationType": "query"
+			},
+			"95198c499bb8ab6799b9c0bc722b54ea325540863a77c93129f49b27b9eb1711": {
+				"body": "query PlaylistsList($detailFilter: PlaylistsListFilter, $countFilter: PlaylistsListFilter, $pagination: PlaylistsPaginationInput) {\n  result: playlists(filter: $detailFilter, pagination: $pagination) {\n    playlistId\n    name\n    tracks {\n      trackId\n      name\n      __typename\n    }\n    __typename\n  }\n  aggregate: playlists_aggregate(filter: $countFilter) {\n    count\n    __typename\n  }\n}",
 				"operationName": "PlaylistsList",
 				"operationType": "query"
 			},
@@ -567,8 +1082,18 @@ export const trustedDocuments = {
 				"operationName": "PlaylistDetail",
 				"operationType": "query"
 			},
+			"4edec3ec48256805b4e073b43dcd41ad8a831bbc04fcd653c6db4fc09458fb8b": {
+				"body": "query PlaylistDetail($id: ID!) {\n  result: playlist(id: $id) {\n    playlistId\n    name\n    tracks {\n      trackId\n      name\n      __typename\n    }\n    __typename\n  }\n}",
+				"operationName": "PlaylistDetail",
+				"operationType": "query"
+			},
 			"d9dc02f60d421228383f6475153907e7aa48a9f0677b489c15a83a7567080a4b": {
 				"body": "query PlaylistCsvExport($filter: PlaylistsListFilter, $pagination: PlaylistsPaginationInput) {\n  result: playlists(filter: $filter, pagination: $pagination) {\n    playlistId\n    name\n    tracks {\n      trackId\n      name\n    }\n  }\n  aggregate: playlists_aggregate(filter: $filter) {\n    count\n  }\n}",
+				"operationName": "PlaylistCsvExport",
+				"operationType": "query"
+			},
+			"e1d2a51558b808a51b81b0897ad429008cd9095423f114b95d204ba76ef21b40": {
+				"body": "query PlaylistCsvExport($filter: PlaylistsListFilter, $pagination: PlaylistsPaginationInput) {\n  result: playlists(filter: $filter, pagination: $pagination) {\n    playlistId\n    name\n    tracks {\n      trackId\n      name\n      __typename\n    }\n    __typename\n  }\n  aggregate: playlists_aggregate(filter: $filter) {\n    count\n    __typename\n  }\n}",
 				"operationName": "PlaylistCsvExport",
 				"operationType": "query"
 			},
@@ -577,8 +1102,18 @@ export const trustedDocuments = {
 				"operationName": "CreatePlaylist",
 				"operationType": "mutation"
 			},
+			"06e56f60fa9233655a921d5c05560d86986d97f83b6574705b7eb0da5fca811b": {
+				"body": "mutation CreatePlaylist($input: PlaylistInsertInput!) {\n  createPlaylist(input: $input) {\n    playlistId\n    name\n    tracks {\n      trackId\n      name\n      __typename\n    }\n    __typename\n  }\n}",
+				"operationName": "CreatePlaylist",
+				"operationType": "mutation"
+			},
 			"5553f297987176d226c71d6ab3e3b3dba9dfc1e74b8adc1e7ea1c8c358814b99": {
 				"body": "mutation UpdatePlaylist($input: PlaylistUpdateInput!) {\n  updatePlaylist(input: $input) {\n    playlistId\n    name\n    tracks {\n      trackId\n      name\n    }\n  }\n}",
+				"operationName": "UpdatePlaylist",
+				"operationType": "mutation"
+			},
+			"45cf02b5f3bc0cf145fc3f5aa39484e542212c9fd6c9909530d6b896e78b9e34": {
+				"body": "mutation UpdatePlaylist($input: PlaylistUpdateInput!) {\n  updatePlaylist(input: $input) {\n    playlistId\n    name\n    tracks {\n      trackId\n      name\n      __typename\n    }\n    __typename\n  }\n}",
 				"operationName": "UpdatePlaylist",
 				"operationType": "mutation"
 			},
@@ -592,8 +1127,18 @@ export const trustedDocuments = {
 				"operationName": "PlaylistRelationship",
 				"operationType": "query"
 			},
+			"c939c4dd8eeacd0bdf56f126ecef6b56948e53ac4f86633a100550dc2d9f4777": {
+				"body": "query PlaylistRelationship($filter: PlaylistsListFilter, $pagination: PlaylistsPaginationInput) {\n  result: playlists(filter: $filter, pagination: $pagination) {\n    playlistId\n    name\n    __typename\n  }\n}",
+				"operationName": "PlaylistRelationship",
+				"operationType": "query"
+			},
 			"83265daebbb061d7881a4742fbb5c053770439ce1de5fb129979ebfaa2916e03": {
 				"body": "query PlaylistRelationshipCount($filter: PlaylistsListFilter) {\n  result: playlists_aggregate(filter: $filter) {\n    count\n  }\n}",
+				"operationName": "PlaylistRelationshipCount",
+				"operationType": "query"
+			},
+			"20d7bbe4b279b72f05bd21be07f61d68ad9bae3385afbef25a455b423b373dcc": {
+				"body": "query PlaylistRelationshipCount($filter: PlaylistsListFilter) {\n  result: playlists_aggregate(filter: $filter) {\n    count\n    __typename\n  }\n}",
 				"operationName": "PlaylistRelationshipCount",
 				"operationType": "query"
 			},
@@ -602,8 +1147,18 @@ export const trustedDocuments = {
 				"operationName": "PlaylistFilterRelationship",
 				"operationType": "query"
 			},
+			"b6f160f5c2c11493ce82abe3962dc4eaa0351afd39b647b4216234d06f044ebf": {
+				"body": "query PlaylistFilterRelationship($filter: PlaylistsListFilter, $pagination: PlaylistsPaginationInput) {\n  result: playlists(filter: $filter, pagination: $pagination) {\n    playlistId\n    name\n    __typename\n  }\n}",
+				"operationName": "PlaylistFilterRelationship",
+				"operationType": "query"
+			},
 			"3178c232c7620a93de4d4018911ea4460b4f52cf8ba973f3f66de42cde431012": {
 				"body": "query PlaylistFilterOptionsForPlaylistId($filter: PlaylistsListFilter, $pagination: PlaylistsPaginationInput) {\n  result: playlists(filter: $filter, pagination: $pagination) {\n    playlistId\n  }\n}",
+				"operationName": "PlaylistFilterOptionsForPlaylistId",
+				"operationType": "query"
+			},
+			"0219dd6998a62bc9bc39d745014ec200ba9dada74fdd633f3bcd9edeb44ad752": {
+				"body": "query PlaylistFilterOptionsForPlaylistId($filter: PlaylistsListFilter, $pagination: PlaylistsPaginationInput) {\n  result: playlists(filter: $filter, pagination: $pagination) {\n    playlistId\n    __typename\n  }\n}",
 				"operationName": "PlaylistFilterOptionsForPlaylistId",
 				"operationType": "query"
 			},
@@ -612,8 +1167,18 @@ export const trustedDocuments = {
 				"operationName": "PlaylistFilterOptionsForName",
 				"operationType": "query"
 			},
+			"15730a2da2684d6a91ccad2b4a78edceb4c02e4c310004f4dd4724bfe85116e8": {
+				"body": "query PlaylistFilterOptionsForName($filter: PlaylistsListFilter, $pagination: PlaylistsPaginationInput) {\n  result: playlists(filter: $filter, pagination: $pagination) {\n    playlistId\n    name\n    __typename\n  }\n}",
+				"operationName": "PlaylistFilterOptionsForName",
+				"operationType": "query"
+			},
 			"d3aad2127dfc168fa05f85dc3898de713243fe62be56b71b01c6b9ff1217697c": {
 				"body": "query TracksList($detailFilter: TracksListFilter, $countFilter: TracksListFilter, $pagination: TracksPaginationInput) {\n  result: tracks(filter: $detailFilter, pagination: $pagination) {\n    trackId\n    name\n    album {\n      albumId\n      title\n    }\n    mediaType {\n      mediaTypeId\n      name\n    }\n    genre {\n      genreId\n      name\n    }\n    composer\n    milliseconds\n    bytes\n    unitPrice\n    invoiceLines {\n      invoiceLineId\n    }\n  }\n  aggregate: tracks_aggregate(filter: $countFilter) {\n    count\n  }\n}",
+				"operationName": "TracksList",
+				"operationType": "query"
+			},
+			"0e9cdc949ecbd6f82eac9660c7d48547f46127199472f0b7e9fd434cb689ee4d": {
+				"body": "query TracksList($detailFilter: TracksListFilter, $countFilter: TracksListFilter, $pagination: TracksPaginationInput) {\n  result: tracks(filter: $detailFilter, pagination: $pagination) {\n    trackId\n    name\n    album {\n      albumId\n      title\n      __typename\n    }\n    mediaType {\n      mediaTypeId\n      name\n      __typename\n    }\n    genre {\n      genreId\n      name\n      __typename\n    }\n    composer\n    milliseconds\n    bytes\n    unitPrice\n    invoiceLines {\n      invoiceLineId\n      __typename\n    }\n    __typename\n  }\n  aggregate: tracks_aggregate(filter: $countFilter) {\n    count\n    __typename\n  }\n}",
 				"operationName": "TracksList",
 				"operationType": "query"
 			},
@@ -622,8 +1187,18 @@ export const trustedDocuments = {
 				"operationName": "TrackDetail",
 				"operationType": "query"
 			},
+			"48f3289de0e65a0932c804ef6dca83d388406642eac8370637a073e751d0ab29": {
+				"body": "query TrackDetail($id: ID!) {\n  result: track(id: $id) {\n    trackId\n    name\n    album {\n      albumId\n      title\n      __typename\n    }\n    mediaType {\n      mediaTypeId\n      name\n      __typename\n    }\n    genre {\n      genreId\n      name\n      __typename\n    }\n    composer\n    milliseconds\n    bytes\n    unitPrice\n    invoiceLines {\n      invoiceLineId\n      __typename\n    }\n    playlists {\n      playlistId\n      name\n      __typename\n    }\n    __typename\n  }\n}",
+				"operationName": "TrackDetail",
+				"operationType": "query"
+			},
 			"0bba6a5771b125d9659ac670b369ed933b2b24f5254e98b25301ab0049882393": {
 				"body": "query TrackCsvExport($filter: TracksListFilter, $pagination: TracksPaginationInput) {\n  result: tracks(filter: $filter, pagination: $pagination) {\n    trackId\n    name\n    album {\n      albumId\n      title\n    }\n    mediaType {\n      mediaTypeId\n      name\n    }\n    genre {\n      genreId\n      name\n    }\n    composer\n    milliseconds\n    bytes\n    unitPrice\n    invoiceLines {\n      invoiceLineId\n    }\n  }\n  aggregate: tracks_aggregate(filter: $filter) {\n    count\n  }\n}",
+				"operationName": "TrackCsvExport",
+				"operationType": "query"
+			},
+			"1827f8643a8f34c7b046d3549fe27a033b8435bbad239ebd93273eb0cc6c0811": {
+				"body": "query TrackCsvExport($filter: TracksListFilter, $pagination: TracksPaginationInput) {\n  result: tracks(filter: $filter, pagination: $pagination) {\n    trackId\n    name\n    album {\n      albumId\n      title\n      __typename\n    }\n    mediaType {\n      mediaTypeId\n      name\n      __typename\n    }\n    genre {\n      genreId\n      name\n      __typename\n    }\n    composer\n    milliseconds\n    bytes\n    unitPrice\n    invoiceLines {\n      invoiceLineId\n      __typename\n    }\n    __typename\n  }\n  aggregate: tracks_aggregate(filter: $filter) {\n    count\n    __typename\n  }\n}",
 				"operationName": "TrackCsvExport",
 				"operationType": "query"
 			},
@@ -632,8 +1207,18 @@ export const trustedDocuments = {
 				"operationName": "CreateTrack",
 				"operationType": "mutation"
 			},
+			"fcfad79879cdfa0a2c1104aa30f4f2ec64d6a26d8c1221ba4184dc52e6fc789f": {
+				"body": "mutation CreateTrack($input: TrackInsertInput!) {\n  createTrack(input: $input) {\n    trackId\n    name\n    album {\n      albumId\n      title\n      __typename\n    }\n    mediaType {\n      mediaTypeId\n      name\n      __typename\n    }\n    genre {\n      genreId\n      name\n      __typename\n    }\n    composer\n    milliseconds\n    bytes\n    unitPrice\n    invoiceLines {\n      invoiceLineId\n      __typename\n    }\n    playlists {\n      playlistId\n      name\n      __typename\n    }\n    __typename\n  }\n}",
+				"operationName": "CreateTrack",
+				"operationType": "mutation"
+			},
 			"3666df2053bd244f90b6254268e0bdfd821bdff7947a0d6a0786dc0bf8a1efed": {
 				"body": "mutation UpdateTrack($input: TrackUpdateInput!) {\n  updateTrack(input: $input) {\n    trackId\n    name\n    album {\n      albumId\n      title\n    }\n    mediaType {\n      mediaTypeId\n      name\n    }\n    genre {\n      genreId\n      name\n    }\n    composer\n    milliseconds\n    bytes\n    unitPrice\n    invoiceLines {\n      invoiceLineId\n    }\n    playlists {\n      playlistId\n      name\n    }\n  }\n}",
+				"operationName": "UpdateTrack",
+				"operationType": "mutation"
+			},
+			"015807084a958aefb7e2b5aed63ef9f7dfd34e22acd88f5fb3a2f74347cdefc1": {
+				"body": "mutation UpdateTrack($input: TrackUpdateInput!) {\n  updateTrack(input: $input) {\n    trackId\n    name\n    album {\n      albumId\n      title\n      __typename\n    }\n    mediaType {\n      mediaTypeId\n      name\n      __typename\n    }\n    genre {\n      genreId\n      name\n      __typename\n    }\n    composer\n    milliseconds\n    bytes\n    unitPrice\n    invoiceLines {\n      invoiceLineId\n      __typename\n    }\n    playlists {\n      playlistId\n      name\n      __typename\n    }\n    __typename\n  }\n}",
 				"operationName": "UpdateTrack",
 				"operationType": "mutation"
 			},
@@ -647,8 +1232,18 @@ export const trustedDocuments = {
 				"operationName": "TrackRelationship",
 				"operationType": "query"
 			},
+			"a3127776e1932e8f67402c749e58d818893c1bcc27de672e590ab87974381202": {
+				"body": "query TrackRelationship($filter: TracksListFilter, $pagination: TracksPaginationInput) {\n  result: tracks(filter: $filter, pagination: $pagination) {\n    trackId\n    name\n    __typename\n  }\n}",
+				"operationName": "TrackRelationship",
+				"operationType": "query"
+			},
 			"09f527a10ce8f309a93c7033d4d2e83177c3f6c13980974e812a29f2c3833f0e": {
 				"body": "query TrackRelationshipCount($filter: TracksListFilter) {\n  result: tracks_aggregate(filter: $filter) {\n    count\n  }\n}",
+				"operationName": "TrackRelationshipCount",
+				"operationType": "query"
+			},
+			"c356fb2756c14f826d9b6b6049aacb1efdab754f935bf0a0afc85df71ba3bd2f": {
+				"body": "query TrackRelationshipCount($filter: TracksListFilter) {\n  result: tracks_aggregate(filter: $filter) {\n    count\n    __typename\n  }\n}",
 				"operationName": "TrackRelationshipCount",
 				"operationType": "query"
 			},
@@ -657,8 +1252,18 @@ export const trustedDocuments = {
 				"operationName": "TrackFilterRelationship",
 				"operationType": "query"
 			},
+			"c987ffbd94afd0bb8a0c72ac0105d4f663abf2cf32aa95acc74cb3ca639d689e": {
+				"body": "query TrackFilterRelationship($filter: TracksListFilter, $pagination: TracksPaginationInput) {\n  result: tracks(filter: $filter, pagination: $pagination) {\n    trackId\n    name\n    __typename\n  }\n}",
+				"operationName": "TrackFilterRelationship",
+				"operationType": "query"
+			},
 			"d9b784f24a3e978583d600b16c114964704a233a9e4164ad07576f991c1a30bb": {
 				"body": "query TrackFilterOptionsForTrackId($filter: TracksListFilter, $pagination: TracksPaginationInput) {\n  result: tracks(filter: $filter, pagination: $pagination) {\n    trackId\n  }\n}",
+				"operationName": "TrackFilterOptionsForTrackId",
+				"operationType": "query"
+			},
+			"a0e752a8141f91cd1e31a8c9ead89976c8773326b7b3c9de7eb0bb89e442e71b": {
+				"body": "query TrackFilterOptionsForTrackId($filter: TracksListFilter, $pagination: TracksPaginationInput) {\n  result: tracks(filter: $filter, pagination: $pagination) {\n    trackId\n    __typename\n  }\n}",
 				"operationName": "TrackFilterOptionsForTrackId",
 				"operationType": "query"
 			},
@@ -667,8 +1272,18 @@ export const trustedDocuments = {
 				"operationName": "TrackFilterOptionsForName",
 				"operationType": "query"
 			},
+			"dfe63f7092c35ffff0b436dea1fe300b1bf8b7ab15be6528079213fe139bd90c": {
+				"body": "query TrackFilterOptionsForName($filter: TracksListFilter, $pagination: TracksPaginationInput) {\n  result: tracks(filter: $filter, pagination: $pagination) {\n    trackId\n    name\n    __typename\n  }\n}",
+				"operationName": "TrackFilterOptionsForName",
+				"operationType": "query"
+			},
 			"1c9ffc6993dc80daca3c45919dc6af469ac8aa931a97a7427f4750db42f0b265": {
 				"body": "query TrackFilterOptionsForComposer($filter: TracksListFilter, $pagination: TracksPaginationInput) {\n  result: tracks(filter: $filter, pagination: $pagination) {\n    trackId\n    composer\n  }\n}",
+				"operationName": "TrackFilterOptionsForComposer",
+				"operationType": "query"
+			},
+			"646578976013f9ca16bca5f2594907371f544b93592cba3dc70a22aa7665f1d1": {
+				"body": "query TrackFilterOptionsForComposer($filter: TracksListFilter, $pagination: TracksPaginationInput) {\n  result: tracks(filter: $filter, pagination: $pagination) {\n    trackId\n    composer\n    __typename\n  }\n}",
 				"operationName": "TrackFilterOptionsForComposer",
 				"operationType": "query"
 			},
@@ -677,8 +1292,18 @@ export const trustedDocuments = {
 				"operationName": "TrackFilterOptionsForMilliseconds",
 				"operationType": "query"
 			},
+			"3d78b71b1b6c3f54f14dd86ac940481f34a81f8a45efe0d347a272dfddcb1668": {
+				"body": "query TrackFilterOptionsForMilliseconds($filter: TracksListFilter, $pagination: TracksPaginationInput) {\n  result: tracks(filter: $filter, pagination: $pagination) {\n    trackId\n    milliseconds\n    __typename\n  }\n}",
+				"operationName": "TrackFilterOptionsForMilliseconds",
+				"operationType": "query"
+			},
 			"22af263645ae99d9a6f9a5f74c780fd2ffdbe801305c6e3489f7c025e44b6029": {
 				"body": "query TrackFilterOptionsForBytes($filter: TracksListFilter, $pagination: TracksPaginationInput) {\n  result: tracks(filter: $filter, pagination: $pagination) {\n    trackId\n    bytes\n  }\n}",
+				"operationName": "TrackFilterOptionsForBytes",
+				"operationType": "query"
+			},
+			"c95f7a617a00210a6c5be68e15f50c52ab5c97961e9eeb71f7bf31fe3017a238": {
+				"body": "query TrackFilterOptionsForBytes($filter: TracksListFilter, $pagination: TracksPaginationInput) {\n  result: tracks(filter: $filter, pagination: $pagination) {\n    trackId\n    bytes\n    __typename\n  }\n}",
 				"operationName": "TrackFilterOptionsForBytes",
 				"operationType": "query"
 			},
@@ -687,8 +1312,18 @@ export const trustedDocuments = {
 				"operationName": "TrackFilterOptionsForUnitPrice",
 				"operationType": "query"
 			},
+			"b14603b83957002e4065d909c8e92ff154a91385d5ae307343de50e09b1f8ab7": {
+				"body": "query TrackFilterOptionsForUnitPrice($filter: TracksListFilter, $pagination: TracksPaginationInput) {\n  result: tracks(filter: $filter, pagination: $pagination) {\n    trackId\n    unitPrice\n    __typename\n  }\n}",
+				"operationName": "TrackFilterOptionsForUnitPrice",
+				"operationType": "query"
+			},
 			"49b359b73333ab5b94c9c8cf7c271b08bedb000836a924ae340621e17f5a0aed": {
 				"body": "query AlbumsList($detailFilter: AlbumsListFilter, $countFilter: AlbumsListFilter, $pagination: AlbumsPaginationInput) {\n  result: albums(filter: $detailFilter, pagination: $pagination) {\n    albumId\n    title\n    artist {\n      artistId\n      name\n    }\n    tracks {\n      trackId\n      name\n    }\n  }\n  aggregate: albums_aggregate(filter: $countFilter) {\n    count\n  }\n}",
+				"operationName": "AlbumsList",
+				"operationType": "query"
+			},
+			"614c59b4104518d1d50ae23ea11f77f0cf66f49071ef142bdcbbefb39dab5289": {
+				"body": "query AlbumsList($detailFilter: AlbumsListFilter, $countFilter: AlbumsListFilter, $pagination: AlbumsPaginationInput) {\n  result: albums(filter: $detailFilter, pagination: $pagination) {\n    albumId\n    title\n    artist {\n      artistId\n      name\n      __typename\n    }\n    tracks {\n      trackId\n      name\n      __typename\n    }\n    __typename\n  }\n  aggregate: albums_aggregate(filter: $countFilter) {\n    count\n    __typename\n  }\n}",
 				"operationName": "AlbumsList",
 				"operationType": "query"
 			},
@@ -697,8 +1332,18 @@ export const trustedDocuments = {
 				"operationName": "AlbumDetail",
 				"operationType": "query"
 			},
+			"2b5325ad7e58b32d030fc90f5c2e427f800dc515f7388a957a359c56c185acc3": {
+				"body": "query AlbumDetail($id: ID!) {\n  result: album(id: $id) {\n    albumId\n    title\n    artist {\n      artistId\n      name\n      __typename\n    }\n    tracks {\n      trackId\n      name\n      __typename\n    }\n    __typename\n  }\n}",
+				"operationName": "AlbumDetail",
+				"operationType": "query"
+			},
 			"84088051ff24f07334700b3d3bb296f0f46d674f1bf2dbb2ece6ab2d22cc3724": {
 				"body": "query AlbumCsvExport($filter: AlbumsListFilter, $pagination: AlbumsPaginationInput) {\n  result: albums(filter: $filter, pagination: $pagination) {\n    albumId\n    title\n    artist {\n      artistId\n      name\n    }\n    tracks {\n      trackId\n      name\n    }\n  }\n  aggregate: albums_aggregate(filter: $filter) {\n    count\n  }\n}",
+				"operationName": "AlbumCsvExport",
+				"operationType": "query"
+			},
+			"78bd27c5a95390d2f2f36b687f83c03af4800b346bf552e1eb59bfe481f302f0": {
+				"body": "query AlbumCsvExport($filter: AlbumsListFilter, $pagination: AlbumsPaginationInput) {\n  result: albums(filter: $filter, pagination: $pagination) {\n    albumId\n    title\n    artist {\n      artistId\n      name\n      __typename\n    }\n    tracks {\n      trackId\n      name\n      __typename\n    }\n    __typename\n  }\n  aggregate: albums_aggregate(filter: $filter) {\n    count\n    __typename\n  }\n}",
 				"operationName": "AlbumCsvExport",
 				"operationType": "query"
 			},
@@ -707,8 +1352,18 @@ export const trustedDocuments = {
 				"operationName": "CreateAlbum",
 				"operationType": "mutation"
 			},
+			"74d912d21fea93e698042b47df4cf51b2f2b1708a1718984bfe2507a7fc0fa12": {
+				"body": "mutation CreateAlbum($input: AlbumInsertInput!) {\n  createAlbum(input: $input) {\n    albumId\n    title\n    artist {\n      artistId\n      name\n      __typename\n    }\n    tracks {\n      trackId\n      name\n      __typename\n    }\n    __typename\n  }\n}",
+				"operationName": "CreateAlbum",
+				"operationType": "mutation"
+			},
 			"7beed9289f8a2e823671669b0a0c033b9b4f6e4dc3c95b20bb81dbb8a50d869a": {
 				"body": "mutation UpdateAlbum($input: AlbumUpdateInput!) {\n  updateAlbum(input: $input) {\n    albumId\n    title\n    artist {\n      artistId\n      name\n    }\n    tracks {\n      trackId\n      name\n    }\n  }\n}",
+				"operationName": "UpdateAlbum",
+				"operationType": "mutation"
+			},
+			"6b1727f07e292c4e67e7ee87dee79248e535967772091071ff5047cf5b0ff2cd": {
+				"body": "mutation UpdateAlbum($input: AlbumUpdateInput!) {\n  updateAlbum(input: $input) {\n    albumId\n    title\n    artist {\n      artistId\n      name\n      __typename\n    }\n    tracks {\n      trackId\n      name\n      __typename\n    }\n    __typename\n  }\n}",
 				"operationName": "UpdateAlbum",
 				"operationType": "mutation"
 			},
@@ -722,8 +1377,18 @@ export const trustedDocuments = {
 				"operationName": "AlbumRelationship",
 				"operationType": "query"
 			},
+			"804fb8e03e664f32eba1af9756377189ae42e52bb28b25bf3bfde1342ea065a8": {
+				"body": "query AlbumRelationship($filter: AlbumsListFilter, $pagination: AlbumsPaginationInput) {\n  result: albums(filter: $filter, pagination: $pagination) {\n    albumId\n    title\n    __typename\n  }\n}",
+				"operationName": "AlbumRelationship",
+				"operationType": "query"
+			},
 			"de2aa98b1bf63a44e30f6918baf4a1f768da12d62599ce3e123148cc53355e37": {
 				"body": "query AlbumRelationshipCount($filter: AlbumsListFilter) {\n  result: albums_aggregate(filter: $filter) {\n    count\n  }\n}",
+				"operationName": "AlbumRelationshipCount",
+				"operationType": "query"
+			},
+			"2ca3fce50f5c2f8b614e7bafd16db52310088797658bcc3158dee67faaa04f61": {
+				"body": "query AlbumRelationshipCount($filter: AlbumsListFilter) {\n  result: albums_aggregate(filter: $filter) {\n    count\n    __typename\n  }\n}",
 				"operationName": "AlbumRelationshipCount",
 				"operationType": "query"
 			},
@@ -732,8 +1397,18 @@ export const trustedDocuments = {
 				"operationName": "AlbumFilterRelationship",
 				"operationType": "query"
 			},
+			"8432adf96be11429d2b882d2bf712721f09a3cc75bb0d1c264ce6ab08b506c9d": {
+				"body": "query AlbumFilterRelationship($filter: AlbumsListFilter, $pagination: AlbumsPaginationInput) {\n  result: albums(filter: $filter, pagination: $pagination) {\n    albumId\n    title\n    __typename\n  }\n}",
+				"operationName": "AlbumFilterRelationship",
+				"operationType": "query"
+			},
 			"63598b18438a6492685afb672263a6fc53bb8efebd36759016de945ac8ca49f9": {
 				"body": "query AlbumFilterOptionsForAlbumId($filter: AlbumsListFilter, $pagination: AlbumsPaginationInput) {\n  result: albums(filter: $filter, pagination: $pagination) {\n    albumId\n  }\n}",
+				"operationName": "AlbumFilterOptionsForAlbumId",
+				"operationType": "query"
+			},
+			"17018faa9f1900d0865b3894cc934243490e420945b2a62ce9f5ec103e65f703": {
+				"body": "query AlbumFilterOptionsForAlbumId($filter: AlbumsListFilter, $pagination: AlbumsPaginationInput) {\n  result: albums(filter: $filter, pagination: $pagination) {\n    albumId\n    __typename\n  }\n}",
 				"operationName": "AlbumFilterOptionsForAlbumId",
 				"operationType": "query"
 			},
@@ -742,8 +1417,18 @@ export const trustedDocuments = {
 				"operationName": "AlbumFilterOptionsForTitle",
 				"operationType": "query"
 			},
+			"b3c530d0d106dc91317f9fc811d9f52f7ea66d800f4987aa9115e13cd59e4aab": {
+				"body": "query AlbumFilterOptionsForTitle($filter: AlbumsListFilter, $pagination: AlbumsPaginationInput) {\n  result: albums(filter: $filter, pagination: $pagination) {\n    albumId\n    title\n    __typename\n  }\n}",
+				"operationName": "AlbumFilterOptionsForTitle",
+				"operationType": "query"
+			},
 			"5862caa0eaf5129465278bd68b7c2074a2851623c815e0e113e6556140b561dc": {
 				"body": "query TotalInvoicesByCustomersList($detailFilter: TotalInvoicesByCustomersListFilter, $countFilter: TotalInvoicesByCustomersListFilter, $pagination: TotalInvoicesByCustomersPaginationInput) {\n  result: totalInvoicesByCustomers(filter: $detailFilter, pagination: $pagination) {\n    customerId\n    total\n    customer {\n      customerId\n    }\n  }\n  aggregate: totalInvoicesByCustomers_aggregate(filter: $countFilter) {\n    count\n  }\n}",
+				"operationName": "TotalInvoicesByCustomersList",
+				"operationType": "query"
+			},
+			"0556f1fa56e8a03e26c7ad0a3636403260b32e77a4acdd525a72d9fdddc60f12": {
+				"body": "query TotalInvoicesByCustomersList($detailFilter: TotalInvoicesByCustomersListFilter, $countFilter: TotalInvoicesByCustomersListFilter, $pagination: TotalInvoicesByCustomersPaginationInput) {\n  result: totalInvoicesByCustomers(filter: $detailFilter, pagination: $pagination) {\n    customerId\n    total\n    customer {\n      customerId\n      __typename\n    }\n    __typename\n  }\n  aggregate: totalInvoicesByCustomers_aggregate(filter: $countFilter) {\n    count\n    __typename\n  }\n}",
 				"operationName": "TotalInvoicesByCustomersList",
 				"operationType": "query"
 			},
@@ -752,8 +1437,18 @@ export const trustedDocuments = {
 				"operationName": "TotalInvoicesByCustomerDetail",
 				"operationType": "query"
 			},
+			"b5843f4c07327a3c23f0649cb62b59515809347b30e51f765f1a6dcebc789966": {
+				"body": "query TotalInvoicesByCustomerDetail($id: ID!) {\n  result: totalInvoicesByCustomer(id: $id) {\n    customerId\n    total\n    customer {\n      customerId\n      __typename\n    }\n    __typename\n  }\n}",
+				"operationName": "TotalInvoicesByCustomerDetail",
+				"operationType": "query"
+			},
 			"f5fa2c2460ca7b5454a067f51e8544213ad5c74343e53c9780c129d30cc99f19": {
 				"body": "query TotalInvoicesByCustomerCsvExport($filter: TotalInvoicesByCustomersListFilter, $pagination: TotalInvoicesByCustomersPaginationInput) {\n  result: totalInvoicesByCustomers(filter: $filter, pagination: $pagination) {\n    customerId\n    total\n    customer {\n      customerId\n    }\n  }\n  aggregate: totalInvoicesByCustomers_aggregate(filter: $filter) {\n    count\n  }\n}",
+				"operationName": "TotalInvoicesByCustomerCsvExport",
+				"operationType": "query"
+			},
+			"8a851c413ea43b932f6091052dd57fd809c078398332434dd26d57f4b6d11458": {
+				"body": "query TotalInvoicesByCustomerCsvExport($filter: TotalInvoicesByCustomersListFilter, $pagination: TotalInvoicesByCustomersPaginationInput) {\n  result: totalInvoicesByCustomers(filter: $filter, pagination: $pagination) {\n    customerId\n    total\n    customer {\n      customerId\n      __typename\n    }\n    __typename\n  }\n  aggregate: totalInvoicesByCustomers_aggregate(filter: $filter) {\n    count\n    __typename\n  }\n}",
 				"operationName": "TotalInvoicesByCustomerCsvExport",
 				"operationType": "query"
 			},
@@ -762,8 +1457,18 @@ export const trustedDocuments = {
 				"operationName": "TotalInvoicesByCustomerRelationship",
 				"operationType": "query"
 			},
+			"c7ed061aa5e13fb04d14b3817a1de1d04fc02d01647b3b38d3d0371e51699558": {
+				"body": "query TotalInvoicesByCustomerRelationship($filter: TotalInvoicesByCustomersListFilter, $pagination: TotalInvoicesByCustomersPaginationInput) {\n  result: totalInvoicesByCustomers(filter: $filter, pagination: $pagination) {\n    customerId\n    __typename\n  }\n}",
+				"operationName": "TotalInvoicesByCustomerRelationship",
+				"operationType": "query"
+			},
 			"4da923bac0bac9f92586fe0357f168e7ea78e257a6ca8c4957f4befd9b6db241": {
 				"body": "query TotalInvoicesByCustomerRelationshipCount($filter: TotalInvoicesByCustomersListFilter) {\n  result: totalInvoicesByCustomers_aggregate(filter: $filter) {\n    count\n  }\n}",
+				"operationName": "TotalInvoicesByCustomerRelationshipCount",
+				"operationType": "query"
+			},
+			"defbcbe63a069a4235cbf0138c7908cde007dc47d698d3eb3891966db87a8ac8": {
+				"body": "query TotalInvoicesByCustomerRelationshipCount($filter: TotalInvoicesByCustomersListFilter) {\n  result: totalInvoicesByCustomers_aggregate(filter: $filter) {\n    count\n    __typename\n  }\n}",
 				"operationName": "TotalInvoicesByCustomerRelationshipCount",
 				"operationType": "query"
 			},
@@ -772,8 +1477,18 @@ export const trustedDocuments = {
 				"operationName": "TotalInvoicesByCustomerFilterRelationship",
 				"operationType": "query"
 			},
+			"71cb4689f755a880e6289f901f5b1e9a920134f9a5e84f4ae339bc07e47c0990": {
+				"body": "query TotalInvoicesByCustomerFilterRelationship($filter: TotalInvoicesByCustomersListFilter, $pagination: TotalInvoicesByCustomersPaginationInput) {\n  result: totalInvoicesByCustomers(filter: $filter, pagination: $pagination) {\n    customerId\n    __typename\n  }\n}",
+				"operationName": "TotalInvoicesByCustomerFilterRelationship",
+				"operationType": "query"
+			},
 			"76de1bf85432e3ea98799e4b1afd880b62dc371e4a54789ab27ff476e137cd52": {
 				"body": "query TotalInvoicesByCustomerFilterOptionsForCustomerId($filter: TotalInvoicesByCustomersListFilter, $pagination: TotalInvoicesByCustomersPaginationInput) {\n  result: totalInvoicesByCustomers(filter: $filter, pagination: $pagination) {\n    customerId\n  }\n}",
+				"operationName": "TotalInvoicesByCustomerFilterOptionsForCustomerId",
+				"operationType": "query"
+			},
+			"e1a214a7647aeb826c9ae22d3d98985843ae7df945f45ff7b464d1166aa1b25d": {
+				"body": "query TotalInvoicesByCustomerFilterOptionsForCustomerId($filter: TotalInvoicesByCustomersListFilter, $pagination: TotalInvoicesByCustomersPaginationInput) {\n  result: totalInvoicesByCustomers(filter: $filter, pagination: $pagination) {\n    customerId\n    __typename\n  }\n}",
 				"operationName": "TotalInvoicesByCustomerFilterOptionsForCustomerId",
 				"operationType": "query"
 			},
@@ -782,8 +1497,18 @@ export const trustedDocuments = {
 				"operationName": "TotalInvoicesByCustomerFilterOptionsForTotal",
 				"operationType": "query"
 			},
+			"0e634221516d58160a15180470d03c7bedb1e8bc7242f41c8eb5ff2855d59321": {
+				"body": "query TotalInvoicesByCustomerFilterOptionsForTotal($filter: TotalInvoicesByCustomersListFilter, $pagination: TotalInvoicesByCustomersPaginationInput) {\n  result: totalInvoicesByCustomers(filter: $filter, pagination: $pagination) {\n    customerId\n    total\n    __typename\n  }\n}",
+				"operationName": "TotalInvoicesByCustomerFilterOptionsForTotal",
+				"operationType": "query"
+			},
 			"d017d8524e34d41dc1b76252a34d55122ff8b78d47a0bee76dbf16bf8632cc6c": {
 				"body": "query TracesList($detailFilter: TracesListFilter, $countFilter: TracesListFilter, $pagination: TracesPaginationInput) {\n  result: traces(filter: $detailFilter, pagination: $pagination) {\n    id\n    name\n    timestamp\n    duration\n    traceId\n  }\n  aggregate: traces_aggregate(filter: $countFilter) {\n    count\n  }\n}",
+				"operationName": "TracesList",
+				"operationType": "query"
+			},
+			"057391653f529afd6f3f15a8ede49bfacf2f0a6bc2f71108ef80846434a38dc0": {
+				"body": "query TracesList($detailFilter: TracesListFilter, $countFilter: TracesListFilter, $pagination: TracesPaginationInput) {\n  result: traces(filter: $detailFilter, pagination: $pagination) {\n    id\n    name\n    timestamp\n    duration\n    traceId\n    __typename\n  }\n  aggregate: traces_aggregate(filter: $countFilter) {\n    count\n    __typename\n  }\n}",
 				"operationName": "TracesList",
 				"operationType": "query"
 			},
@@ -792,8 +1517,18 @@ export const trustedDocuments = {
 				"operationName": "TraceDetail",
 				"operationType": "query"
 			},
+			"485441da1de90db0adb2ba03120b0276c2711d4b1f12c69cf45157ef01acc67d": {
+				"body": "query TraceDetail($id: ID!) {\n  result: trace(id: $id) {\n    id\n    spanId\n    parentId\n    name\n    timestamp\n    duration\n    traceId\n    attributes\n    __typename\n  }\n}",
+				"operationName": "TraceDetail",
+				"operationType": "query"
+			},
 			"3c5be0b1a3a1e1ea3b7b3f0ba1b3cf3deb9e31f63b54f891eb393ee62a8edaee": {
 				"body": "query TraceCsvExport($filter: TracesListFilter, $pagination: TracesPaginationInput) {\n  result: traces(filter: $filter, pagination: $pagination) {\n    id\n    name\n    timestamp\n    duration\n    traceId\n  }\n  aggregate: traces_aggregate(filter: $filter) {\n    count\n  }\n}",
+				"operationName": "TraceCsvExport",
+				"operationType": "query"
+			},
+			"e34a10c52a11d5b785a6284f8a5b8a20acfbecc99c1b1e1541594ec74837c5c4": {
+				"body": "query TraceCsvExport($filter: TracesListFilter, $pagination: TracesPaginationInput) {\n  result: traces(filter: $filter, pagination: $pagination) {\n    id\n    name\n    timestamp\n    duration\n    traceId\n    __typename\n  }\n  aggregate: traces_aggregate(filter: $filter) {\n    count\n    __typename\n  }\n}",
 				"operationName": "TraceCsvExport",
 				"operationType": "query"
 			},
@@ -802,8 +1537,18 @@ export const trustedDocuments = {
 				"operationName": "TraceRelationship",
 				"operationType": "query"
 			},
+			"fe689e7c0f655bfa7cb9781625d9bd9da0d76d1558044e670eecf8e223883ed1": {
+				"body": "query TraceRelationship($filter: TracesListFilter, $pagination: TracesPaginationInput) {\n  result: traces(filter: $filter, pagination: $pagination) {\n    id\n    name\n    __typename\n  }\n}",
+				"operationName": "TraceRelationship",
+				"operationType": "query"
+			},
 			"d74e79b2c3f56adb90c5e00ca4d71b677ab9089d2ac6ffb7e59038658a88de40": {
 				"body": "query TraceRelationshipCount($filter: TracesListFilter) {\n  result: traces_aggregate(filter: $filter) {\n    count\n  }\n}",
+				"operationName": "TraceRelationshipCount",
+				"operationType": "query"
+			},
+			"2acc8bbf233e49d5d7b49f663f8cc7ec8a0bd43054ca0e9de01677dd86793109": {
+				"body": "query TraceRelationshipCount($filter: TracesListFilter) {\n  result: traces_aggregate(filter: $filter) {\n    count\n    __typename\n  }\n}",
 				"operationName": "TraceRelationshipCount",
 				"operationType": "query"
 			},
@@ -812,8 +1557,18 @@ export const trustedDocuments = {
 				"operationName": "TraceFilterRelationship",
 				"operationType": "query"
 			},
+			"659084da2e93546b55e13f053a996aaeca20ce83a171a4a6a81f5de60d8a26d5": {
+				"body": "query TraceFilterRelationship($filter: TracesListFilter, $pagination: TracesPaginationInput) {\n  result: traces(filter: $filter, pagination: $pagination) {\n    id\n    name\n    __typename\n  }\n}",
+				"operationName": "TraceFilterRelationship",
+				"operationType": "query"
+			},
 			"7dc205daa0d98b3b54037143848da0ff447edee6fece59c8ecdd0b843e85ed6e": {
 				"body": "query TraceFilterOptionsForId($filter: TracesListFilter, $pagination: TracesPaginationInput) {\n  result: traces(filter: $filter, pagination: $pagination) {\n    id\n  }\n}",
+				"operationName": "TraceFilterOptionsForId",
+				"operationType": "query"
+			},
+			"acd0551f459dacd301acdbb00649d78fde43e5d0302acea06d87f263e6551d12": {
+				"body": "query TraceFilterOptionsForId($filter: TracesListFilter, $pagination: TracesPaginationInput) {\n  result: traces(filter: $filter, pagination: $pagination) {\n    id\n    __typename\n  }\n}",
 				"operationName": "TraceFilterOptionsForId",
 				"operationType": "query"
 			},
@@ -822,8 +1577,18 @@ export const trustedDocuments = {
 				"operationName": "TraceFilterOptionsForName",
 				"operationType": "query"
 			},
+			"1e3fca03714227d55515c72186513d1e63f168e83ecd82b1e323c9df03d4fda4": {
+				"body": "query TraceFilterOptionsForName($filter: TracesListFilter, $pagination: TracesPaginationInput) {\n  result: traces(filter: $filter, pagination: $pagination) {\n    id\n    name\n    __typename\n  }\n}",
+				"operationName": "TraceFilterOptionsForName",
+				"operationType": "query"
+			},
 			"ff163b70216b86a688a33913213fbb5600800113d4f7ab7dfc57e6e3b8dfbf30": {
 				"body": "query TraceFilterOptionsForTraceId($filter: TracesListFilter, $pagination: TracesPaginationInput) {\n  result: traces(filter: $filter, pagination: $pagination) {\n    id\n    traceId\n  }\n}",
+				"operationName": "TraceFilterOptionsForTraceId",
+				"operationType": "query"
+			},
+			"9b939479c8ba2b9be78f80bfe24c1b562a4bf4d772433725f38745a3bbfbb40a": {
+				"body": "query TraceFilterOptionsForTraceId($filter: TracesListFilter, $pagination: TracesPaginationInput) {\n  result: traces(filter: $filter, pagination: $pagination) {\n    id\n    traceId\n    __typename\n  }\n}",
 				"operationName": "TraceFilterOptionsForTraceId",
 				"operationType": "query"
 			},
@@ -832,8 +1597,18 @@ export const trustedDocuments = {
 				"operationName": "genrePopularity",
 				"operationType": "query"
 			},
+			"5069f960968313b6b44156e1b664fdf82c4d791ad9ee5ed0debe07b6946ee205": {
+				"body": "query genrePopularity {\n  genres {\n    genreId\n    name\n    tracks {\n      trackId\n      invoiceLines {\n        invoiceLineId\n        quantity\n        __typename\n      }\n      __typename\n    }\n    tracks_aggregate {\n      count\n      __typename\n    }\n    __typename\n  }\n}",
+				"operationName": "genrePopularity",
+				"operationType": "query"
+			},
 			"4f1ad4d8ec8e4b35fa91857a34385a91cd4c98c3ee0aee1d5db47e8924927de3": {
 				"body": "query salesPerEmployee {\n  employees {\n    employeeId\n    firstName\n    lastName\n    customers {\n      customerId\n      invoices {\n        invoiceId\n        invoiceDate\n        total\n      }\n    }\n  }\n}",
+				"operationName": "salesPerEmployee",
+				"operationType": "query"
+			},
+			"76528551190756bc501dfc486b0f9109bb7484595b5ded64765c9aa2fe96f4dc": {
+				"body": "query salesPerEmployee {\n  employees {\n    employeeId\n    firstName\n    lastName\n    customers {\n      customerId\n      invoices {\n        invoiceId\n        invoiceDate\n        total\n        __typename\n      }\n      __typename\n    }\n    __typename\n  }\n}",
 				"operationName": "salesPerEmployee",
 				"operationType": "query"
 			}
