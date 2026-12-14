@@ -106,10 +106,8 @@
 	flex-direction: column;
 }
 
-.verticalHandle {
-	height: 20px;
-}
-
-.horizontalHandle {
-	width: 20px;
+.splitter {
+	height: 100%;
+	width: 100%;
+	overflow: hidden;
 }

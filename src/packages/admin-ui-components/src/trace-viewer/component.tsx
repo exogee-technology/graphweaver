@@ -1,4 +1,4 @@
-import { PanelGroup, Panel, PanelResizeHandle } from 'react-resizable-panels';
+import { Splitter } from '@mantine/core';
 
 import { UnixNanoTimestamp } from '../utils/timestamp';
 import { GraphQlViewer } from '../graphql-viewer';
@@ -22,8 +22,8 @@ export const TraceViewer = ({ traces }: { traces?: Span[] }) => {
 	const graphql = JSON.parse(String(root.attributes.body)) as { query: string; variables: string };
 
 	return (
-		<PanelGroup direction="vertical">
-			<Panel maxSize={80}>
+		<Splitter orientation="vertical" lineSize={20} className={styles.splitter}>
+			<Splitter.Pane defaultSize={60} max={80}>
 				<div className={styles.scrollContainer}>
 					<div className={styles.spanListContainer}>
 						<SpanView
@@ -34,19 +34,17 @@ export const TraceViewer = ({ traces }: { traces?: Span[] }) => {
 						/>
 					</div>
 				</div>
-			</Panel>
-			<PanelResizeHandle className={styles.verticalHandle} />
-			<Panel maxSize={80} defaultSize={40}>
-				<PanelGroup direction="horizontal">
-					<Panel>
+			</Splitter.Pane>
+			<Splitter.Pane defaultSize={40} max={80}>
+				<Splitter lineSize={20} className={styles.splitter}>
+					<Splitter.Pane defaultSize={60}>
 						<GraphQlViewer graphql={graphql.query} />
-					</Panel>
-					<PanelResizeHandle className={styles.horizontalHandle} />
-					<Panel maxSize={80} defaultSize={40}>
+					</Splitter.Pane>
+					<Splitter.Pane defaultSize={40} max={80}>
 						<JsonViewer text={graphql.variables} />
-					</Panel>
-				</PanelGroup>
-			</Panel>
-		</PanelGroup>
+					</Splitter.Pane>
+				</Splitter>
+			</Splitter.Pane>
+		</Splitter>
 	);
 };

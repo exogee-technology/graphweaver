@@ -61,7 +61,6 @@
 		"papaparse": "5.7.1",
 		"react-error-boundary": "6.1.7",
 		"react-fast-compare": "3.2.4",
-		"react-resizable-panels": "3.0.6",
 		"tiptap-markdown": "0.9.0",
 		"wouter": "3.13.0"
 	},
