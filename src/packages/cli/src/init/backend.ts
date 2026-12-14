@@ -39,7 +39,6 @@ export const packagesForBackend = (backend: Backend, version?: string): Record<s
 				'@mikro-orm/core': MIKRO_ORM_TARGET_VERSION,
 				'@mikro-orm/decorators': MIKRO_ORM_TARGET_VERSION,
 				'@mikro-orm/sql': MIKRO_ORM_TARGET_VERSION,
-				'@mikro-orm/sqlite': MIKRO_ORM_TARGET_VERSION,
 				'mikro-orm-sqlite-wasm': graphweaverVersion(version, 'mikro-orm-sqlite-wasm'),
 			};
 

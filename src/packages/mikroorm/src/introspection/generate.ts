@@ -9,6 +9,7 @@ import {
 import pluralize from 'pluralize';
 
 import { ConnectionManager, ConnectionOptions, DatabaseType } from '../database';
+import { driverForDatabaseType } from '../driver-for-database-type';
 import {
 	DataEntityFile,
 	DataEntityIndexFile,
@@ -182,17 +183,9 @@ const convertSchemaToMetadata = async (
 };
 
 const openConnection = async (type: DatabaseType, options: ConnectionOptions) => {
-	// eslint-disable-next-line @typescript-eslint/no-require-imports
-	const module = require(`@mikro-orm/${type}`);
-	const PLATFORMS = {
-		mssql: 'MsSqlDriver',
-		mysql: 'MySqlDriver',
-		postgresql: 'PostgreSqlDriver',
-		sqlite: 'SqliteDriver',
-	};
 	await ConnectionManager.connect(CONNECTION_MANAGER_ID, {
 		mikroOrmConfig: {
-			driver: module[PLATFORMS[type]],
+			driver: driverForDatabaseType(type),
 			// The files we generate declare TypeScript enums for enum columns. MikroORM 7 defaults to
 			// 'dictionary', which names enum property types differently, so ask for the v6 behaviour.
 			entityGenerator: { enumMode: 'ts-enum' },

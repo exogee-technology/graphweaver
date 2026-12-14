@@ -48,7 +48,8 @@
 		"@mikro-orm/mysql": "7",
 		"@mikro-orm/postgresql": "7",
 		"@mikro-orm/sqlite": "7",
-		"graphql": "16"
+		"graphql": "16",
+		"mikro-orm-sqlite-wasm": "workspace:*"
 	},
 	"peerDependenciesMeta": {
 		"@mikro-orm/mssql": {
@@ -65,21 +66,25 @@
 		},
 		"@mikro-orm/sqlite": {
 			"optional": true
+		},
+		"mikro-orm-sqlite-wasm": {
+			"optional": true
 		}
 	},
 	"devDependencies": {
 		"@mikro-orm/core": "7.2.14",
 		"@mikro-orm/decorators": "7.2.14",
-		"@mikro-orm/sql": "7.2.14",
 		"@mikro-orm/mssql": "7.2.14",
 		"@mikro-orm/mysql": "7.2.14",
 		"@mikro-orm/postgresql": "7.2.14",
+		"@mikro-orm/sql": "7.2.14",
 		"@mikro-orm/sqlite": "7.2.14",
 		"@types/node": "26.6.12",
 		"@types/pluralize": "0.0.33",
 		"esbuild": "0.28.2",
 		"glob": "15.0.3",
 		"graphql": "16.15.0",
+		"mikro-orm-sqlite-wasm": "workspace:*",
 		"tsx": "4.23.16",
 		"typescript": "7.0.2",
 		"vitest": "5.1.2"

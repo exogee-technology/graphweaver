@@ -9,7 +9,6 @@ import {
 	PrimaryKey,
 	Property,
 } from '@mikro-orm/decorators/legacy';
-import { Field, ID, Entity, RelationshipField } from '@exogee/graphweaver';
 import { ConnectionManager, MikroBackendProvider } from '@exogee/graphweaver-mikroorm';
 import { SqliteDriver } from '@mikro-orm/sqlite';
 
@@ -44,27 +43,6 @@ const connection = {
 };
 
 const albumProvider = new MikroBackendProvider(OrmAlbum, connection);
-
-@Entity<Artist>('Artist', { provider: new MikroBackendProvider(OrmArtist, connection) })
-class Artist {
-	@Field(() => ID, { primaryKeyField: true })
-	id!: number;
-
-	@Field(() => String)
-	name!: string;
-}
-
-@Entity<Album>('Album', { provider: albumProvider })
-class Album {
-	@Field(() => ID, { primaryKeyField: true })
-	id!: number;
-
-	@Field(() => String)
-	title!: string;
-
-	@RelationshipField<Album>(() => Artist, { id: (entity) => entity.artist?.id, nullable: true })
-	artist?: Artist;
-}
 
 const database = () => {
 	const db = ConnectionManager.database('nested-many-to-one');

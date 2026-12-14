@@ -41,7 +41,8 @@ const checkForMissingDependencies = (source: Source) => {
 		'@mikro-orm/core',
 		'@mikro-orm/decorators',
 		'@mikro-orm/sql',
-		`@mikro-orm/${source}`,
+		// SQLite is read with the WebAssembly driver, the one Graphweaver apps use.
+		source === 'sqlite' ? 'mikro-orm-sqlite-wasm' : `@mikro-orm/${source}`,
 	];
 
 	// hold on to any missing deps

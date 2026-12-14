@@ -60,16 +60,16 @@ async function main() {
 			const packageJsonPath = path.join(`local_modules`, packName, `package.json`);
 			const packageJson = JSON.parse(await fs.promises.readFile(packageJsonPath, 'utf-8'));
 
-			// loop through the package dependencies and update the local references
+			// Point dependencies on other local packages at their directories. The path is relative to
+			// this package, which sits one level deeper when it is scoped, and uses forward slashes
+			// so it is the same on Windows.
 			for (const key of Object.keys(packageJson.dependencies ?? {})) {
-				if (packName.startsWith('@exogee') && key.startsWith('@exogee')) {
-					packageJson.dependencies[key] = `file:../${key.replace('@exogee/', '')}`;
-				} else if (key.startsWith('@exogee')) {
-					packageJson.dependencies[key] = `file:../${key}`;
-				} else if (key === 'vite-plugin-graphweaver') {
-					packageJson.dependencies[key] = `file:../../vite-plugin-graphweaver`;
-				} else if (key === 'mikro-orm-sqlite-wasm') {
-					packageJson.dependencies[key] = `file:../../mikro-orm-sqlite-wasm`;
+				if (packNames.includes(key)) {
+					const relativePath = path.relative(
+						path.join('local_modules', packName),
+						path.join('local_modules', key)
+					);
+					packageJson.dependencies[key] = `file:${relativePath.split(path.sep).join('/')}`;
 				}
 			}
 

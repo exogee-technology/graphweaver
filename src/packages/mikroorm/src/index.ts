@@ -10,6 +10,7 @@ export * from './provider';
 export * from './entities';
 export * from './decorators';
 export * from './database';
+export * from './driver-for-database-type';
 export * from './types';
 export * from './utils/authentication-context';
 export * from './plugins';
