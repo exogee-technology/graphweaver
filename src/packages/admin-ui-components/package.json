@@ -47,7 +47,7 @@
 		"@apollo/client": "3.14.1",
 		"@exogee/graphweaver-apollo-client": "workspace:*",
 		"@exogee/graphweaver-ui": "workspace:*",
-		"@graphiql/toolkit": "0.12.1",
+		"@graphiql/toolkit": "1.0.1",
 		"@tanstack/react-form": "1.33.6",
 		"@tanstack/react-table": "8.21.3",
 		"@tiptap/extension-link": "3.35.2",
