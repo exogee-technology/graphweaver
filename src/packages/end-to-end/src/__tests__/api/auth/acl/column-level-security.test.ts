@@ -429,7 +429,7 @@ describe('Column Level Security', () => {
 				input: {
 					id: '1',
 					title: 'Album Title',
-					_description: 'Album Description',
+					unknownField: 'Album Description',
 				},
 			},
 		});
@@ -469,7 +469,8 @@ describe('Column Level Security', () => {
 		expect(response.body.singleResult.errors?.[0]).toStrictEqual(
 			expect.objectContaining({
 				extensions: error.extensions,
-				message: 'Field "description" is not defined by type "Album". [Suggestion hidden]?',
+				// Nothing in the input type resembles either name, so neither error suggests a field.
+				message: error.message.replace(/unknownField/g, 'description'),
 			})
 		);
 	});
@@ -538,7 +539,7 @@ describe('Column Level Security', () => {
 		expect(response.body.singleResult.errors?.[0]).toStrictEqual(
 			expect.objectContaining({
 				extensions: error.extensions,
-				message: 'Field "description" is not defined by type "Album". [Suggestion hidden]?',
+				message: error.message.replace('_description', 'description'),
 			})
 		);
 	});
@@ -707,7 +708,7 @@ describe('Column Level Security', () => {
 						{
 							id: '1',
 							title: 'Album Title',
-							_description: 'Album Description',
+							unknownField: 'Album Description',
 						},
 					],
 				},
@@ -753,7 +754,8 @@ describe('Column Level Security', () => {
 		expect(response.body.singleResult.errors?.[0]).toStrictEqual(
 			expect.objectContaining({
 				extensions: error.extensions,
-				message: 'Field "description" is not defined by type "Album". [Suggestion hidden]?',
+				// Nothing in the input type resembles either name, so neither error suggests a field.
+				message: error.message.replace(/unknownField/g, 'description'),
 			})
 		);
 	});

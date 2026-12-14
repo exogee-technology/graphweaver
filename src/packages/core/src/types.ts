@@ -1,7 +1,7 @@
 import { BaseContext as ApolloBaseContext, ApolloServerPlugin } from '@apollo/server';
 import { Span, Tracer } from '@opentelemetry/api';
 import { GraphQLID, GraphQLResolveInfo, GraphQLScalarType, Source } from 'graphql';
-import { ResolveTree } from 'graphql-parse-resolve-info';
+import { ResolveTree } from './utils/parse-resolve-info';
 import { ComplexityEstimator } from 'graphql-query-complexity';
 import {
 	CellFormatOptions,
@@ -12,7 +12,7 @@ import { EntityMetadata } from './metadata';
 
 export type { Instrumentation } from '@opentelemetry/instrumentation';
 export type { GraphQLResolveInfo } from 'graphql';
-export type { FieldsByTypeName, ResolveTree } from 'graphql-parse-resolve-info';
+export type { ArgumentSource, FieldsByTypeName, ResolveTree } from './utils/parse-resolve-info';
 
 export type BaseContext = object;
 

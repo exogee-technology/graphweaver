@@ -45,7 +45,7 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          node-version: "22"
+          node-version: "26"
           cache: "pnpm"
           cache-dependency-path: src/pnpm-lock.yaml
 
@@ -75,7 +75,7 @@ jobs:
           pnpm wait-for-server &&
           pnpm test-postgres &&
           pnpm test-ui-postgres &&
-          killall node
+          pkill node
 
       - uses: actions/upload-artifact@v7
         if: always()

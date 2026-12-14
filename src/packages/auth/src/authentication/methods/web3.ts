@@ -1,4 +1,4 @@
-import { AuthenticationError, ForbiddenError } from 'apollo-server-errors';
+import { AuthenticationError, ForbiddenError } from '../../graphql-errors';
 import { logger, safeErrorLog } from '@exogee/logger';
 import Web3Token from 'web3-token';
 import ms, { StringValue } from 'ms';

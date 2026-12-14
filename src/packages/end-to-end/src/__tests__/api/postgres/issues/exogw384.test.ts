@@ -74,7 +74,7 @@ describe('clientGeneratedPrimaryKeys', () => {
 
 		assert(response.body.kind === 'single');
 		expect(response.body.singleResult.errors?.[0]?.message).toBe(
-			'Field "EntityWithClientGeneratedIdInsertInput.id" of required type "ID!" was not provided.'
+			'Expected value of type "EntityWithClientGeneratedIdInsertInput" to include required field "id", found: { description: "Test User" }.'
 		);
 	});
 

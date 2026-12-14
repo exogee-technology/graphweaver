@@ -6,7 +6,7 @@ import {
 	hookManagerMap,
 } from '@exogee/graphweaver';
 import { logger, safeErrorLog } from '@exogee/logger';
-import { ApolloError, AuthenticationError } from 'apollo-server-errors';
+import { ApolloError, AuthenticationError } from '../../graphql-errors';
 
 import { hashPassword } from '../../utils/argon2id';
 import { CredentialUpdateInput, CredentialInsertInput } from './password';
@@ -20,8 +20,7 @@ type VariableValues = { [name: string]: any };
 export class PasswordStrengthError extends ApolloError {
 	constructor(message: string, extensions?: Record<string, any>) {
 		super(message, 'WEAK_PASSWORD', extensions);
-
-		Object.defineProperty(this, 'name', { value: 'WeakPasswordError' });
+		this.name = 'WeakPasswordError';
 	}
 }
 

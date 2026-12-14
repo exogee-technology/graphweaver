@@ -17,7 +17,7 @@
 			"outputs": ["dist/**", "lib/**", "!dist/**/*.d.ts", "!lib/**/*.d.ts", "bin/index.js*"]
 		},
 		"package:pack": {
-			"dependsOn": ["^build"],
+			"dependsOn": ["^build", "build"],
 			"outputs": ["../../.packs/**"]
 		},
 		"build": {

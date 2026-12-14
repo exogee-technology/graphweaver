@@ -78,7 +78,7 @@ export type GraphweaverAppConfig = {
 		memorySize?: number;
 		// Timeout for the API Lambda function. Defaults to 10s.
 		timeout?: number;
-		// Lambda runtime for the API such as Runtime.NODEJS_20_X, defaults to NODEJS_20_X
+		// Lambda runtime for the API such as Runtime.NODEJS_26_X, defaults to NODEJS_26_X
 		runtime?: Runtime;
 		// Lambda handler for the API
 		handler?: string;

@@ -1,6 +1,6 @@
 import { logger } from '@exogee/logger';
 import { Filter } from '@exogee/graphweaver';
-import { ForbiddenError } from 'apollo-server-errors';
+import { ForbiddenError } from './graphql-errors';
 
 import {
 	AccessControlList,

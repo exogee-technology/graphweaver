@@ -5,7 +5,7 @@ import {
 	verifyAuthenticationResponse,
 } from '@simplewebauthn/server';
 import { isoBase64URL } from '@simplewebauthn/server/helpers';
-import { AuthenticationError, ForbiddenError } from 'apollo-server-errors';
+import { AuthenticationError, ForbiddenError } from '../../graphql-errors';
 import { GraphQLJSON } from '@exogee/graphweaver-scalars';
 import type {
 	AuthenticationExtensionsClientOutputs,

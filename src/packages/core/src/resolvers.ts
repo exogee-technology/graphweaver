@@ -1,8 +1,8 @@
 import { GraphQLResolveInfo, Source, isListType, isObjectType } from 'graphql';
 import { logger } from '@exogee/logger';
-import { ResolveTree, parseResolveInfo } from 'graphql-parse-resolve-info';
 
 import { BaseContext, TraceOptions } from './types';
+import { ResolveTree, parseResolveInfo } from './utils/parse-resolve-info';
 import {
 	AggregationResult,
 	AggregationType,
@@ -50,7 +50,7 @@ export const baseResolver = (resolver: Resolver) => {
 		return resolver({
 			args,
 			context,
-			fields: (parseResolveInfo(info) ?? {}) as ResolveTree,
+			fields: parseResolveInfo(info) ?? ({} as ResolveTree),
 			info,
 			source,
 		});

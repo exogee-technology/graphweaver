@@ -30,7 +30,7 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          node-version: "22"
+          node-version: "26"
           cache: "pnpm"
           cache-dependency-path: src/pnpm-lock.yaml
 
@@ -57,7 +57,7 @@ jobs:
           pnpm wait-for-server &&
           pnpm test-sqlite &&
           pnpm test-ui-sqlite &&
-          killall node
+          pkill node
 
       - name: Add Native Module
         # This step is expected to fail, as sqlite3 contains native code. The app has to import it:

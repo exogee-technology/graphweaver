@@ -18,7 +18,7 @@ export const useData = () => {
 				customer?.invoices?.forEach((invoice) => {
 					if (!invoice) return;
 					const total = parseFloat(invoice.total);
-					const date = DateTime.fromISO(invoice.invoiceDate);
+					const date = DateTime.fromISO(String(invoice.invoiceDate));
 					// too many days, let's group by month
 					const dateSlot = date.toFormat('yyyy-MM');
 					dateSlots.add(dateSlot);

@@ -7,10 +7,14 @@ import * as Types from '../../../../types.generated';
 import { gql } from '@apollo/client';
 import * as Apollo from '@apollo/client';
 const defaultOptions = {} as const;
-export type GenrePopularityQueryVariables = Types.Exact<{ [key: string]: never; }>;
+/** Internal type. DO NOT USE DIRECTLY. */
+type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
+/** Internal type. DO NOT USE DIRECTLY. */
+export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
+export type GenrePopularityQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type GenrePopularityQuery = { __typename?: 'Query', genres?: Array<{ __typename?: 'Genre', genreId: string, name?: string | null, tracks: Array<{ __typename?: 'Track', trackId: string, invoiceLines: Array<{ __typename?: 'InvoiceLine', invoiceLineId: string, quantity: number }> }>, tracks_aggregate?: { __typename?: 'AggregationResult', count: number } | null } | null> | null };
+export type GenrePopularityQuery = { genres: Array<{ genreId: string, name: string | null, tracks: Array<{ trackId: string, invoiceLines: Array<{ invoiceLineId: string, quantity: number }> }>, tracks_aggregate: { count: number } | null } | null> | null };
 
 
 export const GenrePopularityDocument = gql`

@@ -1,5 +1,5 @@
 import ms, { StringValue } from 'ms';
-import { AuthenticationError } from 'apollo-server-errors';
+import { AuthenticationError } from '../../graphql-errors';
 import { logger } from '@exogee/logger';
 import { randomUUID } from 'node:crypto';
 import { BackendProvider, ResolverOptions, graphweaverMetadata } from '@exogee/graphweaver';

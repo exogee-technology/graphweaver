@@ -104,8 +104,8 @@ export const trustedDocuments = {
 				"operationName": "UpdateArtist",
 				"operationType": "mutation"
 			},
-			"e401f4d04f861e48b81788a06a80b45a06c76698b24989f6cc9b36b7a65243a6": {
-				"body": "mutation DeleteArtists($ids: [ID!]!) {\n  deleteArtists(filter: {artistId_in: $ids})\n}",
+			"057b6ac96c60b9c54b724a7828ed6c908f93ea573832d22ea1cf084fafbe47aa": {
+				"body": "mutation DeleteArtists($ids: [ID!]!) {\n  deleteArtists(filter: { artistId_in: $ids })\n}",
 				"operationName": "DeleteArtists",
 				"operationType": "mutation"
 			},
@@ -209,8 +209,8 @@ export const trustedDocuments = {
 				"operationName": "UpdateGenre",
 				"operationType": "mutation"
 			},
-			"e9c9c231e087d3ab1fdb9da945b4d5f74a7e8c163741e8deac49e397a82c9920": {
-				"body": "mutation DeleteGenres($ids: [ID!]!) {\n  deleteGenres(filter: {genreId_in: $ids})\n}",
+			"3a9ec2734a3daa331b976bfd51b06f14a543aeb58cabecb01833c757e3d8d5ee": {
+				"body": "mutation DeleteGenres($ids: [ID!]!) {\n  deleteGenres(filter: { genreId_in: $ids })\n}",
 				"operationName": "DeleteGenres",
 				"operationType": "mutation"
 			},
@@ -314,8 +314,8 @@ export const trustedDocuments = {
 				"operationName": "UpdateEmployee",
 				"operationType": "mutation"
 			},
-			"94d53877789c21725de95fb2633443aacd9c655acc99b3d3fdc58d0c211fa89a": {
-				"body": "mutation DeleteEmployees($ids: [ID!]!) {\n  deleteEmployees(filter: {employeeId_in: $ids})\n}",
+			"1be021b30d09875c3783446f789e8dbfcc1e1c86d1a52ca19343a5794c4513ec": {
+				"body": "mutation DeleteEmployees($ids: [ID!]!) {\n  deleteEmployees(filter: { employeeId_in: $ids })\n}",
 				"operationName": "DeleteEmployees",
 				"operationType": "mutation"
 			},
@@ -539,8 +539,8 @@ export const trustedDocuments = {
 				"operationName": "UpdateCustomer",
 				"operationType": "mutation"
 			},
-			"55511e0f1e84f68d242954c87e0b60474029953d33a2b3f47207a665c63fd914": {
-				"body": "mutation DeleteCustomers($ids: [ID!]!) {\n  deleteCustomers(filter: {customerId_in: $ids})\n}",
+			"2342173b1438214e02d197b0aa05a3314aef83df3c961d6dd2f76f30b93dd364": {
+				"body": "mutation DeleteCustomers($ids: [ID!]!) {\n  deleteCustomers(filter: { customerId_in: $ids })\n}",
 				"operationName": "DeleteCustomers",
 				"operationType": "mutation"
 			},
@@ -744,8 +744,8 @@ export const trustedDocuments = {
 				"operationName": "UpdateInvoice",
 				"operationType": "mutation"
 			},
-			"02f2fd260a5c9e2b7365aff7413fa4b64e3ea32f3c029bba58aae53625744b63": {
-				"body": "mutation DeleteInvoices($ids: [ID!]!) {\n  deleteInvoices(filter: {invoiceId_in: $ids})\n}",
+			"7858710c65df6c4613cc5ecef26462b90cfeb2467ce51a3986048df491d3ee34": {
+				"body": "mutation DeleteInvoices($ids: [ID!]!) {\n  deleteInvoices(filter: { invoiceId_in: $ids })\n}",
 				"operationName": "DeleteInvoices",
 				"operationType": "mutation"
 			},
@@ -909,8 +909,8 @@ export const trustedDocuments = {
 				"operationName": "UpdateInvoiceLine",
 				"operationType": "mutation"
 			},
-			"183fddce1a2d67b844835d367cc2d839803cde9ea12981767b2fba749e8992b2": {
-				"body": "mutation DeleteInvoiceLines($ids: [ID!]!) {\n  deleteInvoiceLines(filter: {invoiceLineId_in: $ids})\n}",
+			"72819c432900df049e590fb959ce43ab9cd33e94b8f6ce3fcc1aa9e991edf32f": {
+				"body": "mutation DeleteInvoiceLines($ids: [ID!]!) {\n  deleteInvoiceLines(filter: { invoiceLineId_in: $ids })\n}",
 				"operationName": "DeleteInvoiceLines",
 				"operationType": "mutation"
 			},
@@ -1024,8 +1024,8 @@ export const trustedDocuments = {
 				"operationName": "UpdateMediaType",
 				"operationType": "mutation"
 			},
-			"9b49ca636806b173d6a9727494fe0e653ed327df3e7fc849237ed8eadac73339": {
-				"body": "mutation DeleteMediaTypes($ids: [ID!]!) {\n  deleteMediaTypes(filter: {mediaTypeId_in: $ids})\n}",
+			"354ebca5fdcee02dffae22c2c1afa8d67062b6e4fc04ceb412c5e3dd4014ad9c": {
+				"body": "mutation DeleteMediaTypes($ids: [ID!]!) {\n  deleteMediaTypes(filter: { mediaTypeId_in: $ids })\n}",
 				"operationName": "DeleteMediaTypes",
 				"operationType": "mutation"
 			},
@@ -1129,8 +1129,8 @@ export const trustedDocuments = {
 				"operationName": "UpdatePlaylist",
 				"operationType": "mutation"
 			},
-			"d482891a68f20191efbc79184346c8aa7233e505b04f8ac2463dc439e9c42956": {
-				"body": "mutation DeletePlaylists($ids: [ID!]!) {\n  deletePlaylists(filter: {playlistId_in: $ids})\n}",
+			"6ed7e1ddbcddbfa442a869ae4f527f2d6aea8dd79ca75a7d7a910b4a8ebe6337": {
+				"body": "mutation DeletePlaylists($ids: [ID!]!) {\n  deletePlaylists(filter: { playlistId_in: $ids })\n}",
 				"operationName": "DeletePlaylists",
 				"operationType": "mutation"
 			},
@@ -1234,8 +1234,8 @@ export const trustedDocuments = {
 				"operationName": "UpdateTrack",
 				"operationType": "mutation"
 			},
-			"851dca310bf35d069dbc253094c29cd86443a9c5b3beecbb59fed55e0f9b5d18": {
-				"body": "mutation DeleteTracks($ids: [ID!]!) {\n  deleteTracks(filter: {trackId_in: $ids})\n}",
+			"b09a8de723b6bc06d7f4d7d2f0edf6e3f6fcd3058dec1182c9b3475d9df5195a": {
+				"body": "mutation DeleteTracks($ids: [ID!]!) {\n  deleteTracks(filter: { trackId_in: $ids })\n}",
 				"operationName": "DeleteTracks",
 				"operationType": "mutation"
 			},
@@ -1379,8 +1379,8 @@ export const trustedDocuments = {
 				"operationName": "UpdateAlbum",
 				"operationType": "mutation"
 			},
-			"078e80b9c32372a633bc1835733191d8684ec33a82885dae7aa68bf58f15a54f": {
-				"body": "mutation DeleteAlbums($ids: [ID!]!) {\n  deleteAlbums(filter: {albumId_in: $ids})\n}",
+			"de2bd44d694efc0132e164a1e8615a744ffd899ab845a5c621c09a4d886d1a7b": {
+				"body": "mutation DeleteAlbums($ids: [ID!]!) {\n  deleteAlbums(filter: { albumId_in: $ids })\n}",
 				"operationName": "DeleteAlbums",
 				"operationType": "mutation"
 			},

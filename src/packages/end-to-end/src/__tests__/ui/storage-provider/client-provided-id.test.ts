@@ -40,7 +40,7 @@ test('Ensure a new image note can be created when an ID is provided', async ({ p
 	await expect(page.getByText('has been successfully created.')).toBeVisible();
 });
 
-// Field "id" of required type "ID!" was not provided
+// graphql rejects the input: Expected value of type "…" to include required field "id"
 test('Ensure a new image note cannot be created when an ID is not provided', async ({ page }) => {
 	// Create a submission
 	await page.goto(`${config.adminUiUrl}/Submission`);
@@ -72,8 +72,8 @@ test('Ensure a new image note cannot be created when an ID is not provided', asy
 	await page.getByRole('option', { name: submissionId, exact: true }).click();
 
 	await page.getByRole('button', { name: 'Save' }).click();
-	await expect(page.getByText('Field "id" of required type "ID!" was not provided')).toBeVisible();
+	await expect(page.getByText('to include required field "id"')).toBeVisible();
 
-	const element = page.getByText('Field "id" of required type "ID!" was not provided');
+	const element = page.getByText('to include required field "id"');
 	await expect(element).toHaveCount(1);
 });

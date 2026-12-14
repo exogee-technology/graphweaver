@@ -25,7 +25,7 @@
 		"@mikro-orm/decorators": "7.2.14",
 		"@mikro-orm/sql": "7.2.14",
 		"@mikro-orm/sqlite": "7.2.14",
-		"graphql": "16.15.0",
+		"graphql": "17.1.0",
 		"mikro-orm-sqlite-wasm": "workspace:*"
 	},
 	"devDependencies": {

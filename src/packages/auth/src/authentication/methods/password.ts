@@ -8,7 +8,7 @@ import {
 	graphweaverMetadata,
 	runWritableBeforeHooks,
 } from '@exogee/graphweaver';
-import { AuthenticationError, ForbiddenError, ValidationError } from 'apollo-server-errors';
+import { AuthenticationError, ForbiddenError, ValidationError } from '../../graphql-errors';
 import { logger, safeErrorLog } from '@exogee/logger';
 
 import { UserProfile } from '../../user-profile';

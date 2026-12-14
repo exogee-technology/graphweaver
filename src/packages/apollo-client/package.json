@@ -29,12 +29,12 @@
 	],
 	"peerDependencies": {
 		"@apollo/client": "^3.10.4",
-		"graphql": "^16"
+		"graphql": "^17.1.0"
 	},
 	"devDependencies": {
 		"@apollo/client": "3.14.1",
 		"esbuild": "0.28.2",
-		"graphql": "16.15.0",
+		"graphql": "17.1.0",
 		"typescript": "7.0.2"
 	},
 	"keywords": [

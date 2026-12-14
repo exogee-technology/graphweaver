@@ -2,7 +2,7 @@ import { BackendProvider, ResolverOptions, graphweaverMetadata } from '@exogee/g
 import otpGenerator from 'otp-generator';
 import ms, { StringValue } from 'ms';
 import { logger, safeErrorLog } from '@exogee/logger';
-import { AuthenticationError, ForbiddenError } from 'apollo-server-errors';
+import { AuthenticationError, ForbiddenError } from '../../graphql-errors';
 
 import { AuthenticationMethod, AuthenticationType, AuthorizationContext } from '../../types';
 import { AuthenticationBaseEntity } from '../entities';

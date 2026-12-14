@@ -39,7 +39,7 @@
 		"@mikro-orm/sql": "7.2.14",
 		"chokidar": "6.0.1",
 		"esbuild": "0.28.2",
-		"graphql": "16.15.0",
+		"graphql": "17.1.0",
 		"inquirer": "16.0.0",
 		"mikro-orm-sqlite-wasm": "workspace:*",
 		"ora-classic": "5.4.2",
