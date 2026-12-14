@@ -41,9 +41,7 @@ An example of the layout with more complex dashboard content.
 
 ## Implementation Notes
 
-- Uses a resizable sidebar with drag functionality
-- Sidebar width persists between sessions
+- Uses Mantine's `Splitter` for the resizable sidebar, so it can be resized by dragging or with the arrow keys, and double-clicking the handle resets it
 - On mobile devices, the sidebar becomes a drawer that can be toggled
 - Relies on the RequireSchema component to ensure schema is loaded
-- The resizer element allows users to adjust the sidebar width
 - Minimum width: 220px, Maximum width: 820px, Default width: 320px
