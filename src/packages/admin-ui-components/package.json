@@ -57,17 +57,18 @@
 		"graphiql": "4.1.2",
 		"graphql-deduplicator": "2.0.6",
 		"graphql-tag": "2.13.0",
+		"highlight.js": "11.12.0",
 		"jwt-decode": "4.0.0",
 		"luxon": "3.7.2",
 		"papaparse": "5.7.1",
 		"react-error-boundary": "6.1.7",
 		"react-fast-compare": "3.2.4",
 		"react-resizable-panels": "3.0.6",
-		"react-syntax-highlighter": "16.1.2",
 		"tiptap-markdown": "0.9.0",
 		"wouter": "3.13.0"
 	},
 	"peerDependencies": {
+		"@mantine/code-highlight": "^9.7.0",
 		"@mantine/core": "^9.7.0",
 		"@mantine/dates": "^9.7.0",
 		"@mantine/hooks": "^9.7.0",
@@ -79,6 +80,7 @@
 		"react-dom": "^19.2.0"
 	},
 	"devDependencies": {
+		"@mantine/code-highlight": "9.9.1",
 		"@mantine/core": "9.9.1",
 		"@mantine/dates": "9.9.1",
 		"@mantine/hooks": "9.9.1",
@@ -90,7 +92,6 @@
 		"@types/luxon": "3.7.6",
 		"@types/papaparse": "5.5.3",
 		"@types/react": "19.3.3",
-		"@types/react-syntax-highlighter": "15.5.13",
 		"dayjs": "1.11.23",
 		"esbuild": "0.28.2",
 		"esbuild-plugin-copy": "2.1.1",
