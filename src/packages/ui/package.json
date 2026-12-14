@@ -20,9 +20,7 @@
 		"prettier": "prettier --write .",
 		"test:tsc": "tsc --noEmit",
 		"test:prettier": "prettier --check .",
-		"version": "npm version --no-git-tag-version",
-		"storybook": "storybook dev -p 6007",
-		"build-storybook": "storybook build"
+		"version": "npm version --no-git-tag-version"
 	},
 	"main": "lib/index.js",
 	"types": "lib/index.d.ts",
@@ -55,8 +53,6 @@
 		"@mantine/dates": "9.9.1",
 		"@mantine/hooks": "9.9.1",
 		"@mantine/notifications": "9.9.1",
-		"@storybook/addon-docs": "11.0.5",
-		"@storybook/react-vite": "11.0.5",
 		"@types/react": "19.3.3",
 		"@types/react-dom": "19.3.0",
 		"@vitejs/plugin-react": "6.3.1",
@@ -66,7 +62,6 @@
 		"postcss-simple-vars": "7.0.1",
 		"react": "19.3.1",
 		"react-dom": "19.3.1",
-		"storybook": "11.0.5",
 		"typescript": "7.0.2",
 		"vite": "8.4.2"
 	},
