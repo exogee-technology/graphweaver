@@ -1,13 +1,12 @@
 import { Space } from '@mantine/core';
 import { Button } from '@exogee/graphweaver-ui';
-import { Arrow, WelcomePage as WelcomePageLayout } from '@exogee/graphweaver-admin-ui-components';
-import { PrismLight as SyntaxHighlighter } from 'react-syntax-highlighter';
-import ts from 'react-syntax-highlighter/dist/esm/languages/prism/typescript';
-import theme from 'react-syntax-highlighter/dist/esm/styles/prism/coldark-dark';
+import {
+	Arrow,
+	CodeViewer,
+	WelcomePage as WelcomePageLayout,
+} from '@exogee/graphweaver-admin-ui-components';
 
 import styles from './styles.module.css';
-
-SyntaxHighlighter.registerLanguage('typescript', ts);
 
 export const WelcomePage = () => (
 	<WelcomePageLayout skipPath="/Submission">
@@ -23,13 +22,9 @@ export const WelcomePage = () => (
 		</p>
 		<Space h={10} />
 		<p> The underlying storage in the database is in PostgreSQL in a JSON field:</p>
-		<SyntaxHighlighter
+		<CodeViewer
 			language="typescript"
-			style={theme}
-			showLineNumbers
-			customStyle={{ background: 'hsl(264, 40%, 10%)' }}
-		>
-			{`import { BigIntType } from '@mikro-orm/core';
+			code={`import { BigIntType } from '@mikro-orm/core';
 import { Entity, PrimaryKey, Property } from '@mikro-orm/decorators/legacy';
 
 @Entity()
@@ -40,34 +35,26 @@ export class Submission {
 	@Property({ type: 'json', nullable: true })
 	image?: { filename: string; type: string };
 }`}
-		</SyntaxHighlighter>
+		/>
 		<p>
 			We need a storage provider which tells the backend what credentials we want to use, what
 			bucket to put the files in, etc:
 		</p>
 		<Space h={10} />
-		<SyntaxHighlighter
+		<CodeViewer
 			language="typescript"
-			style={theme}
-			showLineNumbers
-			customStyle={{ background: 'hsl(264, 40%, 10%)' }}
-		>
-			{`const s3 = new S3StorageProvider({
+			code={`const s3 = new S3StorageProvider({
 	bucketName: process.env.AWS_S3_BUCKET,
 	region: process.env.AWS_REGION,
 	type: StorageType.S3,
 	expiresIn: 3600,
 	endpoint: process.env.AWS_S3_ENDPOINT,
 });`}
-		</SyntaxHighlighter>
+		/>
 		<p>Then we can configure our media field:</p>
-		<SyntaxHighlighter
+		<CodeViewer
 			language="typescript"
-			style={theme}
-			showLineNumbers
-			customStyle={{ background: 'hsl(264, 40%, 10%)' }}
-		>
-			{`@Entity('Submission', {
+			code={`@Entity('Submission', {
 	provider: new MikroBackendProvider(OrmSubmission, pgConnection),
 })
 export class Submission {
@@ -77,7 +64,7 @@ export class Submission {
 	@MediaField({ storageProvider: s3 })
 	image?: Media;
 }`}
-		</SyntaxHighlighter>
+		/>
 		<p>
 			This creates a query that will generate a signed URL, and a mutation to accept the result once
 			S3 has accepted the file upload from the client. Ready to have a look?

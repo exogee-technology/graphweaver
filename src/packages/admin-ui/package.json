@@ -32,6 +32,7 @@
 		"@apollo/client": "3.14.1",
 		"@exogee/graphweaver-admin-ui-components": "workspace:*",
 		"@exogee/graphweaver-ui": "workspace:*",
+		"@mantine/code-highlight": "9.9.1",
 		"@mantine/core": "9.9.1",
 		"@mantine/dates": "9.9.1",
 		"@mantine/hooks": "9.9.1",
