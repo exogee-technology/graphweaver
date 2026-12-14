@@ -108,9 +108,11 @@ export class DataEntityFile extends BaseFile {
 		this.decoratorImports.add('Entity');
 		const imports = [
 			...(this.coreImports.size
-				? [`import { ${[...this.coreImports].sort().join(', ')} } from '@mikro-orm/core';`]
+				? [
+						`import { ${[...this.coreImports].sort((a, b) => a.localeCompare(b)).join(', ')} } from '@mikro-orm/core';`,
+					]
 				: []),
-			`import { ${[...this.decoratorImports].sort().join(', ')} } from '@mikro-orm/decorators/legacy';`,
+			`import { ${[...this.decoratorImports].sort((a, b) => a.localeCompare(b)).join(', ')} } from '@mikro-orm/decorators/legacy';`,
 		];
 		const entityImports = [...this.entityImports].filter((e) => e !== this.meta.className);
 		entityImports.sort().forEach((entity) => {
