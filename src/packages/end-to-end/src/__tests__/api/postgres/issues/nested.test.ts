@@ -538,7 +538,7 @@ describe('EXOGW-384 Nested - Create operations', () => {
 
 		assert(response.body.kind === 'single');
 		expect(response.body.singleResult.errors?.[0]?.message).toBe(
-			'Field "ChildWithClientIdCreateOrUpdateInput.id" of required type "ID!" was not provided.'
+			'Expected value of type "ChildWithClientIdCreateOrUpdateInput" to include required field "id", found: { description: "Child 1" }.'
 		);
 	});
 
@@ -556,7 +556,7 @@ describe('EXOGW-384 Nested - Create operations', () => {
 
 		assert(response.body.kind === 'single');
 		expect(response.body.singleResult.errors?.[0]?.message).toBe(
-			'Field "id" is not defined by type "RootWithBackendIdInsertInput".'
+			'Expected value of type "RootWithBackendIdInsertInput" not to include unknown field "id", found: { id: "1", description: "Root 1" }.'
 		);
 	});
 
@@ -574,7 +574,7 @@ describe('EXOGW-384 Nested - Create operations', () => {
 
 		assert(response.body.kind === 'single');
 		expect(response.body.singleResult.errors?.[0]?.message).toBe(
-			'Field "RootWithClientIdInsertInput.id" of required type "ID!" was not provided.'
+			'Expected value of type "RootWithClientIdInsertInput" to include required field "id", found: { description: "Root 1" }.'
 		);
 	});
 });
