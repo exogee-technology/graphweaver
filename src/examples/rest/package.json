@@ -27,12 +27,6 @@
 		"@exogee/graphweaver": "workspace:*",
 		"@exogee/graphweaver-rest": "workspace:*",
 		"@exogee/graphweaver-server": "workspace:*",
-		"@mikro-orm/core": "7.2.14",
-		"@mikro-orm/decorators": "7.2.14",
-		"@mikro-orm/sql": "7.2.14",
-		"@mikro-orm/mysql": "7.2.14",
-		"dotenv": "18.0.10",
-		"got-cjs": "12.5.4",
 		"graphql": "17.1.0"
 	},
 	"devDependencies": {

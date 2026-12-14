@@ -14,7 +14,6 @@
 		"import": "graphweaver import"
 	},
 	"dependencies": {
-		"@apollo/server": "6.0.0",
 		"@exogee/graphweaver": "workspace:*",
 		"@exogee/graphweaver-mikroorm": "workspace:*",
 		"@exogee/graphweaver-scalars": "workspace:*",

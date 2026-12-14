@@ -48,14 +48,12 @@
 		"@exogee/graphweaver-apollo-client": "workspace:*",
 		"@exogee/graphweaver-ui": "workspace:*",
 		"@graphiql/toolkit": "0.12.1",
-		"@tanstack/react-form": "1.33.6",
 		"@tanstack/react-table": "8.21.3",
 		"@tiptap/extension-link": "3.35.2",
 		"@tiptap/react": "3.35.2",
 		"@tiptap/starter-kit": "3.35.2",
 		"@types/react-dom": "19.3.0",
 		"clsx": "2.1.1",
-		"downshift": "9.6.0",
 		"graphiql": "4.1.2",
 		"graphql-deduplicator": "2.0.6",
 		"graphql-tag": "2.13.0",
@@ -67,8 +65,7 @@
 		"react-resizable-panels": "3.0.6",
 		"react-syntax-highlighter": "16.1.2",
 		"tiptap-markdown": "0.9.0",
-		"wouter": "3.13.0",
-		"zod": "4.6.7"
+		"wouter": "3.13.0"
 	},
 	"peerDependencies": {
 		"@mantine/core": "^9.7.0",
@@ -97,7 +94,6 @@
 		"dayjs": "1.11.23",
 		"esbuild": "0.28.2",
 		"esbuild-plugin-copy": "2.1.1",
-		"eslint-plugin-storybook": "11.0.5",
 		"formik": "2.4.9",
 		"glob": "15.0.3",
 		"graphql": "17.1.0",

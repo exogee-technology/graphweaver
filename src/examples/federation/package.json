@@ -24,17 +24,14 @@
 		"version": "npm version --no-git-tag-version"
 	},
 	"dependencies": {
-		"@apollo/server": "6.0.0",
 		"@exogee/graphweaver": "workspace:*",
 		"@exogee/graphweaver-admin-ui-components": "workspace:*",
 		"@exogee/graphweaver-server": "workspace:*",
-		"dotenv": "18.0.10",
 		"graphql": "17.1.0"
 	},
 	"devDependencies": {
 		"@types/node": "26.6.12",
 		"graphweaver": "workspace:*",
-		"tsx": "4.23.16",
 		"typescript": "7.0.2"
 	},
 	"keywords": [

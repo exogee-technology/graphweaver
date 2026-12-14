@@ -22,10 +22,8 @@
 		"version": "npm version --no-git-tag-version"
 	},
 	"dependencies": {
-		"@apollo/server": "6.0.0",
 		"@exogee/graphweaver": "workspace:*",
 		"@exogee/graphweaver-admin-ui-components": "workspace:*",
-		"@exogee/graphweaver-builder": "workspace:*",
 		"@exogee/graphweaver-mikroorm": "workspace:*",
 		"@exogee/graphweaver-scalars": "workspace:*",
 		"@exogee/graphweaver-server": "workspace:*",
@@ -36,7 +34,6 @@
 		"@mikro-orm/sql": "7.2.14",
 		"@mikro-orm/mysql": "7.2.14",
 		"@mikro-orm/postgresql": "7.2.14",
-		"class-validator": "0.15.1",
 		"graphql": "17.1.0",
 		"graphql-scalars": "1.26.0",
 		"graphweaver": "workspace:*",
