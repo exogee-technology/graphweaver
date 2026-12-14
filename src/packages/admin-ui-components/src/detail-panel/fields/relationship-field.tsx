@@ -1,8 +1,9 @@
 import { useApolloClient } from '@apollo/client';
 import { useField } from 'formik';
 
+import { ComboBox, type ComboBoxOption, type LoadOptions } from '@exogee/graphweaver-ui';
 import { useMemo, useCallback } from 'react';
-import { ComboBox, DataFetchOptions, SelectMode, SelectOption } from '../../combo-box';
+
 import { EntityField, substringFilterForFields, useSchema } from '../../utils';
 import { getRelationshipQuery } from '../../documents/detail-panel';
 import { useDataTransform } from '../use-data-transform';
@@ -10,13 +11,8 @@ import { getFieldId } from '../util';
 
 const PAGE_SIZE = 100;
 
-const mode = (field: EntityField) => {
-	if (field.relationshipType === 'ONE_TO_MANY' || field.relationshipType === 'MANY_TO_MANY') {
-		return SelectMode.MULTI;
-	}
-
-	return SelectMode.SINGLE;
-};
+const isMultiple = (field: EntityField) =>
+	field.relationshipType === 'ONE_TO_MANY' || field.relationshipType === 'MANY_TO_MANY';
 
 export const RelationshipField = ({
 	name,
@@ -47,32 +43,14 @@ export const RelationshipField = ({
 			let arrayifiedValue = value;
 			if (!Array.isArray(arrayifiedValue)) arrayifiedValue = [value];
 
-			const mappedResults = (arrayifiedValue as SelectOption[]).map((item) => ({
+			const mappedResults = (arrayifiedValue as ComboBoxOption<unknown>[]).map((item) => ({
 				// NOTE: Just the ID should be fine to create a valid link record
 				[relatedEntity.primaryKeyField]: item.value,
 			}));
 
-			return mode(field) === SelectMode.SINGLE ? mappedResults[0] : mappedResults;
+			return isMultiple(field) ? mappedResults : mappedResults[0];
 		},
 	});
-
-	const onChange = useCallback(
-		(value: SelectOption | SelectOption[]) => {
-			let result: SelectOption | SelectOption[] | null = value;
-
-			if (mode(field) === SelectMode.SINGLE) {
-				if (Array.isArray(value)) {
-					if (value.length === 0) {
-						result = null;
-					} else {
-						result = value[0];
-					}
-				}
-			}
-			void helpers.setValue(result);
-		},
-		[field, helpers]
-	);
 
 	const summaryFieldName = relatedEntity.summaryField || relatedEntity.primaryKeyField;
 	const summaryFieldMetadata = relatedEntity.fields.find((f) => f.name === summaryFieldName);
@@ -85,16 +63,16 @@ export const RelationshipField = ({
 		return [];
 	}, [summaryFieldMetadata]);
 
-	// Data fetcher for pagination, infinite scroll, and search
-	const dataFetcher = useCallback(
-		async ({ page, searchTerm }: DataFetchOptions) => {
+	// Fetches a page of related entities for infinite scroll and search
+	const loadOptions = useCallback<LoadOptions<unknown>>(
+		async ({ page, search }) => {
 			const query = getRelationshipQuery(relatedEntity);
 
 			const orderByForQuery = relatedEntity.summaryField
 				? { [relatedEntity.summaryField]: 'ASC' }
 				: { [relatedEntity.primaryKeyField]: 'ASC' };
 
-			const generatedFilter = substringFilterForFields(searchableFields, searchTerm ?? '');
+			const generatedFilter = substringFilterForFields(searchableFields, search);
 
 			const { data } = await apolloClient.query<{ result: any[] }>({
 				query,
@@ -111,7 +89,7 @@ export const RelationshipField = ({
 			return data.result.map((item: any) => {
 				const labelField = summaryFieldName;
 				return {
-					label: labelField ? item[labelField] : 'notfound',
+					label: labelField ? String(item[labelField]) : 'notfound',
 					value: item[relatedEntity.primaryKeyField],
 				};
 			});
@@ -119,16 +97,16 @@ export const RelationshipField = ({
 		[relatedEntity, apolloClient, summaryFieldName, searchableFields]
 	);
 
-	// Normalize the value to ensure it has proper SelectOption structure
-	const normalizedValue = useMemo(() => {
+	// Normalize the value to ensure it has proper option structure
+	const normalizedValue = useMemo((): ComboBoxOption<unknown>[] => {
 		if (!value) return [];
 
 		const arrayifiedValue = Array.isArray(value) ? value : [value];
 
 		return arrayifiedValue.map((item) => {
-			// If item is already a SelectOption with both value and label, return as is
+			// If item is already an option with both value and label, use it
 			if (item && typeof item === 'object' && 'value' in item && 'label' in item) {
-				return item;
+				return { value: item.value, label: String(item.label) };
 			}
 
 			// If item is just a value (primary key), we can't find the label without options
@@ -137,16 +115,33 @@ export const RelationshipField = ({
 		});
 	}, [value]);
 
+	const searchable = searchableFields.length > 0;
+
+	if (isMultiple(field)) {
+		return (
+			<ComboBox
+				key={name}
+				multiple
+				value={normalizedValue}
+				onChange={(selected) => void helpers.setValue(selected)}
+				autoFocus={autoFocus}
+				searchable={searchable}
+				id={fieldId}
+				loadOptions={loadOptions}
+			/>
+		);
+	}
+
 	return (
 		<ComboBox
 			key={name}
-			value={normalizedValue}
-			onChange={onChange}
-			mode={mode(field)}
+			value={normalizedValue[0] ?? null}
+			onChange={(selected) => void helpers.setValue(selected)}
+			clearable
 			autoFocus={autoFocus}
-			allowFreeTyping={!!summaryFieldMetadata?.filter?.options?.substringMatch}
-			fieldId={fieldId}
-			dataFetcher={dataFetcher}
+			searchable={searchable}
+			id={fieldId}
+			loadOptions={loadOptions}
 		/>
 	);
 };

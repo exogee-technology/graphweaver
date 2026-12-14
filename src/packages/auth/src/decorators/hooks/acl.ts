@@ -17,6 +17,7 @@ import {
 	assertUserCanPerformRequestedAction,
 	assertUserHasAccessToField,
 	checkAuthorization,
+	checkEntityPermission,
 	getACL,
 	getAccessFilter,
 	isPopulatedFilter,
@@ -462,7 +463,36 @@ export const beforeCreateOrUpdate = (
 		const accessFilter = await getAccessFilter(acl, accessType);
 		// Check if the filter has values and then assert we are in a transaction
 		// You can only use a filter in this way when you are in a transaction
-		if (isPopulatedFilter(accessFilter)) assertTransactional(params.transactional);
+		if (isPopulatedFilter(accessFilter)) {
+			assertTransactional(params.transactional);
+
+			// The after hook checks each row as it is once written. An update must also be checked
+			// against each row as it is now, or a user could take over a row they can't update by
+			// writing it into their own filter, such as by setting its owner to themselves.
+			if (accessType === AccessType.Update) {
+				const entityMetadata = graphweaverMetadata.getEntityByName(gqlEntityTypeName);
+				if (!entityMetadata) {
+					throw new Error(`Could not locate entity '${gqlEntityTypeName}' by name.`);
+				}
+				const primaryKeyField = graphweaverMetadata.primaryKeyFieldForEntity(
+					entityMetadata
+				) as keyof G;
+
+				const ids = (params.args.items ?? [])
+					.map((item) => item?.[primaryKeyField])
+					.filter((id) => id !== undefined && id !== null);
+				await Promise.all(
+					ids.map((id) =>
+						checkEntityPermission(
+							gqlEntityTypeName,
+							id as string | number,
+							AccessType.Update,
+							params.transactional
+						)
+					)
+				);
+			}
+		}
 
 		return params;
 	};
@@ -499,6 +529,67 @@ export const afterCreateOrUpdate = (
 	};
 };
 
+/**
+ * A filter on a related entity must only match the related rows the user can read. Otherwise the
+ * filter can be used to learn about rows the user can't see: filtering tasks by
+ * `user: { email_like: "a%" }` would reveal the email addresses of users that User's row filter
+ * hides. This adds the related entity's read filter beside every part of the filter that is on a
+ * related entity, at any depth.
+ *
+ * The filter is changed in place, because Graphweaver finds the part of the filter it added for a
+ * relationship by identity after the hooks have run.
+ */
+const applyRelatedEntityReadFilters = async (
+	entityMetadata: EntityMetadata<any, any>,
+	filter: unknown,
+	readFilters = new Map<string, Promise<Filter<unknown>>>()
+): Promise<void> => {
+	if (!filter || typeof filter !== 'object') return;
+
+	const node = filter as Record<string, unknown>;
+	await Promise.all(
+		Object.entries(node).map(async ([key, value]) => {
+			if ((key === '_and' || key === '_or') && Array.isArray(value)) {
+				await Promise.all(
+					value.map((item) => applyRelatedEntityReadFilters(entityMetadata, item, readFilters))
+				);
+				return;
+			}
+
+			if (key === '_not') {
+				await applyRelatedEntityReadFilters(entityMetadata, value, readFilters);
+				return;
+			}
+
+			const field = entityMetadata.fields[key];
+			const relatedEntity = field && graphweaverMetadata.metadataForType(field.getType());
+			if (
+				!isEntityMetadata(relatedEntity) ||
+				value === null ||
+				typeof value !== 'object' ||
+				Array.isArray(value)
+			) {
+				return;
+			}
+
+			// Evaluate each entity's read filter once per request, however often the filter mentions it.
+			if (!readFilters.has(relatedEntity.name)) {
+				readFilters.set(
+					relatedEntity.name,
+					getAccessFilter(getACL(relatedEntity.name), AccessType.Read)
+				);
+			}
+
+			const [, readFilter] = await Promise.all([
+				applyRelatedEntityReadFilters(relatedEntity, value, readFilters),
+				readFilters.get(relatedEntity.name)!,
+			]);
+
+			if (isPopulatedFilter(readFilter)) node[key] = { _and: [value, readFilter] };
+		})
+	);
+};
+
 export const beforeRead = (gqlEntityTypeName: string) => {
 	return async <G>(params: ReadHookParams<G, AuthorizationContext>) => {
 		// Check permissions for this entity based on the currently logged in user
@@ -511,8 +602,15 @@ export const beforeRead = (gqlEntityTypeName: string) => {
 		);
 		// Fetch the ACL for this entity
 		const acl = getACL(gqlEntityTypeName);
-		// Combine the access filter with the original filter
-		const accessFilter = await getAccessFilter(acl, AccessType.Read);
+		// Combine the access filter with the original filter, limiting any filter on a related
+		// entity to the related rows the user can read
+		const [accessFilter] = await Promise.all([
+			getAccessFilter(acl, AccessType.Read),
+			applyRelatedEntityReadFilters(
+				graphweaverMetadata.getEntityByName(gqlEntityTypeName)!,
+				params.args?.filter
+			),
+		]);
 		const consolidatedFilter = andFilters(params.args?.filter, accessFilter);
 
 		return {
@@ -537,8 +635,15 @@ export const beforeDelete = (gqlEntityTypeName: string) => {
 		);
 		// 2. Fetch the ACL for this entity
 		const acl = getACL(gqlEntityTypeName);
-		// 3. Combine the access filter with the original filter
-		const accessFilter = await getAccessFilter(acl, AccessType.Delete);
+		// 3. Combine the access filter with the original filter, limiting any filter on a related
+		// entity to the related rows the user can read
+		const [accessFilter] = await Promise.all([
+			getAccessFilter(acl, AccessType.Delete),
+			applyRelatedEntityReadFilters(
+				graphweaverMetadata.getEntityByName(gqlEntityTypeName)!,
+				params.args.filter
+			),
+		]);
 		const consolidatedFilter = andFilters(params.args.filter, accessFilter);
 
 		return {

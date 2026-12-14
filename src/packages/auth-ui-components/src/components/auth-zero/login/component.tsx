@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Button } from '@exogee/graphweaver-admin-ui-components';
+import { Button } from '@exogee/graphweaver-ui';
 import { useLocation, useSearchParams } from 'wouter';
 import { getAuth0Client } from '../client';
 import { RedirectLoginOptions } from '@auth0/auth0-spa-js';
@@ -72,7 +72,7 @@ export const Auth0 = () => {
 	return (
 		<div>
 			{error && <div>{error}</div>}
-			<Button onClick={requestLogin}>Login</Button>
+			<Button onClick={() => void requestLogin()}>Login</Button>
 		</div>
 	);
 };

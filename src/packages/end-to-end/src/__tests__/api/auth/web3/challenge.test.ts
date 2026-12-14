@@ -27,6 +27,14 @@ const mnemonic_instance = ethers.Wallet.fromMnemonic(phrase);
 const ethers_provider = new ethers.providers.JsonRpcProvider();
 const ethers_signer = new ethers.Wallet(mnemonic_instance.privateKey, ethers_provider);
 
+// Signs the way the admin UI does by default
+const signWeb3Token = (opts: { domain?: string; expires_in?: string } = {}) =>
+	Web3Token.sign((body: any) => ethers_signer.signMessage(body), {
+		domain: 'graphweaver.com',
+		expires_in: '5m',
+		...opts,
+	});
+
 class WalletAddressBackendProvider extends BaseDataProvider<
 	AuthenticationBaseEntity<WalletAddress>
 > {
@@ -209,9 +217,7 @@ describe('web3 challenge', () => {
 		const token = loginResponse.body.singleResult.data?.loginPassword?.authToken;
 		assert(token);
 
-		const web3Token = await Web3Token.sign((body: any) => ethers_signer.signMessage(body), {
-			expires_in: '1d',
-		});
+		const web3Token = await signWeb3Token();
 
 		mock.method(web3 as any, 'multiFactorAuthentication', () => undefined);
 
@@ -258,9 +264,7 @@ describe('web3 challenge', () => {
 		const token = loginResponse.body.singleResult.data?.loginPassword?.authToken;
 		assert(token);
 
-		const web3Token = await Web3Token.sign((body: any) => ethers_signer.signMessage(body), {
-			expires_in: '1d',
-		});
+		const web3Token = await signWeb3Token();
 
 		const response = await graphweaver.executeOperation<{
 			result: { authToken: string };
@@ -286,4 +290,43 @@ describe('web3 challenge', () => {
 		expect(payload.acr?.values?.wb3).toBeGreaterThan(Math.floor(Date.now() / 1000));
 		expect(payload.amr).toContain('wb3');
 	});
+
+	for (const [description, opts] of [
+		['signed for another domain', { domain: 'another-dapp.example' }],
+		['that lives longer than allowed', { expires_in: '1d' }],
+	] as const) {
+		it(`should not step up the token with a web3 token ${description}`, async () => {
+			const loginResponse = await graphweaver.executeOperation<{
+				loginPassword: { authToken: string };
+			}>({
+				query: gql`
+					mutation {
+						loginPassword(username: "test", password: "test123") {
+							authToken
+						}
+					}
+				`,
+			});
+			assert(loginResponse.body.kind === 'single');
+			const token = loginResponse.body.singleResult.data?.loginPassword?.authToken;
+			assert(token);
+
+			const response = await graphweaver.executeOperation<{
+				result: { authToken: string };
+			}>({
+				http: { headers: new Headers({ authorization: token }) } as any,
+				query: gql`
+					mutation verifyWeb3Challenge($token: String!) {
+						result: verifyWeb3Challenge(token: $token) {
+							authToken
+						}
+					}
+				`,
+				variables: { token: await signWeb3Token(opts) },
+			});
+
+			assert(response.body.kind === 'single');
+			expect(response.body.singleResult.errors?.[0]?.message).toBe('Web3 authentication failed.');
+		});
+	}
 });

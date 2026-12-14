@@ -36,25 +36,25 @@
 	},
 	"devDependencies": {
 		"@bessonovs/set-project-references": "0.0.12",
-		"@types/node": "26.6.2",
-		"concurrently": "10.0.5",
-		"oxlint": "1.78.0",
-		"oxlint-tsgolint": "7.0.2002",
-		"prettier": "3.9.6",
-		"turbo": "2.10.9",
+		"@types/node": "26.6.12",
+		"concurrently": "10.1.0",
+		"oxlint": "1.97.0",
+		"oxlint-tsgolint": "7.0.2009",
+		"prettier": "3.10.2",
+		"turbo": "2.11.14",
 		"typescript": "7.0.2"
 	},
 	"pnpm": {
 		"overrides": {
-			"d3-color": "3.1.0",
-			"@babel/traverse": "7.23.2",
-			"@mikro-orm/core": "6.6.2",
-			"@mikro-orm/knex": "6.6.2",
-			"@mikro-orm/mssql": "6.6.2",
-			"@mikro-orm/postgresql": "6.6.2",
-			"@mikro-orm/mysql": "6.6.2",
-			"@mikro-orm/sqlite": "6.6.2",
-			"graphql": "16.12.0"
+			"d3-color": "3.1.1",
+			"@babel/traverse": "7.29.18",
+			"@mikro-orm/core": "6.6.20",
+			"@mikro-orm/knex": "6.6.20",
+			"@mikro-orm/mssql": "6.6.20",
+			"@mikro-orm/postgresql": "6.6.20",
+			"@mikro-orm/mysql": "6.6.20",
+			"@mikro-orm/sqlite": "6.6.20",
+			"graphql": "16.15.0"
 		},
 		"peerDependencyRules": {
 			"ignoreMissing": [

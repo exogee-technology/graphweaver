@@ -1,40 +1,72 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { config } from '../../../../config';
 
 const invoiceAdminUrl = `${config.adminUiUrl}/Invoice`;
 
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/** Navigates the open calendar from the current month back to the given month in the 2000s. */
+const goToMonth = async (page: Page, year: number, monthIndex: number) => {
+	await page.getByRole('button', { name: 'Change month' }).click();
+	await page.getByRole('button', { name: 'Change year' }).click();
+	// From the current decade (2020s), back to the 2000s.
+	await page.getByRole('button', { name: 'Previous decade' }).click();
+	await page.getByRole('button', { name: 'Previous decade' }).click();
+	await page.getByRole('button', { name: String(year), exact: true }).click();
+	await page.getByRole('button', { name: MONTHS[monthIndex], exact: true }).click();
+};
+
+const day = (page: Page, label: string) => page.getByRole('button', { name: label, exact: true });
+
+const typeTime = async (page: Page, prefix: 'From' | 'To', [hours, minutes, seconds]: string[]) => {
+	for (const [unit, value] of [
+		['hours', hours],
+		['minutes', minutes],
+		['seconds', seconds],
+	]) {
+		const input = page.getByLabel(`${prefix} ${unit}`);
+		await input.click();
+		await input.pressSequentially(value);
+	}
+};
+
+// The picker's input is a button; once a value is set the field also has a clear button after it.
+const invoiceDateFilter = (page: Page) =>
+	page.getByTestId('invoiceDate-filter').getByRole('button').first();
+
 [
 	{
-		locale: 'en-US',
 		timezoneId: 'America/New_York',
+		from: { year: 2009, month: 9, label: '1 October 2009' },
+		to: { label: '1 November 2009', nextMonth: true },
 		expectedCount: 7,
-		expectedFrom: 'Thursday, October 1st, 2009',
 	},
 	{
-		locale: 'en-AU',
 		timezoneId: 'Australia/Sydney',
+		from: { year: 2009, month: 0, label: '10 January 2009' },
+		to: { label: '11 January 2009', nextMonth: false },
 		expectedCount: 1,
-		expectedFrom: 'Saturday, January 10th, 2009',
 	},
-].forEach(({ locale, timezoneId, expectedCount, expectedFrom }) => {
+].forEach(({ timezoneId, from, to, expectedCount }) => {
 	// The describe block stops test.use from affecting the rest of the tests in the file
-	test.describe(`Date picker tests: ${locale}`, () => {
-		test.use({ locale, timezoneId });
-		test(`Local (${locale}) dates interpreted in correct format`, async ({ page }) => {
+	test.describe(`Date picker tests: ${timezoneId}`, () => {
+		test.use({ timezoneId });
+		test(`Filters by a date range picked in the calendar (${timezoneId})`, async ({ page }) => {
 			await page.goto(invoiceAdminUrl);
 
-			await page.getByPlaceholder('invoiceDate').click();
-			await page.getByPlaceholder('invoiceDate').fill('10/01/2009 to 11/01/2009');
-			await page.getByRole('button', { name: 'Done' }).click();
-			await page.getByPlaceholder('invoiceId').click();
+			await invoiceDateFilter(page).click();
+			await goToMonth(page, from.year, from.month);
+			await day(page, from.label).click();
+			if (to.nextMonth) await page.getByRole('button', { name: 'Next month' }).click();
+			await day(page, to.label).click();
+			await page.keyboard.press('Escape');
 
 			// Account for header and footer row
-			const totalRows = expectedCount + 2;
-			await expect(page.getByRole('table').getByRole('row')).toHaveCount(totalRows);
+			await expect(page.getByRole('table').getByRole('row')).toHaveCount(expectedCount + 2);
 
-			// Open the modal
-			await page.getByPlaceholder('invoiceDate').click();
-			await expect(page.getByRole('button', { name: `${expectedFrom}, selected` })).toBeVisible();
+			// Reopening shows the chosen range.
+			await invoiceDateFilter(page).click();
+			await expect(day(page, to.label)).toHaveAttribute('data-selected', 'true');
 		});
 	});
 });
@@ -43,45 +75,46 @@ test.describe('Date picker with time', () => {
 	// The date range in this test covers the switch between AEST and AEDT,
 	// which was causing a bug in development
 	test.use({ timezoneId: 'Australia/Sydney', locale: 'en-AU' });
-	test('Values in time inputs get preserved', async ({ page }) => {
+	test('Times chosen in the picker are applied and kept', async ({ page }) => {
 		await page.goto(invoiceAdminUrl);
 
-		await page.getByPlaceholder('invoiceDate').click();
-		await page.getByPlaceholder('invoiceDate').fill('04/04/2025 to 05/04/2025');
+		await invoiceDateFilter(page).click();
+		await page.getByRole('button', { name: 'Change month' }).click();
+		await page.getByRole('button', { name: 'Change year' }).click();
+		await page.getByRole('button', { name: '2025', exact: true }).click();
+		await page.getByRole('button', { name: 'Apr', exact: true }).click();
+		await day(page, '4 April 2025').click();
+		await day(page, '6 April 2025').click();
 
-		await page.getByLabel('From').fill('08:30:00');
-		await page.getByLabel('To', { exact: true }).fill('22:20:00');
+		await typeTime(page, 'From', ['10', '30', '00']);
+		await typeTime(page, 'To', ['22', '20', '00']);
+		await page.keyboard.press('Escape');
 
-		await page.getByPlaceholder('invoiceDate').fill('04/04/2025 to 06/04/2025');
+		await expect(invoiceDateFilter(page)).toHaveText('04/04/2025 10:30:00 – 06/04/2025 22:20:00');
 
-		await expect(page.getByLabel('From')).toHaveValue('08:30:00');
-		await expect(page.getByLabel('To', { exact: true })).toHaveValue('22:20:00');
+		// Reopening shows the same times.
+		await invoiceDateFilter(page).click();
+		await expect(page.getByLabel('From hours')).toHaveValue('10');
+		await expect(page.getByLabel('From minutes')).toHaveValue('30');
+		await expect(page.getByLabel('To hours')).toHaveValue('22');
+		await expect(page.getByLabel('To minutes')).toHaveValue('20');
 	});
 });
 
-test('Filter with ISO Date strings (YYYY-MM-DD)', async ({ page }) => {
+test('Clearing the date filter shows every row again', async ({ page }) => {
 	await page.goto(invoiceAdminUrl);
+	// A full first page: 50 rows plus the header and footer.
+	const allRows = 52;
+	await expect(page.getByRole('table').getByRole('row')).toHaveCount(allRows);
 
-	await page.getByPlaceholder('invoiceDate').click();
-	await page.getByPlaceholder('invoiceDate').fill('2009-01-10 to 2009-01-11');
-	await page.getByRole('button', { name: 'Done' }).click();
+	await invoiceDateFilter(page).click();
+	await goToMonth(page, 2009, 0);
+	await day(page, '10 January 2009').click();
+	await day(page, '11 January 2009').click();
+	await page.keyboard.press('Escape');
+	await expect(page.getByRole('table').getByRole('row')).not.toHaveCount(allRows);
 
-	// The format should stay in YYYY-MM-DD
-	await expect(page.getByPlaceholder('invoiceDate')).toHaveValue('2009-01-10 to 2009-01-11');
-
-	await page.getByPlaceholder('invoiceDate').click();
-	await expect(
-		page.getByRole('button', { name: 'Saturday, January 10th, 2009, selected' })
-	).toBeVisible();
-});
-
-test('Ignore bad dates', async ({ page }) => {
-	await page.goto(invoiceAdminUrl);
-
-	await page.getByPlaceholder('invoiceDate').click();
-	await page.getByPlaceholder('invoiceDate').fill('13/13/2013 to 42/42/2042');
-	await page.getByRole('button', { name: 'Done' }).click();
-
-	// Invalid input should be cleared
-	await expect(page.getByPlaceholder('invoiceDate')).toBeEmpty();
+	await page.getByRole('button', { name: 'Clear Filters' }).click();
+	await expect(invoiceDateFilter(page)).toHaveText('invoiceDate');
+	await expect(page.getByRole('table').getByRole('row')).toHaveCount(allRows);
 });

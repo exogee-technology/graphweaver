@@ -1,6 +1,6 @@
 {
 	"name": "@exogee/logger",
-	"version": "2.24.1",
+	"version": "3.0.0",
 	"description": "Common logging output for Exogee projects",
 	"license": "Apache-2.0",
 	"repository": {
@@ -24,12 +24,12 @@
 		"version": "npm version --no-git-tag-version"
 	},
 	"dependencies": {
-		"pino": "10.3.1"
+		"pino": "10.4.0"
 	},
 	"devDependencies": {
-		"@types/node": "26.6.2",
-		"esbuild": "0.28.1",
-		"glob": "13.0.6",
+		"@types/node": "26.6.12",
+		"esbuild": "0.28.2",
+		"glob": "15.0.3",
 		"typescript": "7.0.2"
 	},
 	"keywords": [

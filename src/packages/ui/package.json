@@ -1,0 +1,80 @@
+{
+	"name": "@exogee/graphweaver-ui",
+	"version": "3.0.0",
+	"description": "Standalone React components for Graphweaver, built on Mantine. Usable inside or outside the Graphweaver admin UI.",
+	"license": "Apache-2.0",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/exogee-technology/graphweaver.git"
+	},
+	"sideEffects": [
+		"*.css"
+	],
+	"type": "module",
+	"scripts": {
+		"build": "npm run build:js && npm run build:types",
+		"build:js": "vite build",
+		"build:types": "tsc --emitDeclarationOnly",
+		"package:pack": "pnpm pack",
+		"build:watch": "vite build --watch",
+		"prettier": "prettier --write .",
+		"test:tsc": "tsc --noEmit",
+		"test:prettier": "prettier --check .",
+		"version": "npm version --no-git-tag-version",
+		"storybook": "storybook dev -p 6007",
+		"build-storybook": "storybook build"
+	},
+	"main": "lib/index.js",
+	"types": "lib/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./lib/index.d.ts",
+			"default": "./lib/index.js"
+		},
+		"./styles.css": "./lib/styles.css"
+	},
+	"source": "src/index.ts",
+	"files": [
+		"lib"
+	],
+	"dependencies": {
+		"@tanstack/react-table": "8.21.3",
+		"clsx": "2.1.1"
+	},
+	"peerDependencies": {
+		"@mantine/core": "^9.7.0",
+		"@mantine/dates": "^9.7.0",
+		"@mantine/hooks": "^9.7.0",
+		"@mantine/notifications": "^9.7.0",
+		"dayjs": "^1.11.0",
+		"react": "^19.2.0",
+		"react-dom": "^19.2.0"
+	},
+	"devDependencies": {
+		"@mantine/core": "9.9.1",
+		"@mantine/dates": "9.9.1",
+		"@mantine/hooks": "9.9.1",
+		"@mantine/notifications": "9.9.1",
+		"@storybook/addon-docs": "11.0.5",
+		"@storybook/react-vite": "11.0.5",
+		"@types/react": "19.3.3",
+		"@types/react-dom": "19.3.0",
+		"@vitejs/plugin-react": "6.3.1",
+		"dayjs": "1.11.23",
+		"postcss": "8.5.35",
+		"postcss-preset-mantine": "1.18.0",
+		"postcss-simple-vars": "7.0.1",
+		"react": "19.3.1",
+		"react-dom": "19.3.1",
+		"storybook": "11.0.5",
+		"typescript": "7.0.2",
+		"vite": "8.4.2"
+	},
+	"keywords": [
+		"graphql",
+		"graphweaver",
+		"react",
+		"mantine",
+		"components"
+	]
+}

@@ -21,5 +21,5 @@
 		"types": ["*"]
 	},
 	"include": ["./src", "./@types"],
-	"references": [{ "path": "../admin-ui-components" }]
+	"references": [{ "path": "../admin-ui-components" }, { "path": "../ui" }]
 }

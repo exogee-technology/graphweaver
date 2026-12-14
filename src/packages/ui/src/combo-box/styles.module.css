@@ -1,0 +1,9 @@
+@layer graphweaver {
+	/* Relationship options can be long (e.g. full names or titles); keep each to one line. */
+	.optionLabel {
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+}

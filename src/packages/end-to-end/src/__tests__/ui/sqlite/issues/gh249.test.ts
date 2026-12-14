@@ -9,6 +9,7 @@ test('Navigate to entity then click through to related entity from one of the re
 	expect(page.url()).toBe(`${config.adminUiUrl}/Artist`);
 	await page.getByRole('link', { name: 'Facelift' }).click();
 	expect(page.url()).toBe(`${config.adminUiUrl}/Album/7`);
-	await expect(page.locator('form')).toContainText('12 Selected');
-	await expect(page.getByText('Selected')).toBeVisible();
+	await expect(
+		page.getByTestId('detail-panel-field-tracks').locator('.mantine-Pill-label')
+	).toHaveCount(12);
 });

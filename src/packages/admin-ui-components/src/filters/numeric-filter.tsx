@@ -1,5 +1,6 @@
+import { NumberInput } from '@mantine/core';
+
 import { Filter } from '../';
-import { Input } from '../input';
 
 export interface NumericFilterProps {
 	fieldName: string;
@@ -8,20 +9,15 @@ export interface NumericFilterProps {
 	filter?: Filter;
 }
 
-export const NumericFilter = ({ fieldName, onChange, filter }: NumericFilterProps) => {
-	const handleOnChange = (fieldName: string, newValue?: string) => {
-		onChange?.(fieldName, newValue ? { [fieldName]: Number(newValue) } : {});
-	};
-
-	return (
-		<Input
-			key={fieldName}
-			inputMode="numeric"
-			fieldName={fieldName}
-			value={String(filter?.[fieldName] ?? '')}
-			placeholder={fieldName}
-			onChange={handleOnChange}
-			data-testid={`${fieldName}-filter`}
-		/>
-	);
-};
+export const NumericFilter = ({ fieldName, onChange, filter }: NumericFilterProps) => (
+	<NumberInput
+		key={fieldName}
+		hideControls
+		placeholder={fieldName}
+		value={(filter?.[fieldName] as number | undefined) ?? ''}
+		onChange={(newValue) =>
+			onChange?.(fieldName, newValue === '' ? {} : { [fieldName]: Number(newValue) })
+		}
+		data-testid={`${fieldName}-filter`}
+	/>
+);

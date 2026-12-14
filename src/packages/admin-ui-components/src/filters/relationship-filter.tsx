@@ -1,5 +1,5 @@
 import { useApolloClient } from '@apollo/client';
-import { ComboBox, DataFetchOptions, SelectMode, SelectOption } from '../combo-box';
+import { ComboBox, type ComboBoxOption, type LoadOptions } from '@exogee/graphweaver-ui';
 import { Filter, substringFilterForFields, useSchema } from '../utils';
 import { fragmentForDisplayValueOfEntity, getRelationshipQuery } from '../documents/filters';
 import { useCallback } from 'react';
@@ -85,7 +85,7 @@ export const RelationshipFilter = ({
 	});
 
 	const handleOnChange = useCallback(
-		(options?: SelectOption[]) => {
+		(options?: ComboBoxOption<unknown>[]) => {
 			if (!relatedEntity) {
 				console.warn(
 					`Related entity not found for field '${fieldName}' in entity '${entity}', ignoring change.`
@@ -108,8 +108,8 @@ export const RelationshipFilter = ({
 		[fieldName, onChange, relatedEntity?.primaryKeyField]
 	);
 
-	const dataFetcher = useCallback(
-		async ({ page, searchTerm }: DataFetchOptions) => {
+	const loadOptions = useCallback<LoadOptions<unknown>>(
+		async ({ page, search }) => {
 			const query = getRelationshipQuery(relatedEntity);
 			if (!query) {
 				console.warn(
@@ -130,11 +130,7 @@ export const RelationshipFilter = ({
 			const { data } = await apolloClient.query<{ result: any[] }>({
 				query,
 				variables: {
-					filter: substringFilterForFields(
-						relatedSearchableFields,
-						searchTerm ?? '',
-						dropdownItemsFilter
-					),
+					filter: substringFilterForFields(relatedSearchableFields, search, dropdownItemsFilter),
 					pagination: {
 						orderBy: orderByForQuery,
 						limit: PAGE_SIZE,
@@ -146,7 +142,7 @@ export const RelationshipFilter = ({
 			return data.result.map((item: any) => {
 				const label = relatedEntity.summaryField ?? relatedEntity.primaryKeyField;
 				return {
-					label: label ? item[label] : 'notfound',
+					label: label ? String(item[label]) : 'notfound',
 					value: item[relatedEntity.primaryKeyField],
 				};
 			});
@@ -156,7 +152,7 @@ export const RelationshipFilter = ({
 
 	if (!relatedEntity) return null;
 
-	const currentValue = currentFilterValue.map((value) => {
+	const currentValue = currentFilterValue.map((value): ComboBoxOption<unknown> => {
 		// Read the labels for these entities from the Apollo cache.
 		const displayValue = apolloClient.readFragment({
 			...fragmentForDisplayValueOfEntity(relatedEntity),
@@ -168,7 +164,9 @@ export const RelationshipFilter = ({
 
 		if (displayValue) {
 			return {
-				label: displayValue[relatedEntity.summaryField ?? relatedEntity.primaryKeyField] ?? value,
+				label: String(
+					displayValue[relatedEntity.summaryField ?? relatedEntity.primaryKeyField] ?? value
+				),
 				value,
 			};
 		}
@@ -180,13 +178,13 @@ export const RelationshipFilter = ({
 	return (
 		<ComboBox
 			key={fieldName}
+			multiple
 			value={currentValue}
 			placeholder={fieldName}
 			onChange={handleOnChange}
-			allowFreeTyping={!!relatedSearchableFields?.length}
-			mode={SelectMode.MULTI}
+			searchable={relatedSearchableFields.length > 0}
 			data-testid={`${fieldName}-filter`}
-			dataFetcher={dataFetcher}
+			loadOptions={loadOptions}
 		/>
 	);
 };

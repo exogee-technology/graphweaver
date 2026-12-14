@@ -9,17 +9,22 @@ import { logger } from '@exogee/logger';
 import { onRequestWrapper } from './utils';
 import { GraphweaverConfig } from '../config';
 
+type StandaloneFastifyInstance = FastifyInstance<
+	any,
+	IncomingMessage | Http2ServerRequest,
+	ServerResponse<IncomingMessage> | Http2ServerResponse
+>;
+
+// Fastify's overloads each take one kind of server's options, but fastifyOptions may be any of them.
+const createFastify = Fastify as unknown as (
+	options?: GraphweaverConfig<any>['fastifyOptions']
+) => StandaloneFastifyInstance;
+
 export type StartServerOptions = {
 	path: string;
 	port: number;
 	host?: string;
-	configureFastify?: (
-		fastify: FastifyInstance<
-			any,
-			IncomingMessage | Http2ServerRequest,
-			ServerResponse<IncomingMessage> | Http2ServerResponse
-		>
-	) => Promise<void> | void;
+	configureFastify?: (fastify: StandaloneFastifyInstance) => Promise<void> | void;
 };
 
 export const startStandaloneServer = async <TContext extends BaseContext>(
@@ -30,7 +35,7 @@ export const startStandaloneServer = async <TContext extends BaseContext>(
 ) => {
 	logger.info(`Starting standalone server on ${host ?? '::'}:${port}`);
 
-	const fastify = Fastify(fastifyOptions);
+	const fastify = createFastify(fastifyOptions);
 
 	await configureFastify?.(fastify);
 

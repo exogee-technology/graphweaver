@@ -5,7 +5,7 @@ import { config } from '../../../config';
 
 test('Ensure media is uploaded on create', async ({ page }) => {
 	await page.goto(`${config.adminUiUrl}/Submission`);
-	await page.getByRole('button', { name: 'Create New Submission' }).click();
+	await page.getByRole('link', { name: 'Create New Submission' }).click();
 	await page.waitForTimeout(1000);
 
 	const fileChooserPromise = page.waitForEvent('filechooser');

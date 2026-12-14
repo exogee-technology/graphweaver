@@ -1,6 +1,7 @@
 import { AuthenticationError, ForbiddenError } from 'apollo-server-errors';
 import { logger, safeErrorLog } from '@exogee/logger';
 import Web3Token from 'web3-token';
+import ms, { StringValue } from 'ms';
 
 import {
 	AccessType,
@@ -23,7 +24,33 @@ export type WalletAddress = {
 
 type Web3AuthProvider = BackendProvider<AuthenticationBaseEntity<WalletAddress>>;
 
-const sensitiveFields = new Set('token');
+const sensitiveFields = new Set(['token']);
+
+// These match the defaults of the admin UI, which signs tokens with
+// VITE_ADMIN_UI_AUTH_WEB3_TOKEN_DOMAIN and VITE_ADMIN_UI_AUTH_WEB3_TOKEN_EXPIRES_IN.
+const web3TokenDomain = process.env.AUTH_WEB3_TOKEN_DOMAIN || 'graphweaver.com';
+const web3TokenMaxAge = ms((process.env.AUTH_WEB3_TOKEN_MAX_AGE || '15m') as StringValue);
+
+/**
+ * Verifies a web3 token, which the wallet's owner signed with an expiry and domain of the signer's
+ * choosing. It must be for this domain, so a token signed for another site can't be used here,
+ * and live no longer than AUTH_WEB3_TOKEN_MAX_AGE, so a token that has been seen can't be used for
+ * long.
+ */
+const verifyWeb3Token = (token: string) => {
+	const { address, body } = Web3Token.verify(token, { domain: web3TokenDomain });
+
+	const issuedAt = new Date(body['issued-at']).getTime();
+	const expiresAt = new Date(body['expiration-time']).getTime();
+	if (Number.isNaN(issuedAt) || Number.isNaN(expiresAt) || issuedAt > Date.now() + 60_000) {
+		throw new Error('Web3 token has an invalid issue or expiry time.');
+	}
+	if (expiresAt - issuedAt > web3TokenMaxAge) {
+		throw new Error('Web3 token lives longer than AUTH_WEB3_TOKEN_MAX_AGE allows.');
+	}
+
+	return { address };
+};
 
 export class Web3 extends BaseAuthMethod {
 	private provider: Web3AuthProvider;
@@ -168,7 +195,7 @@ export class Web3 extends BaseAuthMethod {
 			const mfa = await this.multiFactorAuthentication();
 			if (mfa) await checkAuthentication(mfa, AccessType.Create, context.token);
 
-			const { address } = Web3Token.verify(token);
+			const { address } = verifyWeb3Token(token);
 
 			return this.saveWalletAddress(context.user.id, address);
 		} catch (e) {
@@ -192,7 +219,7 @@ export class Web3 extends BaseAuthMethod {
 			if (!context.token) throw new AuthenticationError('Challenge unsuccessful: Token missing.');
 
 			// Verify wallet address belongs to the logged in user
-			const { address } = Web3Token.verify(token);
+			const { address } = verifyWeb3Token(token);
 			const walletAddress = await this.getWalletAddress(userId, address);
 
 			// Double check the wallet address is for the current user

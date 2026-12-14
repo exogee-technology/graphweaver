@@ -1,3 +1,4 @@
+import { Box, Space } from '@mantine/core';
 import clsx from 'clsx';
 import { useEffect, useState } from 'react';
 import { Link } from 'wouter';
@@ -12,7 +13,6 @@ import { GraphweaverLogo } from '../assets';
 import { useSchema } from '../utils';
 
 import { BackendRow, DashboardRow } from './contents';
-import { Spacer } from '../spacer';
 
 import styles from './styles.module.css';
 
@@ -97,7 +97,7 @@ export const SideBar = () => {
 				)}
 			</div>
 
-			<Spacer grow={1} />
+			<Box flex={1} />
 
 			{customPages.sidebarFooter ? (
 				<customPages.sidebarFooter />
@@ -114,7 +114,7 @@ export const SideBar = () => {
 				</div>
 			)}
 
-			<Spacer height={10} />
+			<Space h={10} />
 		</div>
 	);
 };

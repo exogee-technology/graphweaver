@@ -1,0 +1,65 @@
+name: UI Standalone Tests
+
+# Proves @exogee/graphweaver-ui works in a plain React app with no Graphweaver admin context.
+# The fixture's build fails if anything pulls in Apollo, wouter, formik, graphql or virtual modules,
+# and its Playwright test exercises each component under both supported providers.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  ui-standalone-tests:
+    runs-on: ubuntu-latest
+    env:
+      CI: true
+    defaults:
+      run:
+        working-directory: src
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - uses: actions/cache@v6
+        env:
+          cache-name: cache-pnpm-modules
+        with:
+          path: ~/.pnpm-store
+          key: ${{ runner.os }}-build-${{ env.cache-name }}-${{ matrix.node-version }}-${{ hashFiles('**/package.json') }}
+          restore-keys: |
+            ${{ runner.os }}-build-${{ env.cache-name }}-${{ matrix.node-version }}-
+
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        with:
+          version: 9.15.3
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: "pnpm"
+          cache-dependency-path: src/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm i
+
+      - name: Build UI package
+        run: pnpm exec turbo run build:js build:types --filter @exogee/graphweaver-ui
+
+      - name: Install Playwright's dependencies
+        working-directory: src/packages/ui-standalone-fixture
+        run: pnpm playwright install --with-deps chromium
+
+      - name: Build and test the standalone fixture
+        working-directory: src/packages/ui-standalone-fixture
+        run: pnpm test:standalone
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ui-standalone-playwright-report
+          path: src/packages/ui-standalone-fixture/playwright-report/
+          retention-days: 30

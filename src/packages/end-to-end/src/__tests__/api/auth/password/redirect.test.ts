@@ -61,4 +61,39 @@ describe('Password Authentication - Redirect', () => {
 			)}`
 		);
 	});
+
+	// AUTH_WHITELIST_DOMAINS is "localhost" for these tests.
+	const metadataQueryWithRedirect = (redirect: string) =>
+		graphweaver.executeOperation({
+			http: { headers: new Headers({ 'X-Auth-Request-Redirect': redirect }) } as any,
+			query: gql`
+				{
+					_graphweaver {
+						entities {
+							name
+						}
+					}
+				}
+			`,
+		});
+
+	for (const redirect of [
+		'http://localhost.attacker.example/',
+		'http://attackerlocalhost/',
+		'http://localhost-attacker.example/',
+	]) {
+		test(`should refuse to redirect to ${redirect}, which only contains a whitelisted domain`, async () => {
+			await expect(metadataQueryWithRedirect(redirect)).rejects.toThrow('Unknown redirect URI');
+		});
+	}
+
+	for (const redirect of ['http://localhost:9000/somewhere', 'http://admin.localhost:9000/']) {
+		test(`should redirect to ${redirect}, which is a whitelisted domain or a subdomain of one`, async () => {
+			const response = await metadataQueryWithRedirect(redirect);
+
+			expect(response.http.headers.get('X-Auth-Redirect')).toContain(
+				`redirect_uri=${encodeURIComponent(redirect)}`
+			);
+		});
+	}
 });

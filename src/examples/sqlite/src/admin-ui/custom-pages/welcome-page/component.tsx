@@ -1,23 +1,20 @@
-import {
-	Arrow,
-	Button,
-	Spacer,
-	WelcomePage as WelcomePageLayout,
-} from '@exogee/graphweaver-admin-ui-components';
+import { Space } from '@mantine/core';
+import { Button } from '@exogee/graphweaver-ui';
+import { Arrow, WelcomePage as WelcomePageLayout } from '@exogee/graphweaver-admin-ui-components';
 import styles from './styles.module.css';
 
 export const WelcomePage = () => (
 	<WelcomePageLayout skipPath="/Album">
-		<Spacer height={30} />
+		<Space h={30} />
 		<h2 className={styles.heading}>SQLite Example</h2>
-		<Spacer height={30} />
+		<Space h={30} />
 		<p>
 			This example shows how to query an SQLite database with Graphweaver and how to use our OTEL
 			compatible tracing framework. The database here is{' '}
 			<a href="https://github.com/lerocha/chinook-database">Chinook</a> with the tracing table
 			added.
 		</p>
-		<Spacer height={10} />
+		<Space h={10} />
 		<p>
 			If you're stuck,{' '}
 			<a
@@ -29,7 +26,7 @@ export const WelcomePage = () => (
 			</a>{' '}
 			We're here to help!
 		</p>
-		<Spacer height={30} />
+		<Space h={30} />
 		<Button className={styles.button} href="/Album">
 			Get started! <Arrow className={styles.arrow} />
 		</Button>

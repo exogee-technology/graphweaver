@@ -1,10 +1,9 @@
+import { Drawer } from '@mantine/core';
 import { useEffect, useRef, useState } from 'react';
 
 import { SideBar } from '../../side-bar';
 import { RequireSchema } from '../../require-schema';
 import styles from './styles.module.css';
-import clsx from 'clsx';
-import { Modal } from '../../modal';
 import { MenuIcon } from '../../assets/menu';
 
 const SIDEBAR_MIN_WIDTH = 220;
@@ -57,15 +56,9 @@ export const DefaultLayout: React.FC<{ children: React.ReactNode }> = ({ childre
 					<div className={styles.content}>{children}</div>
 				</div>
 			</div>
-			<Modal
-				key={'sidebar-menu'}
-				isOpen={openMenu}
-				onRequestClose={handleCloseMenu}
-				shouldCloseOnEsc
-				shouldCloseOnOverlayClick
-				className={openMenu ? clsx(styles.sideMenu, styles.slideIn) : styles.sideMenu}
-				modalContent={<SideBar />}
-			/>
+			<Drawer opened={openMenu} onClose={handleCloseMenu} size={320} withCloseButton={false}>
+				<SideBar />
+			</Drawer>
 		</RequireSchema>
 	);
 };

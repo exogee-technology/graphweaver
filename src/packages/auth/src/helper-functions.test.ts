@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
+	accessFilterHasUnsetValues,
 	buildAccessControlEntryForUser,
 	buildFieldAccessControlEntryForUser,
 	getAdministratorRoleName,
@@ -265,5 +266,41 @@ describe('buildFieldAccessControlEntryForUser', () => {
 		expect(result2).toEqual({
 			[AccessType.Read]: new Set(['sensitiveData']),
 		});
+	});
+});
+
+describe('accessFilterHasUnsetValues', () => {
+	it('accepts filters whose values are all set', () => {
+		expect(accessFilterHasUnsetValues({ ownerId: 'alice' })).toBe(false);
+		expect(accessFilterHasUnsetValues({ ownerId: null })).toBe(false);
+		expect(accessFilterHasUnsetValues({ tenantId_in: ['a', 'b'] })).toBe(false);
+		expect(accessFilterHasUnsetValues({ owner: { id: 'alice' } })).toBe(false);
+		expect(accessFilterHasUnsetValues({ _or: [{ ownerId: 'alice' }, { public: true }] })).toBe(
+			false
+		);
+		expect(accessFilterHasUnsetValues({ createdAt_gt: new Date() })).toBe(false);
+		expect(accessFilterHasUnsetValues({})).toBe(false);
+	});
+
+	it('rejects undefined values at any depth', () => {
+		expect(accessFilterHasUnsetValues({ ownerId: undefined })).toBe(true);
+		expect(accessFilterHasUnsetValues({ owner: { id: undefined } })).toBe(true);
+		expect(accessFilterHasUnsetValues({ _or: [{ ownerId: undefined }, { public: true }] })).toBe(
+			true
+		);
+		expect(accessFilterHasUnsetValues({ _and: [{ tenantId: 't' }, { ownerId: undefined }] })).toBe(
+			true
+		);
+	});
+
+	it('rejects arrays that are empty once nulls are removed', () => {
+		expect(accessFilterHasUnsetValues({ tenantId_in: [] })).toBe(true);
+		expect(accessFilterHasUnsetValues({ tenantId_in: [undefined] })).toBe(true);
+		expect(accessFilterHasUnsetValues({ tenantId_in: [null] })).toBe(true);
+		expect(accessFilterHasUnsetValues({ _or: [] })).toBe(true);
+	});
+
+	it('allows an empty _and, which places no condition either way', () => {
+		expect(accessFilterHasUnsetValues({ _and: [] })).toBe(false);
 	});
 });

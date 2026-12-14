@@ -53,12 +53,17 @@ const buildRedirectUri = (
 };
 
 const isURLWhitelisted = (authRedirect: URL) => {
-	const whitelist = requireEnvironmentVariable('AUTH_WHITELIST_DOMAINS')?.split?.(' ');
+	const whitelist = requireEnvironmentVariable('AUTH_WHITELIST_DOMAINS')
+		.split(/\s+/)
+		.map((domain) => domain.toLowerCase().replace(/^\.+/, ''))
+		.filter((domain) => domain.length > 0);
 
 	const redirectDomain = authRedirect.hostname.toLowerCase();
-	// Check if the current domain matches any domain in the whitelist
-	return whitelist.some((whitelistedDomain) =>
-		redirectDomain.includes(whitelistedDomain.toLowerCase())
+	// The domain must be a whitelisted domain or a subdomain of one. Containing one isn't enough,
+	// or example.com.attacker.example would pass for example.com.
+	return whitelist.some(
+		(whitelistedDomain) =>
+			redirectDomain === whitelistedDomain || redirectDomain.endsWith(`.${whitelistedDomain}`)
 	);
 };
 
@@ -168,22 +173,22 @@ export const authApolloPlugin = <R>(
 
 				const [key, secret] = Buffer.from(apiKeyHeader, 'base64').toString('utf-8').split(':');
 
-				const apiKey = await apiKeyProvider?.findOne({
+				const storedKey = await apiKeyProvider?.findOne({
 					key,
 				});
 
-				if (!apiKey || !apiKey.secret) {
+				if (!storedKey || !storedKey.secret) {
 					apiKeyVerificationFailedMessage = 'Bad Request: API Key Authentication Failed.';
 					logger.error(
 						`API Key Authentication Failed. No API Key was received, or it had no secret.`
 					);
-				} else if (apiKey.revoked) {
+				} else if (storedKey.revoked) {
 					apiKeyVerificationFailedMessage = 'Bad Request: API Key Authentication Failed.';
-					logger.error({ apiKey }, `API Key Authentication Failed. API Key is revoked.`);
-				} else if (await verifyPassword(secret, apiKey.secret)) {
+					logger.error({ id: storedKey.id }, `API Key Authentication Failed. API Key is revoked.`);
+				} else if (await verifyPassword(secret, storedKey.secret)) {
 					contextValue.user = new UserProfile({
-						id: String(apiKey.id),
-						roles: apiKey.roles ?? [],
+						id: String(storedKey.id),
+						roles: storedKey.roles ?? [],
 						type: UserProfileType.SERVICE,
 					});
 					contextValue.token = {};
@@ -191,7 +196,7 @@ export const authApolloPlugin = <R>(
 				} else {
 					apiKeyVerificationFailedMessage = 'Bad Request: API Key Authentication Failed.';
 					logger.error(
-						{ apiKey },
+						{ id: storedKey.id },
 						`API Key Authentication Failed. Verify password call did not succeed.`
 					);
 				}

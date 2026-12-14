@@ -6,9 +6,11 @@ test('Ensure filtering by multiple items works', async ({ page }) => {
 	await page.getByRole('link', { name: 'Album' }).click();
 
 	await page.getByTestId('artist-filter').getByRole('combobox').click();
-	await page.getByTestId('combo-option-AC/DC').click();
-	await page.getByTestId('artist-filter').getByLabel('Toggle').click();
-	await page.getByTestId('combo-option-Aaron Copland & London Symphony Orchestra').click();
+	await page.getByRole('option', { name: 'AC/DC', exact: true }).click();
+	await page.getByTestId('artist-filter').getByRole('combobox').click();
+	await page
+		.getByRole('option', { name: 'Aaron Copland & London Symphony Orchestra', exact: true })
+		.click();
 
 	// Those rows should look like this:
 	await expect(page.getByTestId('table').getByRole('row').nth(1)).toContainText(

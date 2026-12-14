@@ -18,7 +18,7 @@ import type {
 	PublicKeyCredentialRequestOptionsJSON,
 	PublicKeyCredentialType,
 	RegistrationResponseJSON,
-} from '@simplewebauthn/types';
+} from '@simplewebauthn/server';
 import { logger } from '@exogee/logger';
 
 import { AuthenticationMethod, AuthenticationType, AuthorizationContext } from '../../types';
@@ -36,7 +36,9 @@ import {
 } from '@exogee/graphweaver';
 import { BaseAuthMethod } from './base-auth-method';
 
-export type { AuthenticatorTransportFuture as PasskeyAuthenticatorTransportFuture } from '@simplewebauthn/types';
+// Kept as it was in @simplewebauthn/types, which SimpleWebAuthn 14 no longer publishes.
+export type PasskeyAuthenticatorTransportFuture =
+	'ble' | 'cable' | 'hybrid' | 'internal' | 'nfc' | 'smart-card' | 'usb';
 
 export type PasskeyChallenge = {
 	challenge: string;

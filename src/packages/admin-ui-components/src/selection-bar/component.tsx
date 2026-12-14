@@ -1,8 +1,9 @@
-import styles from './styles.module.css';
-
-import { Button } from '../button';
-import { Popover } from '../popover';
+import { Group, Menu } from '@mantine/core';
+import { Button } from '@exogee/graphweaver-ui';
 import { RowSelectionState } from '@tanstack/react-table';
+
+import { ChevronDownIcon } from '../assets/16-chevron-down';
+import styles from './styles.module.css';
 
 export interface SelectionBarProps {
 	selectedRows: RowSelectionState;
@@ -15,38 +16,29 @@ export const SelectionBar = ({
 	setSelectedRows,
 	handleDelete,
 }: SelectionBarProps) => {
-	const handleDeselect = () => {
-		setSelectedRows({});
-	};
-
 	const rows = new Set(Object.keys(selectedRows));
+	if (rows.size === 0) return null;
+
 	return (
-		<>
-			{rows.size > 0 && (
-				<div className={styles.selectedRowsContainer}>
-					<span>
-						{rows.size} row{rows.size > 1 ? 's' : ''} selected
-					</span>
-					<div className={styles.buttonsContainer}>
-						<Button type="reset" onClick={handleDeselect}>
-							Deselect
-						</Button>
-						<Popover
-							items={[
-								{
-									id: 'delete-items',
-									name: `Delete selected row${rows.size === 1 ? '' : 's'}`,
-									onClick: handleDelete,
-									className: styles.deleteSelectedRows,
-								},
-							]}
-							position="top"
-						>
-							Actions
-						</Popover>
-					</div>
-				</div>
-			)}
-		</>
+		<div className={styles.selectedRowsContainer}>
+			<span>
+				{rows.size} row{rows.size > 1 ? 's' : ''} selected
+			</span>
+			<Group gap="xs">
+				<Button variant="default" onClick={() => setSelectedRows({})}>
+					Deselect
+				</Button>
+				<Menu position="top-end">
+					<Menu.Target>
+						<Button rightSection={<ChevronDownIcon />}>Actions</Button>
+					</Menu.Target>
+					<Menu.Dropdown>
+						<Menu.Item color="red" onClick={handleDelete}>
+							Delete selected row{rows.size === 1 ? '' : 's'}
+						</Menu.Item>
+					</Menu.Dropdown>
+				</Menu>
+			</Group>
+		</div>
 	);
 };

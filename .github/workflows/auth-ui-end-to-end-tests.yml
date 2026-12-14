@@ -75,7 +75,7 @@ jobs:
         timeout-minutes: 4
         run: |
           pnpm start-server &
-          sleep 5 &&
+          pnpm wait-for-server &&
           pnpm test-ui-auth &&
           killall node
 

@@ -15,6 +15,8 @@ import { handleLogOnDidResolveOperation } from './utils';
 export interface OneTimePasswordData {
 	code: string;
 	redeemedAt?: Date | 'null';
+	// How many wrong codes have been tried while this code was outstanding
+	failedAttempts?: number;
 }
 
 export interface OneTimePasswordEntity {
@@ -37,6 +39,8 @@ const config = {
 		period: process.env.AUTH_OTP_RATE_PERIOD || '1d',
 	},
 	ttl: process.env.AUTH_OTP_TTL || '1m',
+	// Wrong codes tried before the user's outstanding codes stop working and they need a new one
+	maxFailedAttempts: Number.parseInt(process.env.AUTH_OTP_MAX_FAILED_ATTEMPTS ?? '5'),
 };
 
 const createCode = () =>
@@ -149,6 +153,33 @@ export class OneTimePassword extends BaseAuthMethod {
 	}
 
 	/**
+	 * Count a wrong code against each of the user's outstanding codes, and mark the codes as used
+	 * once too many wrong codes have been tried, so that codes can't be guessed.
+	 * @param userId user ID the wrong code was tried for
+	 */
+	async recordFailedAttempt(userId: string): Promise<void> {
+		try {
+			const ttl = new Date(new Date().getTime() - ms(config.ttl as StringValue));
+			const outstanding = (await this.getOTPs(userId, ttl)).filter(
+				(otp) => otp.id && (otp.data.redeemedAt == null || otp.data.redeemedAt === 'null')
+			);
+
+			for (const otp of outstanding) {
+				const failedAttempts = (otp.data.failedAttempts ?? 0) + 1;
+				await this.provider.updateOne(otp.id!, {
+					data: {
+						...otp.data,
+						failedAttempts,
+						...(failedAttempts >= config.maxFailedAttempts ? { redeemedAt: new Date() } : {}),
+					},
+				});
+			}
+		} catch (e) {
+			safeErrorLog(logger, e, 'Could not record a failed OTP attempt');
+		}
+	}
+
+	/**
 	 * Generate and send an OTP to the user
 	 * @param ctx the context to use for the OTP generation
 	 * @returns a boolean to indicate that the code has been sent
@@ -197,7 +228,13 @@ export class OneTimePassword extends BaseAuthMethod {
 			const userId = context.user?.id;
 			if (!userId) throw new AuthenticationError('Challenge unsuccessful: User ID missing.');
 
-			const otp = await this.getOTP(userId, code);
+			let otp: OneTimePasswordEntity;
+			try {
+				otp = await this.getOTP(userId, code);
+			} catch (e) {
+				await this.recordFailedAttempt(userId);
+				throw e;
+			}
 			// Check that the otp is still valid
 			const ttl = new Date(new Date().getTime() - ms(config.ttl as StringValue));
 			if (otp.createdAt < ttl)

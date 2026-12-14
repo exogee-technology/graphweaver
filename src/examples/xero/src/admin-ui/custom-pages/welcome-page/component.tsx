@@ -1,21 +1,18 @@
-import {
-	Arrow,
-	Button,
-	Spacer,
-	WelcomePage as WelcomePageLayout,
-} from '@exogee/graphweaver-admin-ui-components';
+import { Space } from '@mantine/core';
+import { Button } from '@exogee/graphweaver-ui';
+import { Arrow, WelcomePage as WelcomePageLayout } from '@exogee/graphweaver-admin-ui-components';
 import styles from './styles.module.css';
 
 export const WelcomePage = () => (
 	<WelcomePageLayout skipPath="/Account">
-		<Spacer height={30} />
+		<Space h={30} />
 		<h2 className={styles.heading}>Xero Example</h2>
-		<Spacer height={30} />
+		<Space h={30} />
 		<p>
 			This example shows how to authenticate with Xero and query the Xero API with Graphweaver. It
 			also adds some custom dashboards which plot the data using Nivo.
 		</p>
-		<Spacer height={10} />
+		<Space h={10} />
 		<p>
 			If you're stuck,{' '}
 			<a
@@ -27,7 +24,7 @@ export const WelcomePage = () => (
 			</a>{' '}
 			We're here to help!
 		</p>
-		<Spacer height={30} />
+		<Space h={30} />
 		<Button className={styles.button} href="/Account">
 			Get started! <Arrow className={styles.arrow} />
 		</Button>

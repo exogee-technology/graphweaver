@@ -1,3 +1,4 @@
+import { Space } from '@mantine/core';
 import { useState } from 'react';
 
 import { SpanTree } from '../utils';
@@ -5,7 +6,6 @@ import { UnixNanoTimestamp } from '../utils';
 import { ChevronDownIcon } from '../assets';
 
 import styles from './styles.module.css';
-import { Spacer } from '../spacer';
 import clsx from 'clsx';
 
 export const SpanView = ({
@@ -55,7 +55,7 @@ export const SpanView = ({
 						</span>
 					</p>
 				</div>
-				<Spacer height={8} />
+				<Space h={8} />
 
 				<div className={styles.spanProgressBarContainer}>
 					<div className={styles.spanProgressBar} style={{ width, left: `${offset}%` }}></div>

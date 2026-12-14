@@ -1,6 +1,6 @@
 {
 	"name": "@exogee/graphweaver-apollo-client",
-	"version": "2.24.1",
+	"version": "3.0.0",
 	"description": "Useful helpers for working with Apollo Client and Graphweaver",
 	"license": "Apache-2.0",
 	"sideEffects": false,
@@ -32,9 +32,9 @@
 		"graphql": "^16"
 	},
 	"devDependencies": {
-		"@apollo/client": "3.13.5",
-		"esbuild": "0.28.1",
-		"graphql": "16.12.0",
+		"@apollo/client": "3.14.1",
+		"esbuild": "0.28.2",
+		"graphql": "16.15.0",
 		"typescript": "7.0.2"
 	},
 	"keywords": [

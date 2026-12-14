@@ -71,7 +71,7 @@ export type PasswordOptions<D extends CredentialStorage> = {
 	onUserRegistered?: (userId: string, context: AuthorizationContext) => Promise<null>;
 };
 
-const sensitiveFields = new Set(['password']);
+const sensitiveFields = new Set(['password', 'confirm']);
 
 export class Password<D extends CredentialStorage> extends BaseAuthMethod {
 	private provider: BackendProvider<CredentialStorage>;

@@ -1,6 +1,6 @@
 {
 	"name": "@exogee/graphweaver-example-s3-storage",
-	"version": "2.24.1",
+	"version": "3.0.0",
 	"license": "Apache-2.0",
 	"repository": {
 		"type": "git",
@@ -17,40 +17,42 @@
 		"lib"
 	],
 	"scripts": {
-		"import-database": "dotenv -- bash ./scripts/import.sh",
+		"import-database": "dotenv-cli -- bash ./scripts/import.sh",
 		"build": "graphweaver build",
 		"start": "graphweaver start",
 		"watch": "graphweaver watch",
 		"version": "npm version --no-git-tag-version"
 	},
 	"dependencies": {
-		"@apollo/client": "3.13.5",
-		"@apollo/server": "5.5.0",
-		"@as-integrations/aws-lambda": "4.0.1",
+		"@apollo/client": "3.14.1",
+		"@apollo/server": "5.5.4",
+		"@as-integrations/aws-lambda": "4.1.0",
 		"@exogee/graphweaver": "workspace:*",
 		"@exogee/graphweaver-admin-ui-components": "workspace:*",
 		"@exogee/graphweaver-mikroorm": "workspace:*",
 		"@exogee/graphweaver-scalars": "workspace:*",
 		"@exogee/graphweaver-server": "workspace:*",
 		"@exogee/graphweaver-storage-provider": "workspace:*",
-		"@mikro-orm/core": "6.6.2",
-		"@mikro-orm/knex": "6.6.2",
-		"@mikro-orm/postgresql": "6.6.2",
-		"graphql": "16.12.0",
+		"@exogee/graphweaver-ui": "workspace:*",
+		"@mantine/core": "9.9.1",
+		"@mikro-orm/core": "6.6.20",
+		"@mikro-orm/knex": "6.6.20",
+		"@mikro-orm/postgresql": "6.6.20",
+		"graphql": "16.15.0",
 		"graphweaver": "workspace:*",
-		"jimp": "1.6.0",
-		"pg": "8.16.3",
-		"react": "19.3.0",
-		"react-dom": "19.3.0",
-		"react-syntax-highlighter": "16.1.0"
+		"jimp": "2.3.1",
+		"pg": "8.23.1",
+		"react": "19.3.1",
+		"react-dom": "19.3.1",
+		"react-syntax-highlighter": "16.1.2"
 	},
 	"devDependencies": {
-		"@types/node": "26.6.2",
-		"dotenv-cli": "11.0.0",
-		"typescript": "7.0.2",
-		"@types/react": "19.3.0",
+		"@types/node": "26.6.12",
+		"@types/react": "19.3.3",
 		"@types/react-dom": "19.3.0",
-		"@types/react-syntax-highlighter": "15.5.13"
+		"@types/react-syntax-highlighter": "15.5.13",
+		"dotenv-cli": "11.1.0",
+		"typescript": "7.0.2"
 	},
 	"keywords": [
 		"graphql",

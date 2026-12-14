@@ -8,6 +8,7 @@ import {
 	AclMap,
 	buildAccessControlEntryForUser,
 	buildFieldAccessControlEntryForUser,
+	accessFilterHasUnsetValues,
 	evaluateAccessControlValue,
 } from './helper-functions';
 import {
@@ -168,10 +169,13 @@ const assertAccessControlValueNotEmpty = async <G, TContext extends Authorizatio
 				logger.error({ reason: filter.reason }, 'Error while evaluating permissions filter')
 			);
 
-		// If any of the filters returned false or undefined, we should reject the request
+		// If any of the filters returned false or undefined, or a filter with a value that is not
+		// set, we should reject the request
 		const hasAccess = resolvedFilterFunctions.every(
 			(filter) =>
-				filter.status === 'fulfilled' && (filter.value === true || isPopulatedFilter(filter.value))
+				filter.status === 'fulfilled' &&
+				(filter.value === true ||
+					(isPopulatedFilter(filter.value) && !accessFilterHasUnsetValues(filter.value)))
 		);
 
 		if (!hasAccess) {
@@ -219,10 +223,11 @@ export async function checkEntityPermission<G = unknown, D = unknown>(
 	if (!entityMetadata) throw new Error(`Could not locate metadata for '${entityName}' entity.`);
 	const primaryKeyField = graphweaverMetadata.primaryKeyFieldForEntity(entityMetadata);
 
-	// Some filters will work by filtering by ID so we need to check that they match
+	// Some filters will work by filtering by ID so we need to check that they match. IDs from
+	// GraphQL input are strings, so compare them as strings.
 	if (
 		Object(accessFilter).hasOwnProperty(primaryKeyField) &&
-		Object(accessFilter)[primaryKeyField] !== id
+		String(Object(accessFilter)[primaryKeyField]) !== String(id)
 	) {
 		logger.trace('Raising ForbiddenError: Request rejected because ID based filter did not match');
 		throw new ForbiddenError(GENERIC_AUTH_ERROR_MESSAGE);

@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'wouter';
 import { useMutation } from '@apollo/client';
+import { Alert, Center, Loader } from '@mantine/core';
 import {
 	GraphweaverLogo,
-	Alert,
 	REDIRECT_HEADER,
-	Spinner,
 	localStorageAuthKey,
 } from '@exogee/graphweaver-admin-ui-components';
 
@@ -74,9 +73,11 @@ export const MagicLinkChallenge = () => {
 				<GraphweaverLogo width="52" className={styles.logo} />
 			</div>
 			{error ? (
-				<Alert>{error.message}</Alert>
+				<Alert color="red">{error.message}</Alert>
 			) : token ? (
-				<Spinner />
+				<Center p="xl">
+					<Loader />
+				</Center>
 			) : (
 				<p className={styles.sent}>
 					We&#39;ve sent an email to you that contains a link, click it to perform this operation.

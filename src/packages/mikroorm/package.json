@@ -1,6 +1,6 @@
 {
 	"name": "@exogee/graphweaver-mikroorm",
-	"version": "2.24.1",
+	"version": "3.0.0",
 	"description": "MikroORM backend for @exogee/graphweaver",
 	"license": "Apache-2.0",
 	"repository": {
@@ -29,14 +29,14 @@
 		"lib"
 	],
 	"dependencies": {
-		"@apollo/server": "5.5.0",
-		"@aws-sdk/client-secrets-manager": "3.1029.0",
+		"@apollo/server": "5.5.4",
+		"@aws-sdk/client-secrets-manager": "3.1189.0",
 		"@exogee/graphweaver": "workspace:*",
 		"@exogee/graphweaver-server": "workspace:*",
 		"@exogee/logger": "workspace:*",
 		"dataloader": "2.2.3",
 		"decimal.js": "10.6.0",
-		"dotenv": "17.2.3",
+		"dotenv": "18.0.10",
 		"pluralize": "8.0.0",
 		"reflect-metadata": "0.2.2"
 	},
@@ -67,20 +67,20 @@
 		}
 	},
 	"devDependencies": {
-		"@mikro-orm/core": "6.6.2",
-		"@mikro-orm/knex": "6.6.2",
-		"@mikro-orm/mssql": "6.6.2",
-		"@mikro-orm/mysql": "6.6.2",
-		"@mikro-orm/postgresql": "6.6.2",
-		"@mikro-orm/sqlite": "6.6.2",
-		"@types/node": "26.6.2",
+		"@mikro-orm/core": "6.6.20",
+		"@mikro-orm/knex": "6.6.20",
+		"@mikro-orm/mssql": "6.6.20",
+		"@mikro-orm/mysql": "6.6.20",
+		"@mikro-orm/postgresql": "6.6.20",
+		"@mikro-orm/sqlite": "6.6.20",
+		"@types/node": "26.6.12",
 		"@types/pluralize": "0.0.33",
-		"esbuild": "0.28.1",
-		"glob": "13.0.6",
-		"graphql": "16.12.0",
-		"tsx": "4.20.6",
+		"esbuild": "0.28.2",
+		"glob": "15.0.3",
+		"graphql": "16.15.0",
+		"tsx": "4.23.16",
 		"typescript": "7.0.2",
-		"vitest": "4.1.0"
+		"vitest": "5.1.2"
 	},
 	"keywords": [
 		"graphql",

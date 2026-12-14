@@ -1,25 +1,22 @@
-import {
-	Arrow,
-	Button,
-	Spacer,
-	WelcomePage as WelcomePageLayout,
-} from '@exogee/graphweaver-admin-ui-components';
+import { Space } from '@mantine/core';
+import { Button } from '@exogee/graphweaver-ui';
+import { Arrow, WelcomePage as WelcomePageLayout } from '@exogee/graphweaver-admin-ui-components';
 import styles from './styles.module.css';
 
 export const WelcomePage = () => (
 	<WelcomePageLayout skipPath="/Album">
-		<Spacer height={30} />
+		<Space h={30} />
 		<h2 className={styles.heading}>Auth0 Example</h2>
-		<Spacer height={30} />
+		<Space h={30} />
 		<p>This example shows how to use Auth0 as your authentication provider with Graphweaver.</p>
-		<Spacer height={20} />
+		<Space h={20} />
 		<p>
 			The principles shown here can be used to use any external authentication provider with
 			Graphweaver, but we've built specific components to make it especially easy to use Auth0.
 		</p>
-		<Spacer height={10} />
+		<Space h={10} />
 		<p>The main components that you need on your frontend are:</p>
-		<Spacer height={10} />
+		<Space h={10} />
 		<ul className={styles.list}>
 			<li>
 				Code that recognises the X-Auth-Redirect header and follows it when sent from the backend.
@@ -31,9 +28,9 @@ export const WelcomePage = () => (
 				components in your project if it suits you, or you can create similar components separately.
 			</li>
 		</ul>
-		<Spacer height={10} />
+		<Space h={10} />
 		<p>The main components that you need on your backend are:</p>
-		<Spacer height={10} />
+		<Space h={10} />
 		<ul className={styles.list}>
 			<li>
 				Code that will return the X-Auth-Redirect header to the frontend when the user is not
@@ -45,13 +42,13 @@ export const WelcomePage = () => (
 				backend/index.ts file for more info.
 			</li>
 		</ul>
-		<Spacer height={10} />
+		<Space h={10} />
 		<p>
 			To get started, copy the .env.example file to just .env, add the values you get from the Auth0
 			console then run pnpm start. If you're getting a 500 error from your backend, the most likely
 			cause is that you haven't set up the Auth0 values correctly.
 		</p>
-		<Spacer height={10} />
+		<Space h={10} />
 		<p>
 			If you're stuck,{' '}
 			<a
@@ -63,7 +60,7 @@ export const WelcomePage = () => (
 			</a>{' '}
 			We're here to help!
 		</p>
-		<Spacer height={30} />
+		<Space h={30} />
 		<Button className={styles.button} href="/Album">
 			Get started! <Arrow className={styles.arrow} />
 		</Button>

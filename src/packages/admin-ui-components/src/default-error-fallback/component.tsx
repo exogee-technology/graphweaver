@@ -1,7 +1,10 @@
 import { useState } from 'react';
 import { Link } from 'wouter';
 import type { FallbackProps } from 'react-error-boundary';
-import { Button, GraphweaverLogo, Spacer, StarField } from '..';
+import { Space } from '@mantine/core';
+import { Button } from '@exogee/graphweaver-ui';
+
+import { GraphweaverLogo, StarField } from '..';
 import { ErrorIcon } from '../assets';
 import styles from './styles.module.css';
 
@@ -18,30 +21,30 @@ export const DefaultErrorFallback = ({ error }: FallbackProps) => {
 			<StarField className={styles.starField} />
 			<div className={styles.wrapper}>
 				<div className={styles.errorBox}>
-					<Spacer height={20} />
+					<Space h={20} />
 
 					<Link to="/" className={styles.logoWrapper}>
 						<GraphweaverLogo width="52" />
 					</Link>
 
-					<Spacer height={30} />
+					<Space h={30} />
 
 					<div className={styles.headerRow}>
 						<ErrorIcon />
 						<h2>Unhandled Error</h2>
 						<ErrorIcon />
 					</div>
-					<Spacer height={10} />
+					<Space h={10} />
 					<p>
 						An error was generated while trying to show this page which has been logged to the
 						console.
 					</p>
-					<Spacer height={10} />
+					<Space h={10} />
 					<p>
 						If you are not a developer, please contact the person or company that set Graphweaver up
 						for you and tell them about this error.
 					</p>
-					<Spacer height={10} />
+					<Space h={10} />
 					<p>
 						If you are a developer, this is likely a problem in a custom field or page. It could
 						also be a problem in Graphweaver itself. If you believe this is a Graphweaver bug,
@@ -53,7 +56,7 @@ export const DefaultErrorFallback = ({ error }: FallbackProps) => {
 							open a GitHub issue.
 						</a>
 					</p>
-					<Spacer height={40} />
+					<Space h={40} />
 					<Button
 						onClick={() => {
 							void navigator.clipboard.writeText(
@@ -66,9 +69,9 @@ export const DefaultErrorFallback = ({ error }: FallbackProps) => {
 					>
 						{showingCopied ? 'Copied!' : originalButtonText}
 					</Button>
-					<Spacer height={20} />
+					<Space h={20} />
 				</div>
-				<Spacer height={30} />
+				<Space h={30} />
 
 				<div className={styles.footer}>
 					<div className={styles.footerText}>

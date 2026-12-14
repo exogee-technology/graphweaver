@@ -9,15 +9,18 @@ test('Detail Panel - should allow deselecting of an entity in a one to many rela
 	await page.getByTestId('Invoice-entity-link').click();
 	await page.getByRole('cell', { name: '1', exact: true }).click();
 
-	// We should begin in this state
-	await expect(page.getByTestId('detail-panel-field-invoiceLines')).toContainText(
-		'invoiceLines2 Selected×'
-	);
+	const invoiceLines = page.getByTestId('detail-panel-field-invoiceLines');
+	const pills = invoiceLines.locator('.mantine-Pill-label');
 
-	await page.getByTestId('detail-panel-field-invoiceLines').click();
+	// We should begin in this state
+	await expect(pills).toHaveCount(2);
+	await expect(invoiceLines).toContainText('2');
+
+	// Choosing a selected option again deselects it.
+	await invoiceLines.getByRole('combobox').click();
 	await page.getByRole('option', { name: '2', exact: true }).click();
 
-	await expect(page.getByTestId('detail-panel-field-invoiceLines')).toContainText('invoiceLines1×');
+	await expect(pills).toHaveText(['1']);
 });
 
 test('Filter - should be able to interact with and select options using the keyboard', async ({
@@ -26,29 +29,32 @@ test('Filter - should be able to interact with and select options using the keyb
 	await page.goto(config.adminUiUrl);
 	await page.getByTestId('Album-entity-link').click();
 
-	// First arrow press opens the list
-	await page.getByTestId('artist-filter-input').press('ArrowDown');
-	// Go down to the third option
-	await page.getByTestId('artist-filter-input').press('ArrowDown');
-	await page.getByTestId('artist-filter-input').press('ArrowDown');
-	await page.getByTestId('artist-filter-input').press('ArrowDown');
-	await page.getByTestId('artist-filter-input').press('Enter');
-	await expect(page.getByTestId('artist-filter-box')).toContainText(/^A/);
+	const input = page.getByTestId('artist-filter').getByRole('combobox');
+
+	// Focusing opens the list; wait for the options to load before moving through them.
+	await input.focus();
+	await expect(page.getByRole('option').first()).toBeVisible();
+
+	// Go down to the third option and select it
+	await input.press('ArrowDown');
+	await input.press('ArrowDown');
+	await input.press('ArrowDown');
+	await input.press('Enter');
+	await expect(page.getByTestId('artist-filter').locator('.mantine-Pill-label')).toHaveText([/^A/]);
 });
 
 test('Filter - should be able to deselect options using the keyboard', async ({ page }) => {
 	await page.goto(config.adminUiUrl);
 	await page.getByTestId('Album-entity-link').click();
 
-	await page.getByTestId('artist-filter-input').press('ArrowDown');
+	const input = page.getByTestId('artist-filter').getByRole('combobox');
+	const pills = page.getByTestId('artist-filter').locator('.mantine-Pill-label');
+
+	await input.click();
 	await page.getByRole('option', { name: 'AC/DC' }).click();
-	await page.getByTestId('artist-filter-input').press('Escape');
+	await expect(pills).toHaveText(['AC/DC']);
 
-	await page.getByTestId('artist-filter-input').press('ArrowDown');
-	await expect(page.getByRole('option').first()).toContainText('AC/DC');
-
-	// Deselect
-	await page.getByTestId('artist-filter-input').press('ArrowDown');
-	await page.getByTestId('artist-filter-input').press('Enter');
-	await expect(page.getByTestId('artist-filter-box')).not.toContainText('AC/DC');
+	// Backspace in an empty search removes the last selected item.
+	await input.press('Backspace');
+	await expect(pills).toHaveCount(0);
 });

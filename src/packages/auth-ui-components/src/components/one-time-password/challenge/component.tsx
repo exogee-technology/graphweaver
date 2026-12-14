@@ -1,12 +1,12 @@
 import { useCallback, useState } from 'react';
 import { useLocation, useSearchParams } from 'wouter';
 import { useMutation } from '@apollo/client';
+import { Alert } from '@mantine/core';
+import { Button } from '@exogee/graphweaver-ui';
 import {
 	GraphweaverLogo,
-	Alert,
 	REDIRECT_HEADER,
 	localStorageAuthKey,
-	Button,
 } from '@exogee/graphweaver-admin-ui-components';
 import { Field, Form, Formik, FormikHelpers } from 'formik';
 
@@ -105,7 +105,7 @@ export const OTPChallenge = () => {
 									Send
 								</Button>
 							</div>
-							{!!error && <Alert>{error.message}</Alert>}
+							{!!error && <Alert color="red">{error.message}</Alert>}
 						</Form>
 					)}
 				</Formik>

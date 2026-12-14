@@ -1,36 +1,8 @@
-:root {
-	--detail-panel-slide-animation-time: 300ms;
-}
-
 .wrapper {
 	display: flex;
 	flex: 1;
 	flex-direction: column;
 	min-width: 500px;
-}
-
-/* Derived from Figma designs */
-.detailContainer {
-	max-width: 500px;
-	height: 100%;
-	align-self: end;
-	background: var(--detail-bg-color);
-	border: 1px solid var(--detail-border-color);
-	border-radius: 6px;
-	min-width: 500px;
-	/* Make sure the div starts off the screen */
-	transform: translateX(100%);
-	transition: transform var(--detail-panel-slide-animation-time);
-	padding: 30px;
-	overflow-y: auto;
-	overflow-x: hidden;
-	position: fixed;
-	z-index: 9999;
-}
-
-.detailContainer.slideIn {
-	/* Transition out */
-	transform: translateX(0%);
 }
 
 .detailFieldList {
@@ -102,17 +74,6 @@
 	color: rgba(237, 232, 242, 0.6);
 }
 
-.link {
-	background: none !important;
-	border: none;
-	padding: 0 !important;
-	font-family: 'Inter', sans-serif;
-	font-style: normal;
-	color: white;
-	text-decoration: underline;
-	cursor: pointer;
-}
-
 .relationshipLink {
 	cursor: pointer;
 	color: #ede8f2;
@@ -121,60 +82,4 @@
 
 .relationshipLink:hover {
 	text-decoration: underline;
-}
-
-/* Unsaved Changes Modal */
-.unsavedChangesModal {
-	width: 371px;
-	height: 200px;
-	background: var(--detail-bg-color);
-	border: 1px solid rgba(237, 232, 242, 0.1);
-	border-radius: 12px;
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	padding-left: 20px;
-	padding-right: 20px;
-}
-
-.unsavedChangesTitle {
-	width: 323px;
-	font-size: 24px;
-	font-weight: 600;
-	line-height: 34px;
-	text-align: left;
-}
-
-.unsavedChangesContent {
-	width: 323px;
-	font-size: 14px;
-	font-weight: 400;
-	line-height: 21px;
-	text-align: left;
-	margin-top: 25px;
-}
-
-.unsavedChangesButtonRow {
-	display: flex;
-	flex-direction: row;
-	justify-content: flex-end;
-	margin-top: 25px;
-	padding: 10px;
-}
-
-.unsavedChangesButton {
-	background-color: #332e3d;
-	font-weight: 500;
-	margin-left: 10px;
-}
-
-.unsavedChangesButton:hover {
-	background-color: #4c475b;
-}
-
-@media only screen and (max-width: 600px) {
-	.detailContainer {
-		max-width: 100%;
-		min-width: 100%;
-	}
 }

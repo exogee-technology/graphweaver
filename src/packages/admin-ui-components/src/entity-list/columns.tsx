@@ -2,10 +2,10 @@ import { CellContext, createColumnHelper } from '@tanstack/react-table';
 import { generateJSON, generateText } from '@tiptap/react';
 import { DateTime } from 'luxon';
 import { customFields } from 'virtual:graphweaver-user-supplied-custom-fields';
+import { Checkbox } from '@mantine/core';
 import { Link } from 'wouter';
-import { Checkbox } from '../checkbox';
 import { getExtensions } from '../detail-panel/fields/rich-text-field/utils';
-import { cells } from '../table/cells';
+import { cells } from './cells';
 import { DetailPanelInputComponentOption, Entity, EntityField, routeFor } from '../utils';
 
 const richTextExtensions = getExtensions({});
@@ -191,21 +191,19 @@ const addRowCheckboxColumn = <T extends Record<string, unknown>>() => {
 		maxSize: CHECKBOX_COLUMN_WIDTH,
 		header: ({ table }: { table: any }) => (
 			<Checkbox
-				{...{
-					checked: table.getIsAllRowsSelected(),
-					indeterminate: table.getIsSomeRowsSelected(),
-					onChange: table.getToggleAllRowsSelectedHandler(),
-				}}
+				aria-label="Select all rows"
+				checked={table.getIsAllRowsSelected()}
+				indeterminate={table.getIsSomeRowsSelected()}
+				onChange={table.getToggleAllRowsSelectedHandler()}
 			/>
 		),
 		cell: ({ row }: { row: any }) => (
 			<Checkbox
-				{...{
-					checked: row.getIsSelected(),
-					disabled: !row.getCanSelect(),
-					indeterminate: row.getIsSomeSelected(),
-					onChange: row.getToggleSelectedHandler(),
-				}}
+				aria-label="Select row"
+				checked={row.getIsSelected()}
+				disabled={!row.getCanSelect()}
+				indeterminate={row.getIsSomeSelected()}
+				onChange={row.getToggleSelectedHandler()}
 			/>
 		),
 	});

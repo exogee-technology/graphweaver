@@ -1,6 +1,7 @@
 import { Field, useFormikContext } from 'formik';
 import styles from './styles.module.css';
-import { Button, CustomFieldArgs, PanelMode } from '@exogee/graphweaver-admin-ui-components';
+import { Button } from '@exogee/graphweaver-ui';
+import { CustomFieldArgs, PanelMode } from '@exogee/graphweaver-admin-ui-components';
 import { useState } from 'react';
 
 export const SecretFieldComponent = (args: CustomFieldArgs) => {
@@ -28,7 +29,7 @@ export const SecretFieldComponent = (args: CustomFieldArgs) => {
 
 	return isCreatePanel ? (
 		<>
-			<Button type="button" onClick={handleGenerateSecret} className={styles.btn}>
+			<Button type="button" onClick={() => void handleGenerateSecret()} className={styles.btn}>
 				Generate Secret and API Key
 			</Button>
 			<label htmlFor="secret" className={styles.fieldLabel}>

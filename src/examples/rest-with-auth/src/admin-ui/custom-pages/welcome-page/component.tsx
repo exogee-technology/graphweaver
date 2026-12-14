@@ -1,8 +1,8 @@
+import { Space } from '@mantine/core';
+import { Button } from '@exogee/graphweaver-ui';
 import {
 	Arrow,
-	Button,
 	localStorageAuthKey,
-	Spacer,
 	WelcomePage as WelcomePageLayout,
 } from '@exogee/graphweaver-admin-ui-components';
 import { Redirect } from 'wouter';
@@ -19,25 +19,25 @@ export const WelcomePage = () => {
 
 	return (
 		<WelcomePageLayout skipPath="/User">
-			<Spacer height={30} />
+			<Space h={30} />
 			<h2 className={styles.heading}>Rest + Full Auth Example</h2>
-			<Spacer height={30} />
+			<Space h={30} />
 			<p>
 				This example shows a MySQL database joined with a simple REST API with Graphweaver. Full
 				auth / RBAC / multi-factor / etc is also demonstrated.
 			</p>
-			<Spacer height={20} />
+			<Space h={20} />
 			<p>
 				In this example, there are two roles. Light side users are only able to see and manage their
 				own tasks, while dark side users can see and manage all tasks. When creating a task, the
 				application will prompt for step-up multifactor auth.
 			</p>
-			<Spacer height={20} />
+			<Space h={20} />
 			<p>
 				To get started, copy the .env.example file to just .env, then follow the steps in the readme
 				to generate your keys.
 			</p>
-			<Spacer height={10} />
+			<Space h={10} />
 			<p>
 				If you're stuck,{' '}
 				<a
@@ -49,7 +49,7 @@ export const WelcomePage = () => {
 				</a>{' '}
 				We're here to help!
 			</p>
-			<Spacer height={30} />
+			<Space h={30} />
 			<Button className={styles.button} href="/User">
 				Get started! <Arrow className={styles.arrow} />
 			</Button>

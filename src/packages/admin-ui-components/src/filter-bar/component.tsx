@@ -1,8 +1,7 @@
 import { ReactNode, useCallback, useEffect, useState } from 'react';
-import toast from 'react-hot-toast';
 import { useLocation, useParams, useSearchParams } from 'wouter';
 
-import { Button } from '../button';
+import { Button, notify } from '@exogee/graphweaver-ui';
 import {
 	BooleanFilter,
 	DateRangeFilter,
@@ -63,13 +62,11 @@ export const FilterBar = ({ iconBefore }: { iconBefore?: ReactNode }) => {
 
 		if (unsupportedKeys.length) {
 			const isPlural = unsupportedKeys.length > 1;
-			toast.error(
+			notify.error(
 				`Found unsupported filter ${isPlural ? 'properties' : 'property'} (${unsupportedKeys.join(
 					', '
 				)}) which ${isPlural ? 'have' : 'has'} been removed.`,
-				{
-					duration: 5000,
-				}
+				{ autoClose: 5000 }
 			);
 
 			// Go off to a supported URL.

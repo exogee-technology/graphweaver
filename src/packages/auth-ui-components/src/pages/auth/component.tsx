@@ -1,4 +1,4 @@
-import { Spacer } from '@exogee/graphweaver-admin-ui-components';
+import { Space } from '@mantine/core';
 
 import styles from './styles.module.css';
 
@@ -6,7 +6,7 @@ export const Auth = ({ children }: { children: React.ReactNode }) => {
 	return (
 		<div className={styles.wrapper}>
 			<div className={styles.container}>{children}</div>
-			<Spacer height={30} />
+			<Space h={30} />
 
 			<div className={styles.footer}>
 				<div className={styles.footerText}>

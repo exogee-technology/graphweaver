@@ -32,14 +32,17 @@ export const createOrUpdateEntities = async <G = unknown, D = unknown>(
 	}
 
 	try {
-		const { tasks, nodes, batches, returnOrder } = await generateOperationBatches(
+		const { tasks, nodes, batches, returnOrder, rootOperationId } = await generateOperationBatches(
 			input,
 			meta,
 			info,
 			context
 		);
 
-		return await runBatchedWrites(batches, tasks, nodes, returnOrder);
+		return await runBatchedWrites(batches, tasks, nodes, returnOrder, {
+			context,
+			rootOperationId,
+		});
 	} catch (error) {
 		// Ensure error is properly propagated with the message intact
 		if (error instanceof Error) {
@@ -60,5 +63,5 @@ export const runWritableBeforeHooks = async <G>(
 
 	const items = hookParams.args?.items;
 	if (!items) throw new Error('No data specified cannot continue.');
-	return params;
+	return hookParams;
 };

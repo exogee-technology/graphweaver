@@ -1,11 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
-import clsx from 'clsx';
+import { CloseButton, Combobox, Group, Input, NumberInput, Popover, Text } from '@mantine/core';
+import { Button } from '@exogee/graphweaver-ui';
+import { useState } from 'react';
+
 import { Filter } from '../../utils';
 import { getNumberOrUndefined, isDefined } from './utils';
-import { CloseButtonIcon } from '../../assets';
-import { Button } from '../../button';
-import { Input } from '../../input';
-import styles from './styles.module.css';
 
 interface Props {
 	fieldName: string;
@@ -19,105 +17,82 @@ export const NumericRangeFilter = ({ fieldName, onChange, filter }: Props) => {
 	const endKey = `${fieldName}_lte`;
 	const from = getNumberOrUndefined(filter?.[startKey] ?? filter?.[fieldName]);
 	const to = getNumberOrUndefined(filter?.[endKey]);
-	const [isOpen, setIsOpen] = useState(false);
-	const popUpRef = useRef<HTMLDivElement>(null);
+	const hasValue = isDefined(from) || isDefined(to);
+	const [opened, setOpened] = useState(false);
 
-	/**
-	 * Note: don't rely on closure values for `from`, `to` as we sometimes set these values and immediately call `handleOnChange`
-	 * React setState is async and the values might not be updated yet, so we are shadowing the state values with passed arguments
-	 * */
+	// Take both ends explicitly: one may have just changed and not yet come back through `filter`.
 	const handleOnChange = (from: unknown, to: unknown) => {
-		from = getNumberOrUndefined(from);
-		to = getNumberOrUndefined(to);
-
 		onChange?.(fieldName, {
-			[startKey]: from,
-			[endKey]: to,
+			[startKey]: getNumberOrUndefined(from),
+			[endKey]: getNumberOrUndefined(to),
 			[fieldName]: undefined,
 		});
 	};
 
 	const clear = () => {
 		handleOnChange(undefined, undefined);
-		setIsOpen(false);
+		setOpened(false);
 	};
 
 	const displayText = () => {
-		if (isDefined(from) || isDefined(to)) {
-			if (isDefined(from) && isDefined(to)) {
-				return `${from} - ${to}`;
-			} else if (isDefined(from)) {
-				return `>= ${from}`;
-			} else {
-				return `<= ${to}`;
-			}
-		}
-
-		return from ?? fieldName;
+		if (isDefined(from) && isDefined(to)) return `${from} - ${to}`;
+		if (isDefined(from)) return `>= ${from}`;
+		return `<= ${to}`;
 	};
 
-	useEffect(() => {
-		const handleOutsideClick = (event: MouseEvent) => {
-			if (popUpRef.current && !popUpRef.current.contains(event.target as Node)) {
-				setIsOpen(false);
-			}
-		};
-
-		document.addEventListener('mousedown', handleOutsideClick);
-
-		return () => {
-			document.removeEventListener('mousedown', handleOutsideClick);
-		};
-	}, []);
-
 	return (
-		<div className={styles.container}>
-			<div className={styles.inputSelector}>
-				<div
-					className={clsx(from && styles.inputFieldActive, styles.inputField)}
-					onClick={() => setIsOpen((isOpen) => !isOpen)}
+		<Popover opened={opened} onChange={setOpened} position="bottom-start" shadow="md">
+			<Popover.Target>
+				<Input
+					component="button"
+					type="button"
+					pointer
+					onClick={() => setOpened((isOpen) => !isOpen)}
+					data-testid={`${fieldName}-filter`}
+					rightSection={
+						hasValue ? (
+							<CloseButton
+								size="sm"
+								aria-label={`Clear ${fieldName} filter`}
+								onClick={(event) => {
+									event.stopPropagation();
+									clear();
+								}}
+							/>
+						) : (
+							<Combobox.Chevron />
+						)
+					}
+					rightSectionPointerEvents={hasValue ? 'all' : 'none'}
 				>
-					{displayText()}
-				</div>
-				{from && (
-					<div className={styles.indicatorWrapper}>
-						<span className={styles.indicatorSeparator}></span>
-						<div className={styles.indicatorContainer}>
-							<CloseButtonIcon className={styles.closeIcon} onClick={clear} />
-						</div>
-					</div>
-				)}
-			</div>
-			{isOpen && (
-				<div className={styles.popup} ref={popUpRef}>
-					<div className={styles.inputContainer}>
-						<Input
-							type="number"
-							fieldName="from"
-							value={`${from ?? ''}`}
-							onChange={(value: unknown) => handleOnChange(value, to)}
-							className={styles.input}
-						/>
-						<span>-</span>
-						<Input
-							type="number"
-							fieldName="to"
-							value={`${to ?? ''}`}
-							onChange={(value: unknown) => handleOnChange(from, value)}
-							className={styles.input}
-						/>
-					</div>
-
-					<div className={styles.filterButtons}>
-						<Button type="button" className={styles.finishButton} onClick={() => setIsOpen(false)}>
-							Done
-						</Button>
-						<Button type="reset" className={styles.clearButton} onClick={clear}>
-							Clear
-						</Button>
-					</div>
-				</div>
-			)}
-		</div>
+					{hasValue ? displayText() : <Input.Placeholder>{fieldName}</Input.Placeholder>}
+				</Input>
+			</Popover.Target>
+			<Popover.Dropdown>
+				<Group gap="xs" wrap="nowrap">
+					<NumberInput
+						aria-label="From"
+						placeholder="From"
+						w={110}
+						value={from ?? ''}
+						onChange={(value) => handleOnChange(value, to)}
+					/>
+					<Text c="dimmed">-</Text>
+					<NumberInput
+						aria-label="To"
+						placeholder="To"
+						w={110}
+						value={to ?? ''}
+						onChange={(value) => handleOnChange(from, value)}
+					/>
+				</Group>
+				<Group justify="flex-end" gap="xs" mt="sm">
+					<Button variant="default" onClick={clear}>
+						Clear
+					</Button>
+					<Button onClick={() => setOpened(false)}>Done</Button>
+				</Group>
+			</Popover.Dropdown>
+		</Popover>
 	);
 };

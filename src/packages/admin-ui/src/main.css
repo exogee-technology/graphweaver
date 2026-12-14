@@ -1,3 +1,12 @@
+/*
+ * Cascade layers, lowest priority first. The element reset and our element defaults sit below
+ * Mantine so its component styles win over them, and @exogee/graphweaver-ui's styles sit above
+ * Mantine. Unlayered rules, like the CSS modules of components not yet migrated to Mantine, still
+ * beat all of these. This file must load before any layered stylesheet, as the first declaration
+ * sets the order.
+ */
+@layer reset, base, mantine, graphweaver;
+
 :root {
 	font-family: 'Inter', sans-serif;
 	--body-copy-color: #ede8f2;
@@ -25,12 +34,6 @@
 	}
 }
 
-* {
-	font-family: 'Inter', sans-serif;
-	color: var(--body-copy-color);
-	box-sizing: border-box;
-}
-
 html,
 body,
 #root {
@@ -45,6 +48,7 @@ body,
 	line-height: 150%;
 
 	height: 100%;
+	color: var(--body-copy-color);
 	color-scheme: dark;
 }
 
@@ -52,12 +56,26 @@ body::-webkit-scrollbar {
 	display: none;
 }
 
-/* Font styling */
-h1 {
-	font-style: normal;
-	font-weight: 600;
-	font-size: 32px;
-	line-height: 140%;
+@layer base {
+	/* Links and form controls don't inherit text colour by default. */
+	a,
+	button,
+	input,
+	select,
+	textarea {
+		color: inherit;
+	}
+
+	h1 {
+		font-style: normal;
+		font-weight: 600;
+		font-size: 32px;
+		line-height: 140%;
+	}
+
+	code {
+		font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+	}
 }
 
 p.subtext {
@@ -78,10 +96,6 @@ p.subtext a:hover {
 input[type='search']::-webkit-search-cancel-button {
 	/* Remove default */
 	-webkit-appearance: none;
-}
-
-code {
-	font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
 }
 
 *,

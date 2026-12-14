@@ -6,28 +6,6 @@
 	align-items: flex-end;
 }
 
-.toolsWrapper {
-	display: flex;
-	flex-direction: row;
-	gap: 12px;
-}
-
-.toolsWrapper button {
-	white-space: nowrap;
-}
-
-.search {
-	background: rgba(237, 232, 242, 0.02);
-	border: 1px solid var(--detail-border-color);
-	border-radius: 6px;
-	padding-left: 32px;
-	background-size: 16px 16px;
-	background-repeat: no-repeat;
-	background-position-x: 8px;
-	background-position-y: center;
-	outline: 0;
-}
-
 @media only screen and (max-width: 1200px) {
 	.title {
 		font-size: 24px;
@@ -40,14 +18,6 @@
 
 	.titleWrapper {
 		padding-bottom: 12px;
-	}
-
-	.createButton {
-		max-width: 160px;
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-		display: block;
 	}
 }
 

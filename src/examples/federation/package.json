@@ -1,7 +1,7 @@
 {
 	"name": "@exogee/graphweaver-example-federation",
 	"private": true,
-	"version": "2.24.1",
+	"version": "3.0.0",
 	"license": "Apache-2.0",
 	"repository": {
 		"type": "git",
@@ -24,16 +24,17 @@
 		"version": "npm version --no-git-tag-version"
 	},
 	"dependencies": {
-		"@apollo/server": "5.5.0",
+		"@apollo/server": "5.5.4",
 		"@exogee/graphweaver": "workspace:*",
 		"@exogee/graphweaver-admin-ui-components": "workspace:*",
 		"@exogee/graphweaver-server": "workspace:*",
-		"dotenv": "17.2.3"
+		"dotenv": "18.0.10",
+		"graphql": "16.15.0"
 	},
 	"devDependencies": {
-		"@types/node": "26.6.2",
+		"@types/node": "26.6.12",
 		"graphweaver": "workspace:*",
-		"tsx": "4.20.6",
+		"tsx": "4.23.16",
 		"typescript": "7.0.2"
 	},
 	"keywords": [

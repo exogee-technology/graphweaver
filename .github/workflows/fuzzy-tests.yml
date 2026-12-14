@@ -58,7 +58,7 @@ jobs:
         timeout-minutes: 2
         run: |
           $(cd app && pnpm start) &
-          sleep 5 &&
+          pnpm wait-for-server &&
           pnpm test-fuzz &&
           killall node
 

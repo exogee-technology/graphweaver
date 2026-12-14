@@ -123,7 +123,7 @@ jobs:
         timeout-minutes: 4
         run: |
           pnpm start-server &
-          sleep 5 &&
+          pnpm wait-for-server &&
           pnpm test-storage-provider &&
           pnpm test-ui-storage-provider &&
           killall node

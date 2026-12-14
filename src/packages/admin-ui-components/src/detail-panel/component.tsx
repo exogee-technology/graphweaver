@@ -1,18 +1,15 @@
 import { FetchResult, useMutation, useQuery } from '@apollo/client';
-import clsx from 'clsx';
+import { Anchor, Center, Drawer, Loader } from '@mantine/core';
+import { Button, Modal, notify } from '@exogee/graphweaver-ui';
 import { Form, Formik, FormikHelpers, useField, useFormikContext } from 'formik';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import isEqual from 'react-fast-compare';
-import toast from 'react-hot-toast';
 import { customFields as authCustomFields } from 'virtual:graphweaver-auth-ui-components';
 import { customFields } from 'virtual:graphweaver-user-supplied-custom-fields';
 import { useLocation, useParams, useSearchParams } from 'wouter';
-import { Button } from '../button';
 import { DetailPanelFieldLabel } from '../detail-panel-field-label';
 import { getEntityListQueryName } from '../documents/entity-list';
 import { queryForEntityEdit } from '../documents/entity-edit';
-import { Modal } from '../modal';
-import { Spinner } from '../spinner';
 import {
 	AdminUIFilterType,
 	CustomField,
@@ -323,7 +320,7 @@ const DetailForm = ({
 				.join('\n');
 
 			// TODO EXOGW-150: instead of using toast, we should use a formik error message on the form itself
-			if (message) toast.error(message, { duration: 5000 });
+			if (message) notify.error(message, { autoClose: 5000 });
 
 			return errors;
 		},
@@ -352,7 +349,7 @@ const DetailForm = ({
 				await onSubmit(transformedValues, actions);
 			} catch (error: any) {
 				console.error(error);
-				toast.error(error.message);
+				notify.error(error.message);
 			}
 		},
 		[dataTransforms]
@@ -399,7 +396,7 @@ const DetailForm = ({
 								}
 							})}
 							<div className={styles.detailButtonContainer}>
-								<Button type="reset" disabled={isSubmitting}>
+								<Button type="reset" variant="default" disabled={isSubmitting}>
 									Cancel
 								</Button>
 								<Button
@@ -418,8 +415,6 @@ const DetailForm = ({
 		</Formik>
 	);
 };
-
-const SLIDE_ANIMATION_TIME_CSS_VAR_NAME = '--detail-panel-slide-animation-time';
 
 export const DetailPanel = () => {
 	const [open, setOpen] = useState(false);
@@ -512,23 +507,13 @@ export const DetailPanel = () => {
 	const [updateEntity] = useMutation(generateUpdateEntityMutation(selectedEntity, entityByType));
 	const [createEntity] = useMutation(generateCreateEntityMutation(selectedEntity, entityByType));
 
-	const slideAnimationTime = useMemo(() => {
-		const slideAnimationTimeCssVar = getComputedStyle(document.documentElement)
-			.getPropertyValue(SLIDE_ANIMATION_TIME_CSS_VAR_NAME)
-			.trim();
+	// Open after mounting so the drawer slides in, rather than appearing already open.
+	useEffect(() => setOpen(true), []);
 
-		const slideAnimationTime = parseInt(slideAnimationTimeCssVar);
-		return isNaN(slideAnimationTime) ? 0 : slideAnimationTime;
-	}, []);
-
-	useEffect(() => {
-		setTimeout(() => setOpen(true), slideAnimationTime);
-	}, []);
-
+	// Navigating away unmounts the panel, so wait for the drawer to slide out first.
 	const closeModal = () => {
 		clearSessionState();
 		setOpen(false);
-		setTimeout(onClose, slideAnimationTime);
 	};
 
 	const navigateToDetailForEntity = (id?: string) => {
@@ -552,11 +537,11 @@ export const DetailPanel = () => {
 					panelMode === PanelMode.EDIT ? await updateEntity(options) : await createEntity(options);
 			} catch (error: any) {
 				console.error(error);
-				return toast.error(unwrapGraphQLErrors(error), { duration: 5000 });
+				return notify.error(unwrapGraphQLErrors(error), { autoClose: 5000 });
 			}
 
 			if (!result?.data) {
-				return toast.error('No data received in response', { duration: 5000 });
+				return notify.error('No data received in response', { autoClose: 5000 });
 			}
 
 			clearSessionState();
@@ -566,11 +551,14 @@ export const DetailPanel = () => {
 				selectedEntity.name
 			}`;
 
-			toast.success(
-				<div>
+			notify.success(
+				<>
 					Item{' '}
-					<button
-						className={styles.link}
+					<Anchor
+						component="button"
+						type="button"
+						inherit
+						underline="always"
 						onClick={() =>
 							navigateToDetailForEntity(result.data?.[entityname][selectedEntity.primaryKeyField])
 						}
@@ -580,16 +568,14 @@ export const DetailPanel = () => {
 									result.data?.[entityname]?.[selectedEntity.summaryField]
 								}`
 							: result.data?.[entityname][selectedEntity.primaryKeyField]}
-					</button>{' '}
+					</Anchor>{' '}
 					has been successfully {panelMode === PanelMode.EDIT ? 'updated' : 'created'}.
-				</div>,
-				{ duration: 10_000 }
+				</>,
+				{ autoClose: 10_000 }
 			);
 		} catch (error: unknown) {
 			console.error(error);
-			toast.error(String(error), {
-				duration: 5000,
-			});
+			notify.error(String(error), { autoClose: 5000 });
 		} finally {
 			actions.setSubmitting(false);
 		}
@@ -612,56 +598,52 @@ export const DetailPanel = () => {
 
 	return (
 		<>
-			<Modal
+			<Drawer
 				key={selectedEntity.name}
-				isOpen
-				onRequestClose={closeModal}
-				shouldCloseOnEsc
-				shouldCloseOnOverlayClick
-				className={open ? clsx(styles.detailContainer, styles.slideIn) : styles.detailContainer}
+				opened={open}
+				onClose={closeModal}
+				onExitTransitionEnd={onClose}
+				position="right"
+				size="min(500px, 100vw)"
 				title={selectedEntity.name}
-				modalContent={
-					<>
-						{loading ? (
-							<Spinner />
-						) : error || data?.result === null ? (
-							<p>Failed to load entity.</p>
-						) : (
-							<DetailForm
-								initialValues={initialValues}
-								detailFields={formFields}
-								entity={selectedEntity}
-								onCancel={closeModal}
-								onSubmit={handleOnSubmit}
-								persistName={persistName}
-								isReadOnly={selectedEntity.attributes.isReadOnly}
-								panelMode={panelMode}
-							/>
-						)}
-					</>
-				}
-			/>
+			>
+				{loading ? (
+					<Center p="xl">
+						<Loader data-testid="spinner" />
+					</Center>
+				) : error || data?.result === null ? (
+					<p>Failed to load entity.</p>
+				) : (
+					<DetailForm
+						initialValues={initialValues}
+						detailFields={formFields}
+						entity={selectedEntity}
+						onCancel={closeModal}
+						onSubmit={handleOnSubmit}
+						persistName={persistName}
+						isReadOnly={selectedEntity.attributes.isReadOnly}
+						panelMode={panelMode}
+					/>
+				)}
+			</Drawer>
 			<Modal
-				isOpen={!!modalRedirectUrl}
-				hideCloseX
-				modalContent={
+				opened={!!modalRedirectUrl}
+				onClose={handleCancelLeave}
+				withCloseButton={false}
+				title="You have unsaved changes"
+				footer={
 					<>
-						<div className={styles.unsavedChangesTitle}>You have unsaved changes</div>
-						<div className={styles.unsavedChangesContent}>
-							Are you sure you want to leave this entity? Your changes will not be saved.
-						</div>
-						<div className={styles.unsavedChangesButtonRow}>
-							<Button className={styles.unsavedChangesButton} onClick={handleCancelLeave}>
-								Cancel
-							</Button>
-							<Button className={styles.unsavedChangesButton} onClick={handleConfirmLeave}>
-								Discard Changes
-							</Button>
-						</div>
+						<Button variant="default" onClick={handleCancelLeave}>
+							Cancel
+						</Button>
+						<Button color="red" onClick={handleConfirmLeave}>
+							Discard Changes
+						</Button>
 					</>
 				}
-				className={styles.unsavedChangesModal}
-			/>
+			>
+				Are you sure you want to leave this entity? Your changes will not be saved.
+			</Modal>
 		</>
 	);
 };

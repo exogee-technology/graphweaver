@@ -10,7 +10,7 @@ test('List Trace Page', async ({ page }) => {
 	await page.getByPlaceholder('Password').press('Enter');
 
 	// Close the welcome page
-	await page.getByRole('button', { name: 'Get started!' }).click();
+	await page.getByRole('link', { name: 'Get started!' }).click();
 
 	await page.getByRole('link', { name: 'Trace' }).click();
 

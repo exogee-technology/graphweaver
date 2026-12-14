@@ -1,7 +1,7 @@
 {
 	"name": "@exogee/graphweaver-example-aws-cognito",
 	"private": true,
-	"version": "2.24.1",
+	"version": "3.0.0",
 	"license": "Apache-2.0",
 	"repository": {
 		"type": "git",
@@ -23,22 +23,24 @@
 		"version": "npm version --no-git-tag-version"
 	},
 	"dependencies": {
-		"@apollo/server": "5.5.0",
-		"@as-integrations/aws-lambda": "4.0.1",
+		"@apollo/server": "5.5.4",
+		"@as-integrations/aws-lambda": "4.1.0",
 		"@exogee/graphweaver": "workspace:*",
 		"@exogee/graphweaver-admin-ui-components": "workspace:*",
 		"@exogee/graphweaver-aws": "workspace:*",
 		"@exogee/graphweaver-server": "workspace:*",
-		"dotenv": "17.2.3",
-		"graphql": "16.12.0",
-		"react": "19.3.0"
+		"@exogee/graphweaver-ui": "workspace:*",
+		"@mantine/core": "9.9.1",
+		"dotenv": "18.0.10",
+		"graphql": "16.15.0",
+		"react": "19.3.1"
 	},
 	"devDependencies": {
-		"@types/node": "26.6.2",
+		"@types/node": "26.6.12",
+		"@types/react": "19.3.3",
+		"@types/react-dom": "19.3.0",
 		"graphweaver": "workspace:*",
-		"typescript": "7.0.2",
-		"@types/react": "19.3.0",
-		"@types/react-dom": "19.3.0"
+		"typescript": "7.0.2"
 	},
 	"keywords": [
 		"graphql",

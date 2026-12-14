@@ -1,6 +1,6 @@
 {
 	"name": "@exogee/graphweaver-example-rest-with-auth",
-	"version": "2.24.1",
+	"version": "3.0.0",
 	"license": "Apache-2.0",
 	"repository": {
 		"type": "git",
@@ -17,7 +17,7 @@
 		"lib"
 	],
 	"scripts": {
-		"import-database": "dotenv -- bash ./scripts/import.sh",
+		"import-database": "dotenv-cli -- bash ./scripts/import.sh",
 		"build": "graphweaver build",
 		"start": "graphweaver start",
 		"watch": "graphweaver watch",
@@ -31,24 +31,26 @@
 		"@exogee/graphweaver-mikroorm": "workspace:*",
 		"@exogee/graphweaver-rest": "workspace:*",
 		"@exogee/graphweaver-server": "workspace:*",
-		"@mikro-orm/core": "6.6.2",
-		"@mikro-orm/mysql": "6.6.2",
-		"dotenv": "17.2.3",
+		"@exogee/graphweaver-ui": "workspace:*",
+		"@mantine/core": "9.9.1",
+		"@mikro-orm/core": "6.6.20",
+		"@mikro-orm/mysql": "6.6.20",
+		"dotenv": "18.0.10",
 		"got-cjs": "12.5.4",
-		"graphql": "16.12.0",
+		"graphql": "16.15.0",
 		"graphweaver": "workspace:*",
-		"mysql2": "3.15.3",
-		"react": "19.3.0",
-		"wouter": "3.11.0"
+		"mysql2": "3.26.6",
+		"react": "19.3.1",
+		"wouter": "3.13.0"
 	},
 	"devDependencies": {
 		"@exogee/graphweaver-config": "workspace:*",
-		"@types/node": "26.6.2",
-		"dotenv-cli": "11.0.0",
+		"@types/node": "26.6.12",
+		"@types/react": "19.3.3",
+		"@types/react-dom": "19.3.0",
+		"dotenv-cli": "11.1.0",
 		"typescript": "7.0.2",
-		"vite": "7.3.2",
-		"@types/react": "19.3.0",
-		"@types/react-dom": "19.3.0"
+		"vite": "8.4.2"
 	},
 	"keywords": [
 		"graphql",

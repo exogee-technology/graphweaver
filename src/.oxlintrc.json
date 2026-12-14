@@ -179,6 +179,33 @@
 				// node:test's describe/test return Promises; top-level suite registration is intentional.
 				"typescript/no-floating-promises": "off"
 			}
+		},
+		{
+			// graphweaver-ui must work in any React app, so it can't depend on the admin UI's
+			// data layer, router or build-time virtual modules. Pass such things in via props or context.
+			"files": ["packages/ui/src/**/*.{ts,tsx}"],
+			"rules": {
+				"no-restricted-imports": [
+					"error",
+					{
+						"patterns": [
+							{
+								"group": [
+									"@apollo/*",
+									"wouter",
+									"formik",
+									"graphql",
+									"graphql/*",
+									"virtual:*",
+									"@exogee/graphweaver-admin-ui*",
+									"@exogee/graphweaver-auth-ui-components"
+								],
+								"message": "@exogee/graphweaver-ui must not depend on the admin UI. Accept this via props or an optional context instead."
+							}
+						]
+					}
+				]
+			}
 		}
 	]
 }

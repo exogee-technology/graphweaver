@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { ResponsivePie } from '@nivo/pie';
-import { Checkbox, ComboBox, SelectMode } from '@exogee/graphweaver-admin-ui-components';
+import { Checkbox, Select } from '@mantine/core';
 import { ChartColorScheme, theme } from '../utils';
 import { useGenrePopularityQuery } from './graphql.generated';
 import { defaultPieChartControls, getPieData, PieChartControls } from './utils';
@@ -41,11 +41,10 @@ export const GenrePopularity = () => {
 				</div>
 				<div className={styles.controlItem}>
 					<label>Color scheme: </label>
-					<ComboBox
-						mode={SelectMode.SINGLE}
-						options={Object.values(ChartColorScheme).map((value) => ({ value, label: value }))}
-						onChange={(selected) => handleChange('colorScheme', selected[0].value)}
-						value={{ value: controls.colorScheme }}
+					<Select
+						data={Object.values(ChartColorScheme)}
+						onChange={(selected) => selected && handleChange('colorScheme', selected)}
+						value={controls.colorScheme}
 						placeholder="Select"
 					/>
 				</div>

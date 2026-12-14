@@ -1,9 +1,11 @@
+import { DatePicker } from '@exogee/graphweaver-ui';
 import { Field, FieldProps } from 'formik';
-import { DatePicker } from '../../date-picker';
+import { DateTime } from 'luxon';
+
 import { useDataTransform } from '../use-data-transform';
 import { AdminUIFilterType, EntityField } from '../../utils';
-import { DateTime } from 'luxon';
 import { dateTimeFieldTypes } from '../../filters';
+import { fromPickerValue, toPickerValue } from '../../filters/date-values';
 
 interface Props {
 	field: EntityField;
@@ -13,33 +15,27 @@ interface Props {
 
 export const DateField = (props: Props) => {
 	const { field, filterType, fieldType } = props;
+	const withTime = filterType === AdminUIFilterType.DATE_TIME_RANGE;
 
 	// Before we go up to the server we need to change over to a string from a Luxon date.
 	useDataTransform({
 		field,
 		transform: async (value: unknown) => {
-			const withTime =
-				filterType === AdminUIFilterType.DATE_TIME_RANGE || dateTimeFieldTypes.has(fieldType);
 			if (!value || !DateTime.isDateTime(value)) return undefined;
 
-			return withTime ? value.toISO() : value.toISODate();
+			return withTime || dateTimeFieldTypes.has(fieldType) ? value.toISO() : value.toISODate();
 		},
 	});
 
 	return (
 		<Field name={field.name}>
 			{({ field, form }: FieldProps) => (
-				<div style={{ position: 'relative' }}>
-					<DatePicker
-						onChange={(startDate) => {
-							void form.setFieldValue(field.name, startDate);
-						}}
-						isRangePicker={false}
-						startDate={field.value}
-						filterType={filterType}
-						fieldType={fieldType}
-					/>
-				</div>
+				<DatePicker
+					withTime={withTime}
+					clearable
+					value={toPickerValue(field.value, withTime)}
+					onChange={(value) => void form.setFieldValue(field.name, fromPickerValue(value))}
+				/>
 			)}
 		</Field>
 	);

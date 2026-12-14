@@ -1,5 +1,5 @@
 import { Dispatch, SetStateAction } from 'react';
-import { Checkbox, ComboBox, SelectMode } from '@exogee/graphweaver-admin-ui-components';
+import { Checkbox, Select } from '@mantine/core';
 import { BarChartControls } from '../bar-chart/utils';
 import styles from './styles.module.css';
 import { ChartColorScheme } from '../../utils';
@@ -23,11 +23,10 @@ export const BarControls = (props: Props) => {
 		<>
 			<div className={styles.controlItem}>
 				<label>Color scheme: </label>
-				<ComboBox
-					mode={SelectMode.SINGLE}
-					options={Object.values(ChartColorScheme).map((value) => ({ value, label: value }))}
-					onChange={(selected) => handleChange('colorScheme', selected[0].value)}
-					value={{ value: controls.colorScheme }}
+				<Select
+					data={Object.values(ChartColorScheme)}
+					onChange={(selected) => selected && handleChange('colorScheme', selected)}
+					value={controls.colorScheme}
 					placeholder="Select"
 				/>
 			</div>
