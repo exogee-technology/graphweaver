@@ -63,5 +63,5 @@ export const runWritableBeforeHooks = async <G>(
 
 	const items = hookParams.args?.items;
 	if (!items) throw new Error('No data specified cannot continue.');
-	return params;
+	return hookParams;
 };
