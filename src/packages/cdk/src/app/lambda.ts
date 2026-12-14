@@ -43,7 +43,7 @@ export class LambdaStack extends cdk.NestedStack {
 
 		// Create GraphQL Lambda Function
 		this.lambda = new NodejsFunction(this, `${id}LambdaFunction`, {
-			runtime: config.lambda.runtime ?? lambda.Runtime.NODEJS_20_X,
+			runtime: config.lambda.runtime ?? lambda.Runtime.NODEJS_26_X,
 			handler: config.lambda.handler ?? 'index.handler',
 			entry: config.lambda.packageName
 				? require.resolve(config.lambda.packageName)

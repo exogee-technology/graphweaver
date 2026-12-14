@@ -50,7 +50,7 @@ export const baseEsbuildConfig: BuildOptions = {
 	bundle: true,
 	sourcemap: true,
 	platform: 'node',
-	target: ['node18'],
+	target: ['node26'],
 	format: 'cjs',
 	keepNames: true,
 };

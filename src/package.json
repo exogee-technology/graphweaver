@@ -9,7 +9,7 @@
 		"url": "https://github.com/exogee-technology/graphweaver.git"
 	},
 	"engines": {
-		"node": ">=22.17",
+		"node": ">=26",
 		"pnpm": ">=9"
 	},
 	"scripts": {
