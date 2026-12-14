@@ -75,11 +75,11 @@ export const DataTable = <T extends object>({
 		enableRowSelection: true,
 		state: { sorting, rowSelection: rowSelection ?? {} },
 		onSortingChange: (updater) => {
-			const [sorted] = updater instanceof Function ? updater(sorting) : updater;
+			const [sorted] = typeof updater === 'function' ? updater(sorting) : updater;
 			if (sorted) onSortChange?.({ [sorted.id]: sorted.desc ? 'DESC' : 'ASC' });
 		},
 		onRowSelectionChange: (updater) => {
-			const selected = updater instanceof Function ? updater(rowSelection ?? {}) : updater;
+			const selected = typeof updater === 'function' ? updater(rowSelection ?? {}) : updater;
 			onRowSelectionChange?.(selected);
 		},
 		getCoreRowModel: getCoreRowModel(),

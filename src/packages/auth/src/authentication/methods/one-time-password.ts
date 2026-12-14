@@ -40,7 +40,7 @@ const config = {
 	},
 	ttl: process.env.AUTH_OTP_TTL || '1m',
 	// Wrong codes tried before the user's outstanding codes stop working and they need a new one
-	maxFailedAttempts: parseInt(process.env.AUTH_OTP_MAX_FAILED_ATTEMPTS ?? '5'),
+	maxFailedAttempts: Number.parseInt(process.env.AUTH_OTP_MAX_FAILED_ATTEMPTS ?? '5'),
 };
 
 const createCode = () =>
