@@ -75,7 +75,7 @@ jobs:
           pnpm wait-for-server &&
           pnpm test-postgres &&
           pnpm test-ui-postgres &&
-          killall node
+          pkill node
 
       - uses: actions/upload-artifact@v7
         if: always()

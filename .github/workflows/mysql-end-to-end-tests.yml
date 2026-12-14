@@ -62,4 +62,4 @@ jobs:
           pnpm start-server &
           pnpm wait-for-server &&
           pnpm test-mysql &&
-          killall node
+          pkill node

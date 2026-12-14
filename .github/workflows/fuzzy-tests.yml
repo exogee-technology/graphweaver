@@ -60,7 +60,7 @@ jobs:
           $(cd app && pnpm start) &
           pnpm wait-for-server &&
           pnpm test-fuzz &&
-          killall node
+          pkill node
 
         env:
           CI: true

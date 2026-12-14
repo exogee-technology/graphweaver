@@ -77,7 +77,7 @@ jobs:
           pnpm start-server &
           pnpm wait-for-server &&
           pnpm test-ui-auth &&
-          killall node
+          pkill node
 
       - uses: actions/upload-artifact@v7
         if: always()

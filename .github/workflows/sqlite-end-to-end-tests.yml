@@ -57,7 +57,7 @@ jobs:
           pnpm wait-for-server &&
           pnpm test-sqlite &&
           pnpm test-ui-sqlite &&
-          killall node
+          pkill node
 
       - name: Add Native Module
         # This step is expected to fail, as sqlite3 contains native code. The app has to import it:
