@@ -3,7 +3,7 @@ import {
 	ReadableSpan,
 	SimpleSpanProcessor,
 	SpanProcessor,
-} from '@opentelemetry/sdk-trace-base';
+} from '@opentelemetry/sdk-trace';
 import { context } from '@opentelemetry/api';
 import {
 	ExportResult,
@@ -88,4 +88,4 @@ export class JsonSpanExporter implements SpanExporter {
 }
 
 export const JsonSpanProcessor = (dataProvider: BackendProvider<unknown>): SpanProcessor =>
-	new SimpleSpanProcessor(new JsonSpanExporter(dataProvider));
+	new SimpleSpanProcessor({ exporter: new JsonSpanExporter(dataProvider) });
