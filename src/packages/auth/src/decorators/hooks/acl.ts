@@ -17,6 +17,7 @@ import {
 	assertUserCanPerformRequestedAction,
 	assertUserHasAccessToField,
 	checkAuthorization,
+	checkEntityPermission,
 	getACL,
 	getAccessFilter,
 	isPopulatedFilter,
@@ -462,7 +463,36 @@ export const beforeCreateOrUpdate = (
 		const accessFilter = await getAccessFilter(acl, accessType);
 		// Check if the filter has values and then assert we are in a transaction
 		// You can only use a filter in this way when you are in a transaction
-		if (isPopulatedFilter(accessFilter)) assertTransactional(params.transactional);
+		if (isPopulatedFilter(accessFilter)) {
+			assertTransactional(params.transactional);
+
+			// The after hook checks each row as it is once written. An update must also be checked
+			// against each row as it is now, or a user could take over a row they can't update by
+			// writing it into their own filter, such as by setting its owner to themselves.
+			if (accessType === AccessType.Update) {
+				const entityMetadata = graphweaverMetadata.getEntityByName(gqlEntityTypeName);
+				if (!entityMetadata) {
+					throw new Error(`Could not locate entity '${gqlEntityTypeName}' by name.`);
+				}
+				const primaryKeyField = graphweaverMetadata.primaryKeyFieldForEntity(
+					entityMetadata
+				) as keyof G;
+
+				const ids = (params.args.items ?? [])
+					.map((item) => item?.[primaryKeyField])
+					.filter((id) => id !== undefined && id !== null);
+				await Promise.all(
+					ids.map((id) =>
+						checkEntityPermission(
+							gqlEntityTypeName,
+							id as string | number,
+							AccessType.Update,
+							params.transactional
+						)
+					)
+				);
+			}
+		}
 
 		return params;
 	};

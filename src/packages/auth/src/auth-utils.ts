@@ -223,10 +223,11 @@ export async function checkEntityPermission<G = unknown, D = unknown>(
 	if (!entityMetadata) throw new Error(`Could not locate metadata for '${entityName}' entity.`);
 	const primaryKeyField = graphweaverMetadata.primaryKeyFieldForEntity(entityMetadata);
 
-	// Some filters will work by filtering by ID so we need to check that they match
+	// Some filters will work by filtering by ID so we need to check that they match. IDs from
+	// GraphQL input are strings, so compare them as strings.
 	if (
 		Object(accessFilter).hasOwnProperty(primaryKeyField) &&
-		Object(accessFilter)[primaryKeyField] !== id
+		String(Object(accessFilter)[primaryKeyField]) !== String(id)
 	) {
 		logger.trace('Raising ForbiddenError: Request rejected because ID based filter did not match');
 		throw new ForbiddenError(GENERIC_AUTH_ERROR_MESSAGE);
