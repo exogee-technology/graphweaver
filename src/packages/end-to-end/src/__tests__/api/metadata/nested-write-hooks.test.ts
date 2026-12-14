@@ -2,7 +2,6 @@ import { beforeEach, describe, test } from 'node:test';
 import gql from 'graphql-tag';
 import assert from 'assert';
 import Graphweaver from '@exogee/graphweaver-server';
-import { apollo } from '@exogee/graphweaver-server/apollo';
 import {
 	BaseDataProvider,
 	CreateOrUpdateHookParams,
@@ -119,7 +118,7 @@ class Track {
 	album?: Album;
 }
 
-const graphweaver = new Graphweaver({ engine: apollo() });
+const graphweaver = new Graphweaver();
 
 const execute = async (query: ReturnType<typeof gql>, variables?: Record<string, unknown>) => {
 	const response = await graphweaver.executeOperation({ query, variables });
