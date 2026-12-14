@@ -21,6 +21,7 @@ import {
 	LogRequests,
 	corsPlugin,
 	dedupeGraphQL,
+	trustedDocumentBodies,
 	trustedDocumentsPlugin,
 } from './apollo-plugins';
 import {
@@ -153,7 +154,12 @@ export default class Graphweaver<TContext extends BaseContext> {
 			includeStacktraceInErrorResponses: process.env.IS_OFFLINE === 'true',
 		});
 
-		if (isTraceable()) enableTracing(this.server);
+		if (isTraceable()) {
+			enableTracing(
+				this.server,
+				enforceTrustedDocuments ? trustedDocumentBodies(trustedDocuments!.manifest) : undefined
+			);
+		}
 	}
 
 	public handler(): AWSLambda.APIGatewayProxyHandler {

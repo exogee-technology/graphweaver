@@ -2,7 +2,12 @@ import { describe, it, expect } from 'vitest';
 import { HeaderMap } from '@apollo/server';
 import type { GraphQLRequestListener } from '@apollo/server';
 
-import { trustedDocumentsPlugin, TRUSTED_DOCUMENT_REJECTED } from './trusted-documents';
+import {
+	documentIdFromExtensions,
+	trustedDocumentBodies,
+	trustedDocumentsPlugin,
+	TRUSTED_DOCUMENT_REJECTED,
+} from './trusted-documents';
 import type { TrustedDocumentAllowList, TrustedDocumentManifest } from '../config';
 
 const WEB_QUERY = 'query Tasks {\n  tasks {\n    id\n  }\n}';
@@ -212,5 +217,33 @@ describe('trustedDocumentsPlugin', () => {
 		const { error } = await run({ documentId: 'nope' });
 
 		expect(error.extensions.code).not.toBe('FORBIDDEN');
+	});
+});
+
+describe('documentIdFromExtensions', () => {
+	it("reads Apollo's persisted query hash", () => {
+		expect(documentIdFromExtensions({ persistedQuery: { version: 1, sha256Hash: WEB_ID } })).toBe(
+			WEB_ID
+		);
+	});
+
+	it('reads a documentId', () => {
+		expect(documentIdFromExtensions({ documentId: WEB_ID })).toBe(WEB_ID);
+	});
+
+	it('is undefined for a request without one', () => {
+		expect(documentIdFromExtensions(undefined)).toBeUndefined();
+		expect(documentIdFromExtensions({})).toBeUndefined();
+	});
+});
+
+describe('trustedDocumentBodies', () => {
+	it('has the body of every document, whichever list it is in', () => {
+		expect(trustedDocumentBodies(manifest)).toEqual(
+			new Map([
+				[WEB_ID, WEB_QUERY],
+				[MOBILE_ID, MOBILE_QUERY],
+			])
+		);
 	});
 });
