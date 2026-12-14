@@ -29,12 +29,12 @@ export class ChangeTracker implements EventSubscriber {
 				const changeData = {
 					type: cs.type,
 					entityId: cs.entity.id,
-					entityType: cs.name,
+					entityType: cs.meta.className,
 					createdAt: new Date(),
 					createdBy: AuthenticationContext.currentUser,
 					data,
 				};
-				change = await em.getDriver().nativeInsert(AuditChange.name, changeData, trx);
+				change = await em.getDriver().nativeInsert(AuditChange, changeData, trx);
 			}
 
 			const entity = cs.entity;
@@ -46,7 +46,7 @@ export class ChangeTracker implements EventSubscriber {
 						relatedEntityId: re.id,
 						relatedEntityType: re.entityType,
 					};
-					await em.getDriver().nativeInsert(AuditRelatedEntityChange.name, relatedEntityData, trx);
+					await em.getDriver().nativeInsert(AuditRelatedEntityChange, relatedEntityData, trx);
 				}
 			}
 		}

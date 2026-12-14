@@ -1,4 +1,5 @@
-import { BigIntType, Entity, ManyToOne, Property, Ref } from '@mikro-orm/core';
+import { BigIntType, Ref } from '@mikro-orm/core';
+import { Entity, ManyToOne, Property } from '@mikro-orm/decorators/legacy';
 import { Customer } from './customer';
 
 @Entity({ expression: 'SELECT CustomerId, Total FROM TotalInvoicesByCustomer' })

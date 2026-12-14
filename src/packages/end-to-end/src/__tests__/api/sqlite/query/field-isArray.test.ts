@@ -2,15 +2,14 @@ import { test } from 'node:test';
 import gql from 'graphql-tag';
 import assert from 'assert';
 import Graphweaver from '@exogee/graphweaver-server';
+import { ArrayType, Collection } from '@mikro-orm/core';
 import {
-	ArrayType,
 	Entity as DataEntity,
-	Collection,
 	ManyToOne,
 	OneToMany,
 	PrimaryKey,
 	Property,
-} from '@mikro-orm/core';
+} from '@mikro-orm/decorators/legacy';
 import { Field, ID, Entity, RelationshipField, AdminUiEntityMetadata } from '@exogee/graphweaver';
 import { ConnectionManager, MikroBackendProvider } from '@exogee/graphweaver-mikroorm';
 

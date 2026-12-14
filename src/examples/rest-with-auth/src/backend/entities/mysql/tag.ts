@@ -1,4 +1,5 @@
-import { BigIntType, Entity, PrimaryKey, Property, ManyToMany, Collection } from '@mikro-orm/core';
+import { BigIntType, Collection } from '@mikro-orm/core';
+import { Entity, PrimaryKey, Property, ManyToMany } from '@mikro-orm/decorators/legacy';
 
 import { Task } from './task';
 

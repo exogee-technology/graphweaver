@@ -1,5 +1,6 @@
 import { ExternalIdField } from '@exogee/graphweaver-mikroorm';
-import { BigIntType, Entity, PrimaryKey, Property } from '@mikro-orm/core';
+import { BigIntType } from '@mikro-orm/core';
+import { Entity, PrimaryKey, Property } from '@mikro-orm/decorators/legacy';
 
 @Entity()
 export class Task {

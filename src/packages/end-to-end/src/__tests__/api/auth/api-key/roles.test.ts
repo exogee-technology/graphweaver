@@ -16,14 +16,8 @@ import {
 } from '@exogee/graphweaver-auth';
 import { MikroBackendProvider, ConnectionManager } from '@exogee/graphweaver-mikroorm';
 import { SqliteDriver } from '@mikro-orm/sqlite';
-import {
-	BigIntType,
-	Enum,
-	EnumArrayType,
-	Entity as OrmEntity,
-	PrimaryKey,
-	Property,
-} from '@mikro-orm/core';
+import { BigIntType, EnumArrayType } from '@mikro-orm/core';
+import { Enum, Entity as OrmEntity, PrimaryKey, Property } from '@mikro-orm/decorators/legacy';
 
 enum Roles {
 	LIGHT_SIDE = 'LIGHT_SIDE',
@@ -111,7 +105,7 @@ describe('Role Assignment for API Key Authentication', () => {
 	before(async () => {
 		await ConnectionManager.connect('InMemory', connection);
 		const database = ConnectionManager.database('InMemory');
-		await database?.orm.schema.createSchema();
+		await database?.orm.schema.create();
 
 		// Standard working test API Key
 		const testLightSideApiKey = database?.em.create(OrmApiKey, {
@@ -121,7 +115,7 @@ describe('Role Assignment for API Key Authentication', () => {
 			revoked: false,
 			roles: [Roles.LIGHT_SIDE],
 		});
-		if (testLightSideApiKey) void database?.em.persistAndFlush(testLightSideApiKey);
+		if (testLightSideApiKey) void database?.em.persist(testLightSideApiKey).flush();
 
 		const testDarkSideApiKey = database?.em.create(OrmApiKey, {
 			key: 'test_darkside',
@@ -130,7 +124,7 @@ describe('Role Assignment for API Key Authentication', () => {
 			revoked: false,
 			roles: [Roles.DARK_SIDE],
 		});
-		if (testDarkSideApiKey) void database?.em.persistAndFlush(testDarkSideApiKey);
+		if (testDarkSideApiKey) void database?.em.persist(testDarkSideApiKey).flush();
 	});
 
 	test('should create task successfully when dark side has all permissions.', async () => {

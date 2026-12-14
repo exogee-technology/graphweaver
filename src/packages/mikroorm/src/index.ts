@@ -37,7 +37,6 @@ export {
 	EntityManager,
 	EntityRepository,
 	LockMode,
-	PrimaryKey,
 	QueryFlag,
 	QueryOrder,
 	Reference,
@@ -46,3 +45,4 @@ export {
 	Utils,
 	wrap,
 } from '@mikro-orm/core';
+export { PrimaryKey } from '@mikro-orm/decorators/legacy';

@@ -9,7 +9,7 @@
 		"url": "https://github.com/exogee-technology/graphweaver.git"
 	},
 	"engines": {
-		"node": ">=22",
+		"node": ">=22.17",
 		"pnpm": ">=9"
 	},
 	"scripts": {
@@ -48,12 +48,13 @@
 		"overrides": {
 			"d3-color": "3.1.1",
 			"@babel/traverse": "7.29.18",
-			"@mikro-orm/core": "6.6.20",
-			"@mikro-orm/knex": "6.6.20",
-			"@mikro-orm/mssql": "6.6.20",
-			"@mikro-orm/postgresql": "6.6.20",
-			"@mikro-orm/mysql": "6.6.20",
-			"@mikro-orm/sqlite": "6.6.20",
+			"@mikro-orm/core": "7.2.14",
+			"@mikro-orm/decorators": "7.2.14",
+			"@mikro-orm/sql": "7.2.14",
+			"@mikro-orm/mssql": "7.2.14",
+			"@mikro-orm/postgresql": "7.2.14",
+			"@mikro-orm/mysql": "7.2.14",
+			"@mikro-orm/sqlite": "7.2.14",
 			"graphql": "16.15.0"
 		},
 		"peerDependencyRules": {

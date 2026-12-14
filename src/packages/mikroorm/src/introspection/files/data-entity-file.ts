@@ -39,6 +39,7 @@ import { isEntityWithSinglePrimaryKey } from '../generate';
 
 export class DataEntityFile extends BaseFile {
 	protected readonly coreImports = new Set<string>();
+	protected readonly decoratorImports = new Set<string>();
 	protected readonly entityImports = new Set<string>();
 
 	constructor(
@@ -104,9 +105,12 @@ export class DataEntityFile extends BaseFile {
 
 		let file = ``;
 
-		this.coreImports.add('Entity');
+		this.decoratorImports.add('Entity');
 		const imports = [
-			`import { ${[...this.coreImports].sort().join(', ')} } from '@mikro-orm/core';`,
+			...(this.coreImports.size
+				? [`import { ${[...this.coreImports].sort().join(', ')} } from '@mikro-orm/core';`]
+				: []),
+			`import { ${[...this.decoratorImports].sort().join(', ')} } from '@mikro-orm/decorators/legacy';`,
 		];
 		const entityImports = [...this.entityImports].filter((e) => e !== this.meta.className);
 		entityImports.sort().forEach((entity) => {
@@ -222,7 +226,7 @@ export class DataEntityFile extends BaseFile {
 		const padding = '\t';
 		const options = {} as Dictionary;
 		let decorator = this.getDecoratorType(prop);
-		this.coreImports.add(decorator.substring(1));
+		this.decoratorImports.add(decorator.substring(1));
 
 		if (prop.kind === ReferenceKind.MANY_TO_MANY) {
 			this.getManyToManyDecoratorOptions(options, prop);
@@ -256,12 +260,12 @@ export class DataEntityFile extends BaseFile {
 			const ret: string[] = [];
 
 			if (prop.index) {
-				this.coreImports.add('Index');
+				this.decoratorImports.add('Index');
 				ret.push(`@Index({ name: '${prop.index}' })`);
 			}
 
 			if (prop.unique) {
-				this.coreImports.add('Unique');
+				this.decoratorImports.add('Unique');
 				ret.push(`@Unique({ name: '${prop.unique}' })`);
 			}
 

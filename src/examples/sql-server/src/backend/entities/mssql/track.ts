@@ -1,13 +1,12 @@
+import { Collection, Ref } from '@mikro-orm/core';
 import {
-	Collection,
 	Entity,
 	ManyToMany,
 	ManyToOne,
 	OneToMany,
 	PrimaryKey,
 	Property,
-	Ref,
-} from '@mikro-orm/core';
+} from '@mikro-orm/decorators/legacy';
 import { Album } from './album';
 import { Genre } from './genre';
 import { InvoiceLine } from './invoice-line';

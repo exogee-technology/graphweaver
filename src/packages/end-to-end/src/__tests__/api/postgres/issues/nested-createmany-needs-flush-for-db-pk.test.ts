@@ -13,17 +13,14 @@ import { after, before, beforeEach, describe, test } from 'node:test';
 import gql from 'graphql-tag';
 import assert from 'node:assert';
 import Graphweaver from '@exogee/graphweaver-server';
+import { BigIntType, Collection, EntityManager, Ref } from '@mikro-orm/core';
 import {
 	Entity as DataEntity,
-	BigIntType,
-	Collection,
-	EntityManager,
-	Ref,
 	ManyToOne,
 	OneToMany,
 	PrimaryKey,
 	Property,
-} from '@mikro-orm/core';
+} from '@mikro-orm/decorators/legacy';
 import { Field, ID, Entity, RelationshipField } from '@exogee/graphweaver';
 import { ConnectionManager, MikroBackendProvider } from '@exogee/graphweaver-mikroorm';
 import { PostgreSqlDriver } from '@mikro-orm/postgresql';

@@ -1,4 +1,5 @@
-import { BigIntType, Enum, Entity, PrimaryKey, Property } from '@mikro-orm/core';
+import { BigIntType } from '@mikro-orm/core';
+import { Enum, Entity, PrimaryKey, Property } from '@mikro-orm/decorators/legacy';
 
 export enum UserStatus {
 	ACTIVE = 'active',

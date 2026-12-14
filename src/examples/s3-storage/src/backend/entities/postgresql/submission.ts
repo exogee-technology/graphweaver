@@ -1,4 +1,5 @@
-import { BigIntType, Entity, OneToOne, PrimaryKey, Property } from '@mikro-orm/core';
+import { BigIntType } from '@mikro-orm/core';
+import { Entity, OneToOne, PrimaryKey, Property } from '@mikro-orm/decorators/legacy';
 import { ImageNote } from './image-note';
 
 @Entity()

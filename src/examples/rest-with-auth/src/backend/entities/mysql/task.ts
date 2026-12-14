@@ -1,12 +1,5 @@
-import {
-	BigIntType,
-	Entity,
-	PrimaryKey,
-	Property,
-	ManyToMany,
-	Collection,
-	Enum,
-} from '@mikro-orm/core';
+import { BigIntType, Collection } from '@mikro-orm/core';
+import { Entity, PrimaryKey, Property, ManyToMany, Enum } from '@mikro-orm/decorators/legacy';
 import { ExternalIdField } from '@exogee/graphweaver-mikroorm';
 
 import { Tag } from './tag';

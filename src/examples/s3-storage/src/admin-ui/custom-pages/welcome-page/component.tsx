@@ -29,7 +29,8 @@ export const WelcomePage = () => (
 			showLineNumbers
 			customStyle={{ background: 'hsl(264, 40%, 10%)' }}
 		>
-			{`import { BigIntType, Entity, PrimaryKey, Property } from '@mikro-orm/core';
+			{`import { BigIntType } from '@mikro-orm/core';
+import { Entity, PrimaryKey, Property } from '@mikro-orm/decorators/legacy';
 
 @Entity()
 export class Submission {

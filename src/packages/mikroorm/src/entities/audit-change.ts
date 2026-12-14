@@ -1,14 +1,5 @@
-import {
-	BigIntType,
-	ChangeSetType,
-	Collection,
-	Entity,
-	Enum,
-	Index,
-	OneToMany,
-	PrimaryKey,
-	Property,
-} from '@mikro-orm/core';
+import { BigIntType, ChangeSetType, Collection } from '@mikro-orm/core';
+import { Entity, Enum, Index, OneToMany, PrimaryKey, Property } from '@mikro-orm/decorators/legacy';
 
 import { AuditRelatedEntityChange } from './audit-related-entity-change';
 

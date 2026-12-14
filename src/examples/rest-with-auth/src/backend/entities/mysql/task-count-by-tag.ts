@@ -1,4 +1,5 @@
-import { BigIntType, Entity, ManyToOne, Property, Ref } from '@mikro-orm/core';
+import { BigIntType, Ref } from '@mikro-orm/core';
+import { Entity, ManyToOne, Property } from '@mikro-orm/decorators/legacy';
 import { Tag } from './tag';
 
 // You can use these kinds of virtual entities (https://mikro-orm.io/docs/virtual-entities)
