@@ -1267,11 +1267,11 @@ importers:
         specifier: 3.14.1
         version: 3.14.1(@types/react@19.3.3)(graphql-ws@6.5.0(graphql@17.1.0)(ws@8.23.2))(graphql@17.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(subscriptions-transport-ws@0.11.0(graphql@17.1.0))
       '@azure/msal-browser':
-        specifier: 4.30.0
-        version: 4.30.0
+        specifier: 5.31.1
+        version: 5.31.1
       '@azure/msal-react':
         specifier: 3.0.29
-        version: 3.0.29(@azure/msal-browser@4.30.0)(react@19.3.1)
+        version: 3.0.29(@azure/msal-browser@5.31.1)(react@19.3.1)
       '@exogee/graphweaver-ui':
         specifier: workspace:*
         version: link:../ui
@@ -2636,16 +2636,8 @@ packages:
     resolution: {integrity: sha512-rbAE25KUfjU/s3XHUdJgceoCP5dEOpMx85J04kF+QMdta73XkuG9JGHHinch+XIoKpBdqljin+KqURpJriSzLA==}
     engines: {node: '>=22.0.0'}
 
-  '@azure/msal-browser@4.30.0':
-    resolution: {integrity: sha512-HBBKfbZkMVzzF5bofvS1cXuNHFVc+gt4/HOnCmG/0hsHuZRJvJvDg/+7nTwIpoqvJc8BQp5o23rBUfisOLxR+w==}
-    engines: {node: '>=0.8.0'}
-
-  '@azure/msal-browser@5.31.2':
-    resolution: {integrity: sha512-nLoWuabcj67wiefYFryIXFlWUd9bm7Klv6+l7GmuhKBZ9WVqvRSYoYlqAOVMDgaPpXjhzrnAUeKE0dIZEr/nfQ==}
-    engines: {node: '>=0.8.0'}
-
-  '@azure/msal-common@15.17.0':
-    resolution: {integrity: sha512-VQ5/gTLFADkwue+FohVuCqlzFPUq4xSrX8jeZe+iwZuY6moliNC8xt86qPVNYdtbQfELDf2Nu6LI+demFPHGgw==}
+  '@azure/msal-browser@5.31.1':
+    resolution: {integrity: sha512-DUthLEckBls+DlmJ0gHGJCNx/DH6uPup81v6l9jH1DIz8KPiMuPXfA4Ri4hGel7bwqkvHQW1Ln0vJqfZOQdmbQ==}
     engines: {node: '>=0.8.0'}
 
   '@azure/msal-common@16.18.0':
@@ -12047,7 +12039,7 @@ snapshots:
       '@azure/core-tracing': 1.4.0
       '@azure/core-util': 1.14.0
       '@azure/logger': 1.4.0
-      '@azure/msal-browser': 5.31.2
+      '@azure/msal-browser': 5.31.1
       '@azure/msal-node': 7.2.4
       open: 11.0.4
       tslib: 2.9.1
@@ -12090,15 +12082,9 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@azure/msal-browser@4.30.0':
-    dependencies:
-      '@azure/msal-common': 15.17.0
-
-  '@azure/msal-browser@5.31.2':
+  '@azure/msal-browser@5.31.1':
     dependencies:
       '@azure/msal-common': 16.18.0
-
-  '@azure/msal-common@15.17.0': {}
 
   '@azure/msal-common@16.18.0': {}
 
@@ -12107,9 +12093,9 @@ snapshots:
       '@azure/msal-common': 16.18.0
       jsonwebtoken: 9.0.3
 
-  '@azure/msal-react@3.0.29(@azure/msal-browser@4.30.0)(react@19.3.1)':
+  '@azure/msal-react@3.0.29(@azure/msal-browser@5.31.1)(react@19.3.1)':
     dependencies:
-      '@azure/msal-browser': 4.30.0
+      '@azure/msal-browser': 5.31.1
       react: 19.3.1
 
   '@babel/code-frame@7.29.17':
