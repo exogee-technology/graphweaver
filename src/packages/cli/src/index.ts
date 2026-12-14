@@ -325,16 +325,22 @@ void yargs
 					config().trustedDocuments?.allowLists ?? {}
 				).flatMap((allowList) => (Array.isArray(allowList) ? allowList : allowList.paths));
 
+				// chokidar no longer accepts globs, so watch directories, which it watches recursively.
+				// For a glob, that's the directory it starts from.
+				const directoryOf = (pattern: string) => {
+					const segments = pattern.split(/[\\/]/);
+					const firstGlob = segments.findIndex((segment) => /[*?[\]{}!]/.test(segment));
+					return firstGlob === -1 ? pattern : segments.slice(0, firstGlob).join('/') || '.';
+				};
+
 				// Watch the directory for file changes
 				const watcher = chokidar.watch(
 					[
-						'./src/**',
-						...(codegenOptions?.watchForFileChangesInPaths
-							? codegenOptions.watchForFileChangesInPaths.map((filePath: string) =>
-									path.join(filePath, '/**')
-								)
-							: []),
-						...trustedDocumentPaths,
+						...new Set([
+							'./src',
+							...(codegenOptions?.watchForFileChangesInPaths ?? []),
+							...trustedDocumentPaths.map(directoryOf),
+						]),
 					],
 					{
 						// Without this, chokidar fires `add` for every existing file as it scans, and
@@ -346,6 +352,10 @@ void yargs
 							/__generated__/,
 							/.*\.generated\.tsx$/,
 							/.*\.generated\.ts$/,
+							// What a rebuild writes, which mustn't trigger another rebuild
+							/(^|[\\/])\.graphweaver([\\/]|$)/,
+							/(^|[\\/])dist([\\/]|$)/,
+							/(^|[\\/])\.git([\\/]|$)/,
 						],
 					}
 				);
