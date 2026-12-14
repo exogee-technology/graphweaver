@@ -1,0 +1,6 @@
+# Builds the Storybook published at storybook.graphweaver.com and in pull request deploy previews.
+# Settings here override the build settings in the Netlify app. Netlify's base directory is `src`.
+[build]
+  # Build every workspace package the admin UI components depend on, then the Storybooks.
+  command = "pnpm turbo build --filter='@exogee/graphweaver-admin-ui-components^...' && pnpm -r build-storybook"
+  publish = "packages/admin-ui-components/storybook-static"
