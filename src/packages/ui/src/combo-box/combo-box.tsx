@@ -10,7 +10,7 @@ import {
 	useCombobox,
 } from '@mantine/core';
 import { useDebouncedValue } from '@mantine/hooks';
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 
 import styles from './styles.module.css';
 import type { ComboBoxOption, ComboBoxProps } from './types';
@@ -54,6 +54,17 @@ export const ComboBox = <V = string,>(props: ComboBoxProps<V>) => {
 	});
 
 	const [search, setSearch] = useState('');
+
+	// Focus opens the list, except for the autofocus a form gives its first field as it opens: that
+	// would cover the fields below before the user has done anything.
+	const skipNextFocusOpen = useRef(!!autoFocus);
+	const handleFocus = () => {
+		if (skipNextFocusOpen.current) {
+			skipNextFocusOpen.current = false;
+			return;
+		}
+		combobox.openDropdown();
+	};
 	const [debouncedSearch] = useDebouncedValue(search, searchDebounceMs);
 	const remote = useRemoteOptions(loadOptions, debouncedSearch, combobox.dropdownOpened);
 
@@ -154,7 +165,7 @@ export const ComboBox = <V = string,>(props: ComboBoxProps<V>) => {
 									pointer={!searchable}
 									value={search}
 									placeholder={props.value.length === 0 ? placeholder : undefined}
-									onFocus={() => combobox.openDropdown()}
+									onFocus={handleFocus}
 									onBlur={() => combobox.closeDropdown()}
 									onChange={handleSearchChange}
 									onKeyDown={(event) => {
@@ -195,7 +206,7 @@ export const ComboBox = <V = string,>(props: ComboBoxProps<V>) => {
 					rightSection={rightSection}
 					rightSectionPointerEvents={showClearButton && !remote.loading ? 'all' : 'none'}
 					onClick={() => combobox.openDropdown()}
-					onFocus={() => combobox.openDropdown()}
+					onFocus={handleFocus}
 					onBlur={() => combobox.closeDropdown()}
 					onChange={handleSearchChange}
 					wrapperProps={{ 'data-testid': testId }}
