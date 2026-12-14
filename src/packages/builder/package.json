@@ -21,7 +21,7 @@
 	"main": "lib/index.js",
 	"source": "src/index.ts",
 	"dependencies": {
-		"@apollo/client": "3.14.1",
+		"@apollo/client": "4.3.10",
 		"@exogee/graphweaver-admin-ui": "workspace:*",
 		"@exogee/graphweaver-admin-ui-components": "workspace:*",
 		"@exogee/graphweaver-apollo-client": "workspace:*",
