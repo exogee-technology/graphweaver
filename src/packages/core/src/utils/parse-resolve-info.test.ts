@@ -79,4 +79,27 @@ describe('parseResolveInfo', () => {
 		expect(artistFields(tree)).toEqual(['albums']);
 		expect(Object.keys(tree?.fieldsByTypeName.Named ?? {})).toEqual(['name']);
 	});
+
+	test('keeps each argument as the client sent it, out of sight of logs and comparisons', async () => {
+		const tree = await resolveTreeFor(
+			`query ($limit: Int!) { artist { literal: albums(limit: 2) { year } variable: albums(limit: $limit) { year } } }`,
+			{ limit: 3 }
+		);
+		const { literal, variable } = tree?.fieldsByTypeName.Artist ?? {};
+
+		expect(literal.argumentSources?.limit).toMatchObject({
+			node: { kind: 'IntValue', value: '2' },
+		});
+		expect(String(literal.argumentSources?.limit.type)).toBe('Int');
+		expect(literal.argumentSources?.limit.variableValue).toBeUndefined();
+
+		expect(variable.argumentSources?.limit).toMatchObject({
+			node: { kind: 'Variable', name: { value: 'limit' } },
+			variableValue: 3,
+		});
+		expect(String(variable.argumentSources?.limit.type)).toBe('Int!');
+
+		expect(Object.keys(literal)).not.toContain('argumentSources');
+		expect(JSON.stringify(literal)).not.toContain('IntValue');
+	});
 });

@@ -1,4 +1,5 @@
 import {
+	ArgumentSource,
 	CreateOrUpdateHookParams,
 	DeleteHookParams,
 	EntityMetadata,
@@ -116,11 +117,23 @@ const assertUserCanPerformRequest = async <G, TContext extends AuthorizationCont
 	}
 
 	const permissionsFromInputArgs = args?.items
-		? generatePermissionListFromArgs()(gqlEntityTypeName, args.items, accessType)
+		? generatePermissionListFromArgs()(
+				gqlEntityTypeName,
+				args.items,
+				accessType,
+				false,
+				fields?.argumentSources?.input
+			)
 		: [];
 
 	const permissionsFromFilterArgs = args?.filter
-		? generatePermissionListFromArgs()(gqlEntityTypeName, [args.filter], accessType, true)
+		? generatePermissionListFromArgs()(
+				gqlEntityTypeName,
+				[args.filter],
+				accessType,
+				true,
+				fields?.argumentSources?.filter
+			)
 		: [];
 
 	const permissionsList = new Set([
@@ -279,6 +292,7 @@ const getFilterArgumentsOnFields = (entityMetadata: EntityMetadata, resolveTree:
 					field: {
 						name: filterKey,
 						location: FieldLocation.NESTED_FILTER,
+						argument: resolveTree.argumentSources?.filter,
 					},
 					accessType: AccessType.Read,
 					type: RequirePermissionType.FIELD,
@@ -341,7 +355,8 @@ const generatePermissionListFromArgs = <G>() => {
 		entityName: string,
 		argumentNode: Partial<G>[],
 		accessType: AccessType,
-		filter: boolean = false
+		filter: boolean = false,
+		argument?: ArgumentSource
 	) => {
 		for (const node of argumentNode) {
 			if (filter) {
@@ -421,7 +436,8 @@ const generatePermissionListFromArgs = <G>() => {
 							relatedEntityMetadata.name,
 							[relationshipNode],
 							relationshipAccessType,
-							filter
+							filter,
+							argument
 						);
 					}
 				} else {
@@ -430,6 +446,7 @@ const generatePermissionListFromArgs = <G>() => {
 						field: {
 							name: key,
 							location: filter ? FieldLocation.FILTER : FieldLocation.INPUT,
+							argument,
 						},
 						accessType: filter ? AccessType.Read : accessType,
 						type: RequirePermissionType.FIELD,

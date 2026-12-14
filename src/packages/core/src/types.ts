@@ -12,7 +12,7 @@ import { EntityMetadata } from './metadata';
 
 export type { Instrumentation } from '@opentelemetry/instrumentation';
 export type { GraphQLResolveInfo } from 'graphql';
-export type { FieldsByTypeName, ResolveTree } from './utils/parse-resolve-info';
+export type { ArgumentSource, FieldsByTypeName, ResolveTree } from './utils/parse-resolve-info';
 
 export type BaseContext = object;
 

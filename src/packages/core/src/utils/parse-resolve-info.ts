@@ -7,11 +7,15 @@ import {
 	FieldNode,
 	FragmentDefinitionNode,
 	GraphQLCompositeType,
+	GraphQLField,
 	GraphQLIncludeDirective,
+	GraphQLInputType,
 	GraphQLResolveInfo,
 	GraphQLSkipDirective,
 	InlineFragmentNode,
+	Kind,
 	SelectionNode,
+	ValueNode,
 	getArgumentValues,
 	getDirectiveValues,
 	getNamedType,
@@ -25,11 +29,28 @@ export interface FieldsByTypeName {
 	};
 }
 
+/**
+ * An argument as the client sent it, before graphql coerced it into `args`.
+ */
+export interface ArgumentSource {
+	/** The argument as written in the operation: a literal value, or a reference to a variable. */
+	node: ValueNode;
+	/** The type the client's value was checked against: the variable's declared type for a variable, otherwise the argument's. */
+	type: GraphQLInputType;
+	/** For an argument passed as a variable, the variable's value as the client sent it. */
+	variableValue?: unknown;
+}
+
 export interface ResolveTree {
 	name: string;
 	alias: string;
 	args: { [argName: string]: unknown };
 	fieldsByTypeName: FieldsByTypeName;
+	/**
+	 * The arguments as the client sent them, keyed by argument name, so an error about an argument
+	 * can describe what the client wrote. Not enumerable, so it stays out of logs and comparisons.
+	 */
+	readonly argumentSources?: { [argName: string]: ArgumentSource };
 }
 
 const isExcludedByDirective = (info: GraphQLResolveInfo, node: SelectionNode) => {
@@ -38,6 +59,34 @@ const isExcludedByDirective = (info: GraphQLResolveInfo, node: SelectionNode) =>
 
 	const include = getDirectiveValues(GraphQLIncludeDirective, node, info.variableValues);
 	return include?.if === false;
+};
+
+const argumentSourcesFor = (
+	info: GraphQLResolveInfo,
+	field: GraphQLField<unknown, unknown>,
+	node: FieldNode
+) => {
+	const sources: { [argName: string]: ArgumentSource } = {};
+
+	for (const argumentNode of node.arguments ?? []) {
+		const name = argumentNode.name.value;
+		const definition = field.args.find((arg) => arg.name === name);
+		if (!definition) continue;
+
+		const value = argumentNode.value;
+		if (value.kind === Kind.VARIABLE) {
+			const variable = info.variableValues.sources[value.name.value];
+			sources[name] = {
+				node: value,
+				type: variable?.signature.type ?? definition.type,
+				variableValue: variable?.value,
+			};
+		} else {
+			sources[name] = { node: value, type: definition.type };
+		}
+	}
+
+	return sources;
 };
 
 const addField = (
@@ -61,12 +110,17 @@ const addField = (
 	const alias = node.alias?.value ?? name;
 	const fieldsOfParent = (tree[parentType.name] ??= {});
 
-	fieldsOfParent[alias] ??= {
-		name,
-		alias,
-		args: getArgumentValues(field, node, info.variableValues),
-		fieldsByTypeName: isCompositeType(fieldType) ? { [fieldType.name]: {} } : {},
-	};
+	if (!fieldsOfParent[alias]) {
+		fieldsOfParent[alias] = {
+			name,
+			alias,
+			args: getArgumentValues(field, node, info.variableValues),
+			fieldsByTypeName: isCompositeType(fieldType) ? { [fieldType.name]: {} } : {},
+		};
+		Object.defineProperty(fieldsOfParent[alias], 'argumentSources', {
+			value: argumentSourcesFor(info, field, node),
+		});
+	}
 
 	if (node.selectionSet && isCompositeType(fieldType)) {
 		addSelections(

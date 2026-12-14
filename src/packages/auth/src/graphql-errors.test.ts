@@ -34,9 +34,9 @@ describe('auth errors', () => {
 		const error = new RestrictedFieldError('Album', {
 			name: 'price',
 			location: FieldLocation.INPUT,
-		} as any);
+		});
 		expect(error.message).toBe(
-			'Field "price" is not defined by type "Album". [Suggestion hidden]?'
+			'Expected value of type "Album" not to include unknown field "price".'
 		);
 		expect(error.extensions).toEqual({ code: 'BAD_USER_INPUT', isRestrictedFieldError: true });
 	});

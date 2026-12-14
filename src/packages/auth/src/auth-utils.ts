@@ -1,4 +1,9 @@
-import { Filter, graphweaverMetadata, isEntityMetadata } from '@exogee/graphweaver';
+import {
+	ArgumentSource,
+	Filter,
+	graphweaverMetadata,
+	isEntityMetadata,
+} from '@exogee/graphweaver';
 import { logger, safeErrorLog } from '@exogee/logger';
 import { ForbiddenError } from './graphql-errors';
 
@@ -49,6 +54,8 @@ export const assertUserCanPerformRequestedAction = async (
 export type FieldDetails = {
 	name: string;
 	location: FieldLocation;
+	/** The argument the field was sent in, as the client sent it, when it was sent in one. */
+	argument?: ArgumentSource;
 };
 
 export const assertUserHasAccessToField = <TContext extends AuthorizationContext>({
