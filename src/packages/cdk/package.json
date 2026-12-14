@@ -17,14 +17,14 @@
 	"main": "lib/index.js",
 	"source": "src/index.ts",
 	"scripts": {
-		"cdk-bootstrap": "dotenv -- cdk bootstrap -v",
-		"cdk-deploy": "dotenv -- cdk deploy --all",
-		"cdk-synth": "dotenv -- cdk synth --verbose",
+		"cdk-bootstrap": "dotenv-cli -- cdk bootstrap -v",
+		"cdk-deploy": "dotenv-cli -- cdk deploy --all",
+		"cdk-synth": "dotenv-cli -- cdk synth --verbose",
 		"build": "npm run build:js && npm run build:types",
 		"build:js": "node build.js",
 		"build:types": "tsc --emitDeclarationOnly",
 		"package:pack": "pnpm pack",
-		"test": "dotenv -- vitest",
+		"test": "dotenv-cli -- vitest",
 		"version": "npm version --no-git-tag-version",
 		"build:docker": "docker build -f src/docker/Dockerfile ../../examples/s3-storage"
 	},
@@ -41,9 +41,9 @@
 		"constructs": "10.8.1",
 		"dotenv-cli": "11.1.0",
 		"esbuild": "0.28.2",
-		"glob": "13.0.6",
+		"glob": "15.0.3",
 		"typescript": "7.0.2",
-		"vitest": "4.1.0"
+		"vitest": "5.1.2"
 	},
 	"keywords": [
 		"graphql",

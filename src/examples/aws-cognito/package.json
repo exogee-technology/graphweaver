@@ -31,7 +31,7 @@
 		"@exogee/graphweaver-server": "workspace:*",
 		"@exogee/graphweaver-ui": "workspace:*",
 		"@mantine/core": "9.9.1",
-		"dotenv": "17.2.3",
+		"dotenv": "18.0.10",
 		"graphql": "16.15.0",
 		"react": "19.3.1"
 	},

@@ -29,7 +29,7 @@
 		"@apollo/server": "5.5.0",
 		"@exogee/graphweaver-scalars": "workspace:*",
 		"@exogee/logger": "workspace:*",
-		"@graphql-tools/utils": "11.0.0",
+		"@graphql-tools/utils": "13.2.3",
 		"@opentelemetry/api": "1.10.0",
 		"@opentelemetry/core": "2.5.1",
 		"@opentelemetry/exporter-trace-otlp-http": "0.302.0",
@@ -49,9 +49,9 @@
 		"@types/node": "26.6.12",
 		"@types/pluralize": "0.0.33",
 		"esbuild": "0.28.2",
-		"glob": "13.0.6",
+		"glob": "15.0.3",
 		"typescript": "7.0.2",
-		"vitest": "4.1.0"
+		"vitest": "5.1.2"
 	},
 	"keywords": [
 		"graphql",

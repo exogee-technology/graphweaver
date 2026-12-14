@@ -34,7 +34,7 @@
 		"@types/luxon": "3.7.6",
 		"decimal.js": "10.6.0",
 		"esbuild": "0.28.2",
-		"glob": "13.0.6",
+		"glob": "15.0.3",
 		"graphql": "16.15.0",
 		"typescript": "7.0.2"
 	},

@@ -46,9 +46,9 @@
 		"@escape.tech/graphql-armor-types": "0.7.1",
 		"@types/graphql-deduplicator": "2.0.2",
 		"esbuild": "0.28.2",
-		"glob": "13.0.6",
+		"glob": "15.0.3",
 		"typescript": "7.0.2",
-		"vitest": "4.1.0"
+		"vitest": "5.1.2"
 	},
 	"keywords": [
 		"graphql",

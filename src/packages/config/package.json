@@ -34,7 +34,7 @@
 		"@types/node": "26.6.12",
 		"prettier": "3.10.2",
 		"vite": "8.4.2",
-		"vitest": "4.1.0"
+		"vitest": "5.1.2"
 	},
 	"keywords": [
 		"graphql",
