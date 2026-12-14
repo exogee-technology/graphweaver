@@ -1,5 +1,10 @@
 import crypto from 'crypto';
-import { ConnectionManager, DatabaseType, ConnectionOptions } from '@exogee/graphweaver-mikroorm';
+import {
+	ConnectionManager,
+	DatabaseType,
+	ConnectionOptions,
+	driverForDatabaseType,
+} from '@exogee/graphweaver-mikroorm';
 
 export const generateSalt = (): Uint8Array => {
 	const salt = new Uint8Array(16);
@@ -21,17 +26,9 @@ export const argon2IdOptions = {
 };
 
 export const openConnection = async (type: DatabaseType, options: ConnectionOptions) => {
-	// eslint-disable-next-line @typescript-eslint/no-require-imports
-	const module = require(`@mikro-orm/${type}`);
-	const PLATFORMS = {
-		mssql: 'MsSqlDriver',
-		mysql: 'MySqlDriver',
-		postgresql: 'PostgreSqlDriver',
-		sqlite: 'SqliteDriver',
-	};
 	await ConnectionManager.connect('default', {
 		mikroOrmConfig: {
-			driver: module[PLATFORMS[type]],
+			driver: driverForDatabaseType(type),
 			...options.mikroOrmConfig,
 		},
 	});

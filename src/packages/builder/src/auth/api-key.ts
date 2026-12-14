@@ -1,6 +1,7 @@
 // @ts-expect-error This file is the only one we need for the bundle
 import { argon2id } from 'hash-wasm/dist/argon2.umd.min.js';
 import { ConnectionManager } from '@exogee/graphweaver-mikroorm';
+import type { Kysely } from 'kysely';
 import crypto from 'crypto';
 
 import { DatabaseOptions } from './index';
@@ -52,12 +53,14 @@ export const generateApiKey = async (options: GenerateApiKeyOptions) => {
 	const base64ApiKey = Buffer.from(`${key}:${secret}`).toString('base64');
 	const keyString = `**** API Key: ${base64ApiKey} ****`;
 
-	const knex = database.em.getConnection().getKnex();
-	await knex(options.tableName).insert({
-		api_key: key,
-		secret: hash,
-		roles: 'ApiKeyUsers',
-	});
+	await (database.em.getKysely() as Kysely<any>)
+		.insertInto(options.tableName)
+		.values({
+			api_key: key,
+			secret: hash,
+			roles: 'ApiKeyUsers',
+		})
+		.execute();
 	await closeConnection();
 
 	const paddingLineString = '*'.repeat(keyString.length);

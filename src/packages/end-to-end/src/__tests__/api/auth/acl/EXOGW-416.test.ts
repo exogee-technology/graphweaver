@@ -5,13 +5,13 @@ import { after, before, describe, mock, test } from 'node:test';
 import gql from 'graphql-tag';
 import assert from 'assert';
 import Graphweaver from '@exogee/graphweaver-server';
+import { Collection } from '@mikro-orm/core';
 import {
 	Entity as DataEntity,
-	Collection,
 	PrimaryKey,
 	ManyToMany,
 	Property,
-} from '@mikro-orm/core';
+} from '@mikro-orm/decorators/legacy';
 import { Field, ID, Entity, RelationshipField, BaseDataProvider } from '@exogee/graphweaver';
 import { ConnectionManager, MikroBackendProvider } from '@exogee/graphweaver-mikroorm';
 import { EntityManager, SqliteDriver } from '@mikro-orm/sqlite';
@@ -136,13 +136,13 @@ let em: EntityManager | undefined = undefined;
 describe('Nested entity queries should not bypass row-level security', () => {
 	before(async () => {
 		const connectionResult = await ConnectionManager.connect('sqlite', connection);
-		em = connectionResult?.em;
+		em = connectionResult?.em as EntityManager | undefined;
 		assert(em !== undefined);
 
 		// If tables exist then fail, we are assuming that the tables do not exist
 		const tables = await em
 			?.getConnection()
-			.execute('SELECT name FROM sqlite_master WHERE type="table"');
+			.execute("SELECT name FROM sqlite_master WHERE type = 'table'");
 		const tableNames = tables.map((table: any) => table.name);
 
 		if (
@@ -223,17 +223,19 @@ describe('Nested entity queries should not bypass row-level security', () => {
 		tagForOtherUser.tasks.add(task2ForOtherUser);
 		tagForOtherUser.tasks.add(task3ForOtherUser);
 
-		await em!.persistAndFlush([
-			task1ForAuthenticatedUser,
-			task2ForAuthenticatedUser,
-			task3ForAuthenticatedUser,
-			task1ForOtherUser,
-			task2ForOtherUser,
-			task3ForOtherUser,
-			mixTag,
-			tagForAuthenticatedUser,
-			tagForOtherUser,
-		]);
+		await em!
+			.persist([
+				task1ForAuthenticatedUser,
+				task2ForAuthenticatedUser,
+				task3ForAuthenticatedUser,
+				task1ForOtherUser,
+				task2ForOtherUser,
+				task3ForOtherUser,
+				mixTag,
+				tagForAuthenticatedUser,
+				tagForOtherUser,
+			])
+			.flush();
 
 		const response = await graphweaver.executeOperation({
 			http: { headers: new Headers({ authorization: token ?? '' }) } as any,

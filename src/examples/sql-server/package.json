@@ -20,9 +20,10 @@
 		"@exogee/graphweaver-mikroorm": "workspace:*",
 		"@exogee/graphweaver-scalars": "workspace:*",
 		"@exogee/graphweaver-server": "workspace:*",
-		"@mikro-orm/core": "6.6.20",
-		"@mikro-orm/knex": "6.6.20",
-		"@mikro-orm/mssql": "6.6.20",
+		"@mikro-orm/core": "7.2.14",
+		"@mikro-orm/decorators": "7.2.14",
+		"@mikro-orm/sql": "7.2.14",
+		"@mikro-orm/mssql": "7.2.14",
 		"graphql": "16.15.0",
 		"tedious": "20.4.4"
 	},

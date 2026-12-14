@@ -58,9 +58,27 @@ export const baseEsbuildConfig: BuildOptions = {
 export const getExternalModules = (): string[] => {
 	// These modules make the bundle much larger and are not required at runtime.
 	const externalModules = new Set([
-		...Object.keys(requireSilent('knex/package.json').browser),
-		...Object.keys(requireSilent('@mikro-orm/knex/package.json').peerDependencies),
-		'@mikro-orm/knex',
+		// Database client drivers. MikroORM's driver packages load whichever of these they use from
+		// node_modules at runtime, and several are native modules that cannot be bundled.
+		'better-sqlite3',
+		'libsql',
+		'mariadb',
+		'mysql',
+		'mysql2',
+		'oracle',
+		'oracledb',
+		'pg',
+		'pg-cursor',
+		'pg-native',
+		'pg-query-stream',
+		'sqlite3',
+		'tedious',
+		// Optional modules MikroORM imports only when they are installed.
+		'tinyglobby',
+		'@mikro-orm/entity-generator',
+		'@mikro-orm/migrations',
+		'@mikro-orm/migrations-mongodb',
+		'@mikro-orm/seeder',
 		'bun:ffi',
 		'mock-aws-s3',
 		'nock',

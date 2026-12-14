@@ -2,15 +2,14 @@ import { after, before, beforeEach, describe, test } from 'node:test';
 import gql from 'graphql-tag';
 import assert from 'assert';
 import Graphweaver from '@exogee/graphweaver-server';
+import { Collection, Ref } from '@mikro-orm/core';
 import {
 	Entity as DataEntity,
-	Collection,
-	Ref,
 	ManyToOne,
 	OneToMany,
 	PrimaryKey,
 	Property,
-} from '@mikro-orm/core';
+} from '@mikro-orm/decorators/legacy';
 import {
 	Field,
 	ID,
@@ -136,7 +135,7 @@ let em: EntityManager | undefined = undefined;
 
 before(async () => {
 	const connectionResult = await ConnectionManager.connect('exogw473', connection);
-	em = connectionResult?.em;
+	em = connectionResult?.em as EntityManager | undefined;
 	assert(em !== undefined);
 	await em
 		.getConnection()

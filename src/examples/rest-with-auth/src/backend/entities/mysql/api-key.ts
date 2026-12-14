@@ -1,4 +1,5 @@
-import { BigIntType, Enum, EnumArrayType, Entity, PrimaryKey, Property } from '@mikro-orm/core';
+import { BigIntType, EnumArrayType } from '@mikro-orm/core';
+import { Enum, Entity, PrimaryKey, Property } from '@mikro-orm/decorators/legacy';
 import { ApiKeyEntity } from '@exogee/graphweaver-auth';
 import { Roles } from '../../auth/roles';
 

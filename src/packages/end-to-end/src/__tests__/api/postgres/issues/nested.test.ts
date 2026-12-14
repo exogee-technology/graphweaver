@@ -5,15 +5,14 @@ import { after, before, beforeEach, describe, it } from 'node:test';
 import gql from 'graphql-tag';
 import assert from 'assert';
 import Graphweaver from '@exogee/graphweaver-server';
+import { Collection, wrap } from '@mikro-orm/core';
 import {
 	Entity as DataEntity,
-	Collection,
 	PrimaryKey,
 	Property,
 	OneToMany,
 	ManyToOne,
-	wrap,
-} from '@mikro-orm/core';
+} from '@mikro-orm/decorators/legacy';
 import { Field, ID, Entity, RelationshipField } from '@exogee/graphweaver';
 import { ConnectionManager, MikroBackendProvider } from '@exogee/graphweaver-mikroorm';
 import { EntityManager, SqliteDriver } from '@mikro-orm/sqlite';
@@ -217,13 +216,13 @@ let em: EntityManager | undefined = undefined;
 
 before(async () => {
 	const connectionResult = await ConnectionManager.connect('sqlite', connection);
-	em = connectionResult?.em;
+	em = connectionResult?.em as EntityManager | undefined;
 	assert(em !== undefined);
 
 	// If tables exist then fail, we are assuming that the tables do not exist
 	const tables = await em
 		?.getConnection()
-		.execute('SELECT name FROM sqlite_master WHERE type="table"');
+		.execute("SELECT name FROM sqlite_master WHERE type = 'table'");
 	const tableNames = tables.map((table: any) => table.name);
 
 	assert(!tableNames.includes('RootWithClientId'));
@@ -629,7 +628,7 @@ describe('EXOGW-384 Nested - Update operations', () => {
 		rootWithClientId.childrenWithClientId.add(child1);
 		rootWithClientId.childrenWithClientId.add(child2);
 
-		await em.persistAndFlush([rootWithClientId, child1, child2]);
+		await em.persist([rootWithClientId, child1, child2]).flush();
 
 		const response = await graphweaver.executeOperation({
 			query: gql`
@@ -686,7 +685,7 @@ describe('EXOGW-384 Nested - Update operations', () => {
 		rootWithClientId.childrenWithBackendId.add(child1);
 		rootWithClientId.childrenWithBackendId.add(child2);
 
-		await em.persistAndFlush([rootWithClientId, child1, child2]);
+		await em.persist([rootWithClientId, child1, child2]).flush();
 
 		const response = await graphweaver.executeOperation({
 			query: gql`
@@ -730,7 +729,7 @@ describe('EXOGW-384 Nested - Update operations', () => {
 			description: 'Root 1',
 		});
 
-		await em.persistAndFlush(rootWithBackendId);
+		await em.persist(rootWithBackendId).flush();
 
 		const response = await graphweaver.executeOperation({
 			query: gql`
@@ -773,7 +772,7 @@ describe('EXOGW-384 Nested - Update operations', () => {
 		rootWithBackendId.childrenWithClientId.add(child1);
 		rootWithBackendId.childrenWithClientId.add(child2);
 
-		await em.persistAndFlush([rootWithBackendId, child1, child2]);
+		await em.persist([rootWithBackendId, child1, child2]).flush();
 
 		const response = await graphweaver.executeOperation({
 			query: gql`
@@ -830,7 +829,7 @@ describe('EXOGW-384 Nested - Update operations', () => {
 		rootWithBackendId.childrenWithBackendId.add(child1);
 		rootWithBackendId.childrenWithBackendId.add(child2);
 
-		await em.persistAndFlush([rootWithBackendId, child1, child2]);
+		await em.persist([rootWithBackendId, child1, child2]).flush();
 
 		const response = await graphweaver.executeOperation({
 			query: gql`

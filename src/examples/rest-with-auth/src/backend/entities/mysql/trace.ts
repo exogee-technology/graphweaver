@@ -1,4 +1,5 @@
-import { Entity, PrimaryKey, Property, JsonType, BigIntType } from '@mikro-orm/core';
+import { JsonType, BigIntType } from '@mikro-orm/core';
+import { Entity, PrimaryKey, Property } from '@mikro-orm/decorators/legacy';
 import { TraceData } from '@exogee/graphweaver';
 
 @Entity()

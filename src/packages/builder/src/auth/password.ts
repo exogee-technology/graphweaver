@@ -1,6 +1,7 @@
 // @ts-expect-error This file is the only one we need for the bundle
 import { argon2id } from 'hash-wasm/dist/argon2.umd.min.js';
 import { ConnectionManager } from '@exogee/graphweaver-mikroorm';
+import type { Kysely } from 'kysely';
 import generatePassword from 'omgopass';
 
 import { DatabaseOptions } from './index';
@@ -38,11 +39,13 @@ export const generateAdminPassword = async (options: GenerateAdminPasswordOption
 	});
 	const pwdString = `****** Admin Password: ${pwd} ******`;
 
-	const knex = database.em.getConnection().getKnex();
-	await knex(options.tableName).insert({
-		username: 'admin',
-		password: hash,
-	});
+	await (database.em.getKysely() as Kysely<any>)
+		.insertInto(options.tableName)
+		.values({
+			username: 'admin',
+			password: hash,
+		})
+		.execute();
 	await closeConnection();
 
 	const paddingLineString = '*'.repeat(pwdString.length);

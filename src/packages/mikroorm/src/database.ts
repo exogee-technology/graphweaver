@@ -7,9 +7,9 @@ import {
 	EntityName,
 	IDatabaseDriver,
 	MikroORM,
-	Options,
-	ReflectMetadataProvider,
+	Options as MikroOrmOptions,
 } from '@mikro-orm/core';
+import { ReflectMetadataProvider } from '@mikro-orm/decorators/legacy';
 import { logger, safeErrorLog } from '@exogee/logger';
 
 import type { EntityManager as PgEntityManager, PostgreSqlDriver } from '@mikro-orm/postgresql';
@@ -21,6 +21,10 @@ type EntityManager =
 	| SqliteEntityManager<SqliteDriver>;
 
 export type DatabaseType = 'mssql' | 'mysql' | 'postgresql' | 'sqlite';
+
+// Since MikroORM v7 every option with a default is required on `Options`, so the config we take
+// (and merge with our own defaults) is a partial one.
+type Options = Partial<MikroOrmOptions>;
 
 export interface ConnectionOptions {
 	mikroOrmConfig?: Options | (() => Options | Promise<Options>);
@@ -150,9 +154,8 @@ class DatabaseImplementation {
 		logger.trace('Database::getEnvironmentOverrides() - Enter');
 		const secret = secretArn ?? process.env.DATABASE_SECRET_ARN;
 		if (secret) {
-			const { SecretsManagerClient, GetSecretValueCommand } = await import(
-				'@aws-sdk/client-secrets-manager'
-			);
+			const { SecretsManagerClient, GetSecretValueCommand } =
+				await import('@aws-sdk/client-secrets-manager');
 
 			if (!SecretsManagerClient || !GetSecretValueCommand) {
 				throw new Error(
@@ -177,9 +180,7 @@ class DatabaseImplementation {
 					user: secret.username,
 					password: secret.password,
 					dbName: secret.dbname,
-					driverOptions: {
-						connection: { ssl: true },
-					},
+					driverOptions: { ssl: true },
 				};
 			} catch (error) {
 				logger.error('Error fetching secret from Secrets Manager');
@@ -269,11 +270,14 @@ class DatabaseImplementation {
 			implicitTransactions: false,
 			metadataProvider: ReflectMetadataProvider,
 			discovery: {
-				disableDynamicFileAccess: true,
-				requireEntitiesArray: false,
 				warnWhenNoEntities: false,
 			},
 			allowGlobalContext: true,
+
+			// MikroORM v7 turned this on by default, which reads and writes timestamp columns that have no
+			// time zone (MySQL/MSSQL datetime, PostgreSQL timestamp) as UTC. Keep the v6 behaviour so
+			// existing data is read the way it was written. Set it in mikroOrmConfig to opt in.
+			forceUtcTimezone: false,
 
 			// Ensure we only ever create one connection to the database.
 			pool: {

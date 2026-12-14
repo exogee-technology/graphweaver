@@ -2,6 +2,7 @@ import {
 	AnyEntity,
 	EntityData,
 	EntityManager,
+	EntityName,
 	EntityProperty,
 	Reference,
 	ReferenceKind,
@@ -13,6 +14,7 @@ import { graphweaverMetadata } from '@exogee/graphweaver';
 
 import { ConnectionManager } from '../database';
 import { isEntityWithSinglePrimaryKey } from '../introspection/generate';
+import { coerceScalarValue } from './coerce-scalar-value';
 
 interface AssignOptions {
 	// Whether this assign should be allowed to create new entities.
@@ -45,8 +47,7 @@ export const assign = async <T extends AnyEntity<T>>(
 		// We're going to need the metadata for this property so we can ensure it exists and so that we can
 		// navigate to related entities.
 		const propertyMetadata = (metadata.properties as any)[property] as
-			| EntityProperty<T>
-			| undefined;
+			EntityProperty<T> | undefined;
 
 		if (
 			propertyMetadata?.kind === ReferenceKind.MANY_TO_MANY ||
@@ -87,7 +88,7 @@ export const assign = async <T extends AnyEntity<T>>(
 					// Get the current entity from the ORM if there's an ID.
 					entity = em
 						.getUnitOfWork()
-						.getById(propertyMetadata.type, subvalue[relatedPrimaryKeyField]);
+						.getById(propertyMetadata.target, subvalue[relatedPrimaryKeyField]) as T | undefined;
 
 					if (!entity) {
 						// There are two cases here: either the user is trying to assign properties to the entity as well as changing members of a collection,
@@ -97,9 +98,9 @@ export const assign = async <T extends AnyEntity<T>>(
 						if (subvalueKeys.length === 1 && subvalueKeys[0] === relatedPrimaryKeyField) {
 							// It's just the ID.
 							entity = em.getReference(
-								propertyMetadata.type,
+								propertyMetadata.target,
 								subvalue[relatedPrimaryKeyField]
-							) as T;
+							) as unknown as T;
 						} else {
 							logger.warn(
 								`Doing a full database fetch for ${propertyMetadata.type} with id ${subvalue[relatedPrimaryKeyField]}, this should ideally be prefetched into the Unit of Work before calling assign() for performance`
@@ -110,7 +111,7 @@ export const assign = async <T extends AnyEntity<T>>(
 							// Business unit 1 -> Business unit 2. In this scenario we prefetch the one that's currently on the entity, but the one we're changing
 							// to is not in the unit of work.
 							entity =
-								((await em.findOne<any>(propertyMetadata.type, {
+								((await em.findOne<any>(propertyMetadata.target, {
 									[relatedPrimaryKeyField]: subvalue[relatedPrimaryKeyField],
 								})) as T | null) ?? undefined;
 						}
@@ -125,7 +126,7 @@ export const assign = async <T extends AnyEntity<T>>(
 
 				const newEntity = await createOrAssignEntity<T>({
 					entity,
-					entityType: propertyMetadata.type,
+					entityType: propertyMetadata.target,
 					primaryKeyField: relatedPrimaryKeyField,
 					data: subvalue,
 					options,
@@ -176,8 +177,8 @@ export const assign = async <T extends AnyEntity<T>>(
 
 				if (valueKeys.length === 1 && valueKeys[0] === relatedPrimaryKeyField) {
 					// Ok, this is just the ID, set the reference and move on.
-					entity[property as keyof T] = em.getReference(
-						propertyMetadata.type,
+					(entity as any)[property] = em.getReference(
+						propertyMetadata.target,
 						(value as any)[relatedPrimaryKeyField]
 					);
 				} else {
@@ -201,7 +202,7 @@ export const assign = async <T extends AnyEntity<T>>(
 
 					const newEntity = await createOrAssignEntity<T>({
 						entity: (entityPropertyValue as Reference<T>)?.unwrap(),
-						entityType: propertyMetadata.type,
+						entityType: propertyMetadata.target,
 						primaryKeyField: relatedPrimaryKeyField,
 						data: value as EntityData<T>,
 						options,
@@ -210,12 +211,14 @@ export const assign = async <T extends AnyEntity<T>>(
 						clientGeneratedPrimaryKeys,
 					});
 
-					(relatedEntity as any)[property] = Reference.create(newEntity);
+					(entity as any)[property] = Reference.create(newEntity);
 				}
 			}
 		} else {
 			// Ok, we're a simple scalar.
-			(entity as any)[property] = value;
+			(entity as any)[property] = propertyMetadata
+				? coerceScalarValue(propertyMetadata, value)
+				: value;
 		}
 	}
 
@@ -233,7 +236,7 @@ const createOrAssignEntity = <T extends AnyEntity<T>>({
 	clientGeneratedPrimaryKeys,
 }: {
 	entity?: T;
-	entityType: string;
+	entityType: EntityName<any>;
 	primaryKeyField: string;
 	data: EntityData<T>;
 	options?: AssignOptions;

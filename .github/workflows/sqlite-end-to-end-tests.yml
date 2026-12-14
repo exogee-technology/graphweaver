@@ -60,11 +60,13 @@ jobs:
           killall node
 
       - name: Add Native Module
-        # This step is expected to fail, as we sqlite3 contains native code
+        # This step is expected to fail, as sqlite3 contains native code. The app has to import it:
+        # a dependency that nothing imports is never bundled.
         working-directory: src/packages/end-to-end/app
         id: native-module
         run: |
           pnpm add sqlite3
+          echo "import 'sqlite3';" >> src/backend/index.ts
           pnpm build
         continue-on-error: true
 

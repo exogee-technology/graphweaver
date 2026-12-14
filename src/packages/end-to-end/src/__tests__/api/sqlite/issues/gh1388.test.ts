@@ -2,7 +2,7 @@ import { beforeEach, describe, test } from 'node:test';
 import gql from 'graphql-tag';
 import assert from 'assert';
 import Graphweaver from '@exogee/graphweaver-server';
-import { Entity as DataEntity, Property, PrimaryKey } from '@mikro-orm/core';
+import { Entity as DataEntity, Property, PrimaryKey } from '@mikro-orm/decorators/legacy';
 import { Field, ID, Entity } from '@exogee/graphweaver';
 import { ConnectionManager, MikroBackendProvider } from '@exogee/graphweaver-mikroorm';
 

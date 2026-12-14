@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import { AdminUiEntityMetadata, Entity, Field, ID } from '@exogee/graphweaver';
 import { ConnectionManager, MikroBackendProvider } from '@exogee/graphweaver-mikroorm';
 import Graphweaver from '@exogee/graphweaver-server';
-import { Entity as DataEntity, PrimaryKey, Property } from '@mikro-orm/core';
+import { Entity as DataEntity, PrimaryKey, Property } from '@mikro-orm/decorators/legacy';
 import assert from 'assert';
 import gql from 'graphql-tag';
 

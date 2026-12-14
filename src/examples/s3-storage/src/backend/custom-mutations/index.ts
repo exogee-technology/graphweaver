@@ -79,7 +79,7 @@ graphweaverMetadata.addMutation({
 			},
 		});
 
-		await database.em.persistAndFlush(result);
+		await database.em.persist(result).flush();
 
 		// Call fromBackendEntity to ensure the client can access nested fields
 		return fromBackendEntity(Submission, result);

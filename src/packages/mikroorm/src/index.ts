@@ -10,6 +10,7 @@ export * from './provider';
 export * from './entities';
 export * from './decorators';
 export * from './database';
+export * from './driver-for-database-type';
 export * from './types';
 export * from './utils/authentication-context';
 export * from './plugins';
@@ -37,7 +38,6 @@ export {
 	EntityManager,
 	EntityRepository,
 	LockMode,
-	PrimaryKey,
 	QueryFlag,
 	QueryOrder,
 	Reference,
@@ -46,3 +46,4 @@ export {
 	Utils,
 	wrap,
 } from '@mikro-orm/core';
+export { PrimaryKey } from '@mikro-orm/decorators/legacy';

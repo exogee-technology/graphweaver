@@ -21,6 +21,8 @@ import type {
 import { logger, safeErrorLog } from '@exogee/logger';
 import {
 	AutoPath,
+	type EntityClass,
+	type EntityName,
 	LoadStrategy,
 	PopulateHint,
 	Reference,
@@ -35,7 +37,6 @@ import {
 	ReferenceKind,
 	ConnectionManager,
 	externalIdFieldMap,
-	AnyEntity,
 	IsolationLevel,
 	ConnectionOptions,
 	connectToDatabase,
@@ -265,8 +266,8 @@ export class MikroBackendProvider<D> implements BackendProvider<D> {
 		return assign(result, assignmentObj, undefined, undefined, this.database.em);
 	};
 
-	private applyExternalIdFields = (target: AnyEntity | string, values: any) => {
-		const targetName = typeof target === 'string' ? target : target.name;
+	private applyExternalIdFields = (target: EntityClass<any>, values: any) => {
+		const targetName = target.name;
 		const map = externalIdFieldMap.get(targetName);
 
 		const mapFieldNames = (partialFilterObj: any) => {
@@ -305,16 +306,19 @@ export class MikroBackendProvider<D> implements BackendProvider<D> {
 		mapFieldNames(values);
 
 		// Traverse the nested entities
-		const { properties } = this.database.em.getMetadata().get(targetName);
+		const { properties } = this.database.em.getMetadata().get(target);
 		Object.values(properties)
 			.filter((property) => typeof property.entity !== 'undefined' && values[property.name])
 			.forEach((property) => {
 				if (Array.isArray(values[property.name])) {
 					values[property.name].forEach((value: any) =>
-						this.applyExternalIdFields(property.type, value)
+						this.applyExternalIdFields(property.target, value)
 					);
 				} else {
-					values[property.name] = this.applyExternalIdFields(property.type, values[property.name]);
+					values[property.name] = this.applyExternalIdFields(
+						property.target,
+						values[property.name]
+					);
 				}
 			});
 
@@ -322,7 +326,11 @@ export class MikroBackendProvider<D> implements BackendProvider<D> {
 	};
 
 	// Check if we have any keys that are a collection of entities
-	public visitPathForPopulate = (entityName: string, updateArgBranch: any, populateBranch = '') => {
+	public visitPathForPopulate = (
+		entityName: EntityName<any>,
+		updateArgBranch: any,
+		populateBranch = ''
+	) => {
 		const { properties } = this.database.em.getMetadata().get(entityName);
 		const collectedPaths = populateBranch ? new Set<string>([populateBranch]) : new Set<string>([]);
 
@@ -341,7 +349,7 @@ export class MikroBackendProvider<D> implements BackendProvider<D> {
 					for (const entry of value) {
 						// Recurse
 						const newPaths = this.visitPathForPopulate(
-							properties[key].type,
+							properties[key].target,
 							entry,
 							appendPath(populateBranch, key)
 						);
@@ -350,7 +358,7 @@ export class MikroBackendProvider<D> implements BackendProvider<D> {
 				} else if (typeof value === 'object') {
 					// Recurse
 					const newPaths = this.visitPathForPopulate(
-						properties[key].type,
+						properties[key].target,
 						value,
 						appendPath(populateBranch, key)
 					);
@@ -411,7 +419,7 @@ export class MikroBackendProvider<D> implements BackendProvider<D> {
 		// 1:1 relations that aren't on the owning side need to get populated so the references get set.
 		// This method is protected, but we need to use it from here, hence the `as any`.
 		const driver = this.database.em.getDriver();
-		const meta = this.database.em.getMetadata().get(this.entityType.name);
+		const meta = this.database.em.getMetadata().get(this.entityType);
 		query.populate((driver as any).autoJoinOneToOneOwner(meta, []));
 
 		try {
@@ -456,7 +464,7 @@ export class MikroBackendProvider<D> implements BackendProvider<D> {
 			'Running findOne with filter'
 		);
 
-		const metadata = this.em.getMetadata().get(this.entityType.name);
+		const metadata = this.em.getMetadata().get(this.entityType);
 		let primaryKeyField = metadata.primaryKeys[0];
 
 		if (!primaryKeyField && entityMetadata) {
@@ -549,7 +557,7 @@ export class MikroBackendProvider<D> implements BackendProvider<D> {
 
 		const entity = await this.database.em.findOne(this.entityType, id, {
 			// This is an optimisation so that assign() doesn't have to go fetch everything one at a time.
-			populate: [...this.visitPathForPopulate(this.entityType.name, updateArgs)] as `${string}.`[],
+			populate: [...this.visitPathForPopulate(this.entityType, updateArgs)] as `${string}.`[],
 		});
 
 		if (entity === null) {
@@ -571,13 +579,13 @@ export class MikroBackendProvider<D> implements BackendProvider<D> {
 		// users should not be able to change the primary key. There are also scenarios like
 		// GENERATED ALWAYS AS IDENTITY where even supplying the primary key in the update query will
 		// cause an error.
-		const meta = this.database.em.getMetadata().get(this.entityType.name);
+		const meta = this.database.em.getMetadata().get(this.entityType);
 		for (const key of meta.primaryKeys) {
 			if (meta.properties[key].autoincrement) delete (updateArgsWithoutVersion as any)[key];
 		}
 
 		await this.mapAndAssignKeys(entity, this.entityType, updateArgsWithoutVersion as Partial<D>);
-		await this.database.em.persistAndFlush(entity);
+		await this.database.em.persist(entity).flush();
 
 		logger.trace(`update ${this.entityType.name} entity`, entity);
 
@@ -592,7 +600,7 @@ export class MikroBackendProvider<D> implements BackendProvider<D> {
 			'Running update many with args'
 		);
 
-		const meta = this.database.em.getMetadata().get(this.entityType.name);
+		const meta = this.database.em.getMetadata().get(this.entityType);
 		const primaryKeyField = meta.primaryKeys[0];
 
 		const entities = await this.database.transactional<D[]>(async () => {
@@ -606,9 +614,7 @@ export class MikroBackendProvider<D> implements BackendProvider<D> {
 						this.entityType,
 						{ [primaryKeyField]: primaryKey } as any,
 						{
-							populate: [
-								...this.visitPathForPopulate(this.entityType.name, item),
-							] as `${string}.`[],
+							populate: [...this.visitPathForPopulate(this.entityType, item)] as `${string}.`[],
 						}
 					);
 
@@ -640,7 +646,7 @@ export class MikroBackendProvider<D> implements BackendProvider<D> {
 			'Running create or update many with args'
 		);
 
-		const meta = this.database.em.getMetadata().get(this.entityType.name);
+		const meta = this.database.em.getMetadata().get(this.entityType);
 		const primaryKeyField = meta.primaryKeys[0];
 		const gwMetadata = graphweaverMetadata.getEntityMetadataByDataEntity(this.entityType);
 		const clientGeneratedPrimaryKeys = gwMetadata?.apiOptions?.clientGeneratedPrimaryKeys ?? false;
@@ -656,9 +662,7 @@ export class MikroBackendProvider<D> implements BackendProvider<D> {
 							this.entityType,
 							{ [primaryKeyField]: primaryKey },
 							{
-								populate: [
-									...this.visitPathForPopulate(this.entityType.name, item),
-								] as `${string}.`[],
+								populate: [...this.visitPathForPopulate(this.entityType, item)] as `${string}.`[],
 							}
 						);
 
@@ -706,7 +710,7 @@ export class MikroBackendProvider<D> implements BackendProvider<D> {
 
 		const entity = new this.entityType();
 		await this.mapAndAssignKeys(entity, this.entityType, createArgs);
-		await this.database.em.persistAndFlush(entity as Partial<D>);
+		await this.database.em.persist(entity as Partial<D>).flush();
 
 		logger.trace(
 			{ entity: this.entityType.name, result: sanitiseFilterForLogging(entity) },
@@ -886,7 +890,7 @@ export class MikroBackendProvider<D> implements BackendProvider<D> {
 
 		try {
 			if (requestedAggregations.has(AggregationType.COUNT)) {
-				const meta = this.database.em.getMetadata().get(this.entityType.name);
+				const meta = this.database.em.getMetadata().get(this.entityType);
 				if (meta.primaryKeys.length) {
 					// It's a standard entity with primary keys, we can do a full distinct
 					// on these keys.
@@ -895,7 +899,7 @@ export class MikroBackendProvider<D> implements BackendProvider<D> {
 					// It's either a virtual entity, or it's an entity without primary keys.
 					// We just need to count * as a fallback, no distinct.
 					const [firstRow] = await query.select(sql`count(*)`.as('count')).execute();
-					result.count = firstRow.count;
+					result.count = firstRow.count as number;
 				}
 			}
 		} catch (err) {
