@@ -24,7 +24,7 @@
 		"@mikro-orm/knex": "6.6.20",
 		"@mikro-orm/mssql": "6.6.20",
 		"graphql": "16.15.0",
-		"tedious": "19.2.2"
+		"tedious": "20.4.4"
 	},
 	"devDependencies": {
 		"@types/node": "26.6.12",

@@ -3,11 +3,12 @@ import { useMutation } from '@apollo/client';
 import { Alert, Center, Loader } from '@mantine/core';
 import { Button } from '@exogee/graphweaver-ui';
 import { GraphweaverLogo, localStorageAuthKey } from '@exogee/graphweaver-admin-ui-components';
-import { startRegistration, startAuthentication } from '@simplewebauthn/browser';
 import {
-	PublicKeyCredentialCreationOptionsJSON,
-	PublicKeyCredentialRequestOptionsJSON,
-} from '@simplewebauthn/types';
+	startRegistration,
+	startAuthentication,
+	type PublicKeyCredentialCreationOptionsJSON,
+	type PublicKeyCredentialRequestOptionsJSON,
+} from '@simplewebauthn/browser';
 import { Form, Formik } from 'formik';
 import { useLocation, useSearchParams } from 'wouter';
 

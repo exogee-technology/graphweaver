@@ -87,10 +87,10 @@ importers:
         version: 6.6.20
       '@mikro-orm/knex':
         specifier: 6.6.20
-        version: 6.6.20(@mikro-orm/core@6.6.20)(mysql2@3.26.6(@types/node@26.6.12))(pg@8.23.1)(sqlite3@5.1.7)
+        version: 6.6.20(@mikro-orm/core@6.6.20)
       '@mikro-orm/sqlite':
         specifier: 6.6.20
-        version: 6.6.20(@mikro-orm/core@6.6.20)(mysql2@3.26.6(@types/node@26.6.12))(pg@8.23.1)
+        version: 6.6.20(@mikro-orm/core@6.6.20)
       graphql:
         specifier: 16.15.0
         version: 16.15.0
@@ -194,10 +194,10 @@ importers:
         version: 6.6.20
       '@mikro-orm/knex':
         specifier: 6.6.20
-        version: 6.6.20(@mikro-orm/core@6.6.20)(mysql2@3.26.6(@types/node@26.6.12))(pg@8.23.1)(sqlite3@5.1.7)
+        version: 6.6.20(@mikro-orm/core@6.6.20)
       '@mikro-orm/sqlite':
         specifier: 6.6.20
-        version: 6.6.20(@mikro-orm/core@6.6.20)(mysql2@3.26.6(@types/node@26.6.12))(pg@8.23.1)
+        version: 6.6.20(@mikro-orm/core@6.6.20)
       graphql:
         specifier: 16.15.0
         version: 16.15.0
@@ -252,7 +252,7 @@ importers:
         version: 6.6.20
       '@mikro-orm/knex':
         specifier: 6.6.20
-        version: 6.6.20(@mikro-orm/core@6.6.20)(mysql2@3.26.6(@types/node@26.6.12))(pg@8.23.1)(sqlite3@5.1.7)
+        version: 6.6.20(@mikro-orm/core@6.6.20)(mysql2@3.26.6(@types/node@26.6.12))(pg@8.23.1)
       '@mikro-orm/mysql':
         specifier: 6.6.20
         version: 6.6.20(@mikro-orm/core@6.6.20)(@types/node@26.6.12)(pg@8.23.1)
@@ -380,10 +380,10 @@ importers:
         version: 6.6.20
       '@mikro-orm/knex':
         specifier: 6.6.20
-        version: 6.6.20(@mikro-orm/core@6.6.20)(mysql2@3.26.6(@types/node@26.6.12))(pg@8.23.1)(sqlite3@5.1.7)
+        version: 6.6.20(@mikro-orm/core@6.6.20)
       '@mikro-orm/sqlite':
         specifier: 6.6.20
-        version: 6.6.20(@mikro-orm/core@6.6.20)(mysql2@3.26.6(@types/node@26.6.12))(pg@8.23.1)
+        version: 6.6.20(@mikro-orm/core@6.6.20)
       graphql:
         specifier: 16.15.0
         version: 16.15.0
@@ -453,10 +453,10 @@ importers:
         version: 6.6.20
       '@mikro-orm/knex':
         specifier: 6.6.20
-        version: 6.6.20(@mikro-orm/core@6.6.20)(mysql2@3.26.6(@types/node@26.6.12))(pg@8.23.1)(sqlite3@5.1.7)
+        version: 6.6.20(@mikro-orm/core@6.6.20)
       '@mikro-orm/sqlite':
         specifier: 6.6.20
-        version: 6.6.20(@mikro-orm/core@6.6.20)(mysql2@3.26.6(@types/node@26.6.12))(pg@8.23.1)
+        version: 6.6.20(@mikro-orm/core@6.6.20)
       '@okta/okta-auth-js':
         specifier: 7.14.5
         version: 7.14.5(encoding@0.1.14)
@@ -505,10 +505,10 @@ importers:
         version: 6.6.20
       '@mikro-orm/knex':
         specifier: 6.6.20
-        version: 6.6.20(@mikro-orm/core@6.6.20)(mysql2@3.26.6(@types/node@26.6.12))(pg@8.23.1)(sqlite3@5.1.7)
+        version: 6.6.20(@mikro-orm/core@6.6.20)
       '@mikro-orm/mysql':
         specifier: 6.6.20
-        version: 6.6.20(@mikro-orm/core@6.6.20)(@types/node@26.6.12)(pg@8.23.1)
+        version: 6.6.20(@mikro-orm/core@6.6.20)(@types/node@26.6.12)
       dotenv:
         specifier: 18.0.10
         version: 18.0.10
@@ -563,7 +563,7 @@ importers:
         version: 6.6.20
       '@mikro-orm/mysql':
         specifier: 6.6.20
-        version: 6.6.20(@mikro-orm/core@6.6.20)(@types/node@26.6.12)(pg@8.23.1)
+        version: 6.6.20(@mikro-orm/core@6.6.20)(@types/node@26.6.12)
       dotenv:
         specifier: 18.0.10
         version: 18.0.10
@@ -648,7 +648,7 @@ importers:
         version: 6.6.20
       '@mikro-orm/knex':
         specifier: 6.6.20
-        version: 6.6.20(@mikro-orm/core@6.6.20)(mysql2@3.26.6(@types/node@26.6.12))(pg@8.23.1)(sqlite3@5.1.7)
+        version: 6.6.20(@mikro-orm/core@6.6.20)(pg@8.23.1)
       '@mikro-orm/postgresql':
         specifier: 6.6.20
         version: 6.6.20(@mikro-orm/core@6.6.20)
@@ -718,7 +718,7 @@ importers:
         version: 6.6.20
       '@mikro-orm/knex':
         specifier: 6.6.20
-        version: 6.6.20(@mikro-orm/core@6.6.20)(tedious@19.2.2(@azure/core-client@1.11.2))
+        version: 6.6.20(@mikro-orm/core@6.6.20)(tedious@20.4.4)
       '@mikro-orm/mssql':
         specifier: 6.6.20
         version: 6.6.20(@azure/core-client@1.11.2)(@mikro-orm/core@6.6.20)
@@ -726,8 +726,8 @@ importers:
         specifier: 16.15.0
         version: 16.15.0
       tedious:
-        specifier: 19.2.2
-        version: 19.2.2(@azure/core-client@1.11.2)
+        specifier: 20.4.4
+        version: 20.4.4
     devDependencies:
       '@types/node':
         specifier: 26.6.12
@@ -776,10 +776,10 @@ importers:
         version: 6.6.20
       '@mikro-orm/knex':
         specifier: 6.6.20
-        version: 6.6.20(@mikro-orm/core@6.6.20)(mysql2@3.26.6(@types/node@26.6.12))(pg@8.23.1)(sqlite3@5.1.7)
+        version: 6.6.20(@mikro-orm/core@6.6.20)
       '@mikro-orm/sqlite':
         specifier: 6.6.20
-        version: 6.6.20(@mikro-orm/core@6.6.20)(mysql2@3.26.6(@types/node@26.6.12))(pg@8.23.1)
+        version: 6.6.20(@mikro-orm/core@6.6.20)
       '@nivo/bar':
         specifier: 0.99.0
         version: 0.99.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -1205,8 +1205,8 @@ importers:
         specifier: workspace:*
         version: link:../logger
       '@simplewebauthn/server':
-        specifier: 13.3.3
-        version: 13.3.3
+        specifier: 14.2.0
+        version: 14.2.0
       apollo-server-errors:
         specifier: 3.3.1
         version: 3.3.1(graphql@16.15.0)
@@ -1220,8 +1220,8 @@ importers:
         specifier: 9.0.3
         version: 9.0.3
       jwks-rsa:
-        specifier: 3.2.2
-        version: 3.2.2
+        specifier: 4.1.0
+        version: 4.1.0
       ms:
         specifier: 2.1.3
         version: 2.1.3
@@ -1232,9 +1232,6 @@ importers:
         specifier: 1.0.6
         version: 1.0.6(react@19.3.1)
     devDependencies:
-      '@simplewebauthn/types':
-        specifier: 12.0.0
-        version: 12.0.0
       '@types/jsonwebtoken':
         specifier: 9.0.10
         version: 9.0.10
@@ -1278,8 +1275,8 @@ importers:
         specifier: workspace:*
         version: link:../ui
       '@simplewebauthn/browser':
-        specifier: 13.3.0
-        version: 13.3.0
+        specifier: 14.2.0
+        version: 14.2.0
       '@usedapp/core':
         specifier: 1.2.16
         version: 1.2.16(ethers@5.8.0)(node-fetch@3.3.2)(react@19.3.1)
@@ -1320,9 +1317,6 @@ importers:
       '@okta/okta-auth-js':
         specifier: 7.14.5
         version: 7.14.5(encoding@0.1.14)
-      '@simplewebauthn/types':
-        specifier: 12.0.0
-        version: 12.0.0
       '@types/react':
         specifier: 19.3.3
         version: 19.3.3
@@ -1549,10 +1543,10 @@ importers:
         version: 6.6.20
       '@mikro-orm/knex':
         specifier: 6.6.20
-        version: 6.6.20(@mikro-orm/core@6.6.20)(pg@8.20.0)(tedious@19.2.1)
+        version: 6.6.20(@mikro-orm/core@6.6.20)(pg@8.20.0)
       '@mikro-orm/mssql':
         specifier: 6.6.20
-        version: 6.6.20(@mikro-orm/core@6.6.20)(pg@8.20.0)
+        version: 6.6.20(@azure/core-client@1.11.2)(@mikro-orm/core@6.6.20)(pg@8.20.0)
       '@mikro-orm/mysql':
         specifier: 6.6.20
         version: 6.6.20(@mikro-orm/core@6.6.20)(@types/node@26.6.12)(pg@8.20.0)
@@ -1679,8 +1673,8 @@ importers:
         specifier: 4.14.1
         version: 4.14.1(graphql@16.15.0)
       graphql-query-complexity:
-        specifier: 1.1.1
-        version: 1.1.1(graphql@16.15.0)
+        specifier: 2.0.0
+        version: 2.0.0(graphql@16.15.0)
       pluralize:
         specifier: 8.0.0
         version: 8.0.0
@@ -1761,9 +1755,9 @@ importers:
       '@playwright/test':
         specifier: 1.66.0
         version: 1.66.0
-      '@simplewebauthn/types':
-        specifier: 12.0.0
-        version: 12.0.0
+      '@simplewebauthn/server':
+        specifier: 14.2.0
+        version: 14.2.0
       '@types/node':
         specifier: 26.6.12
         version: 26.6.12
@@ -1843,10 +1837,10 @@ importers:
     dependencies:
       '@mikro-orm/knex':
         specifier: 6.6.20
-        version: 6.6.20(@mikro-orm/core@6.6.20)(mysql2@3.26.6(@types/node@26.6.12))(pg@8.23.1)(sqlite3@5.1.7)
+        version: 6.6.20(@mikro-orm/core@6.6.20)
       '@mikro-orm/sqlite':
         specifier: 6.6.20
-        version: 6.6.20(@mikro-orm/core@6.6.20)(mysql2@3.26.6(@types/node@26.6.12))(pg@8.23.1)
+        version: 6.6.20(@mikro-orm/core@6.6.20)
       node-sqlite3-wasm:
         specifier: 0.8.62
         version: 0.8.62
@@ -1908,19 +1902,19 @@ importers:
         version: 6.6.20
       '@mikro-orm/knex':
         specifier: 6.6.20
-        version: 6.6.20(@mikro-orm/core@6.6.20)(mysql2@3.26.6(@types/node@26.6.12))(pg@8.23.1)(sqlite3@5.1.7)
+        version: 6.6.20(@mikro-orm/core@6.6.20)
       '@mikro-orm/mssql':
         specifier: 6.6.20
-        version: 6.6.20(@mikro-orm/core@6.6.20)(pg@8.20.0)
+        version: 6.6.20(@azure/core-client@1.11.2)(@mikro-orm/core@6.6.20)
       '@mikro-orm/mysql':
         specifier: 6.6.20
-        version: 6.6.20(@mikro-orm/core@6.6.20)(@types/node@26.6.12)(pg@8.23.1)
+        version: 6.6.20(@mikro-orm/core@6.6.20)(@types/node@26.6.12)
       '@mikro-orm/postgresql':
         specifier: 6.6.20
         version: 6.6.20(@mikro-orm/core@6.6.20)
       '@mikro-orm/sqlite':
         specifier: 6.6.20
-        version: 6.6.20(@mikro-orm/core@6.6.20)(mysql2@3.26.6(@types/node@26.6.12))(pg@8.23.1)
+        version: 6.6.20(@mikro-orm/core@6.6.20)
       '@types/node':
         specifier: 26.6.12
         version: 26.6.12
@@ -2608,6 +2602,10 @@ packages:
     resolution: {integrity: sha512-YKWi9YuCU04B55h25cnOYZHxXYtEvQEbKST5vqRga7hWY9ydd3FZHdeQF8pyh+acWZvppw13M/LMGx0LABUVMA==}
     engines: {node: '>=18.0.0'}
 
+  '@azure/core-process@1.0.0':
+    resolution: {integrity: sha512-/shnJ+ooO8WPxDhPEeI/2oRQuubn16gZ6CvlbpWbEswZfzwI9tI/sMAHmF3x1LuQ9yZYXfLW3TjzGMLEC5blKg==}
+    engines: {node: '>=22.0.0'}
+
   '@azure/core-rest-pipeline@1.25.1':
     resolution: {integrity: sha512-fTIA3CAm/cdODqiXkO6jYOIkU2Ylld7vq65KGc70gTwl12sLQsC8v7I5t6tp2N2CfUONzZBXyeFw7KEu6Ks2zg==}
     engines: {node: '>=22.0.0'}
@@ -2636,13 +2634,25 @@ packages:
     resolution: {integrity: sha512-uWC0fssc+hs1TGGVkkghiaFkkS7NkTxfnCH+Hdg+yTehTpMcehpok4PgUKKdyCH+9ldu6FhiHRv84Ntqj1vVcw==}
     engines: {node: '>=20.0.0'}
 
+  '@azure/identity@4.14.1':
+    resolution: {integrity: sha512-HHuuFrmN1uuF9D5A6aAo5eHzNFNX4Q+P4SksZqDKse5YaJFFy/zDLG3wXHEV2FVGgetZ3QM8jGURNBtnQYf1NQ==}
+    engines: {node: '>=22.0.0'}
+
   '@azure/keyvault-common@2.0.0':
     resolution: {integrity: sha512-wRLVaroQtOqfg60cxkzUkGKrKMsCP6uYXAOomOIysSMyt1/YM0eUn9LqieAWM8DLcU4+07Fio2YGpPeqUbpP9w==}
     engines: {node: '>=18.0.0'}
 
+  '@azure/keyvault-common@2.1.1':
+    resolution: {integrity: sha512-SxpomJRTBfDTQnuii3w10WnZNQJGPNi15tRPdPUQz7BqyB3yk976knEueS7R0H9kSLtXbP0wJZXRh0EbRTQ0lw==}
+    engines: {node: '>=22.0.0'}
+
   '@azure/keyvault-keys@4.10.0':
     resolution: {integrity: sha512-eDT7iXoBTRZ2n3fLiftuGJFD+yjkiB1GNqzU2KbY1TLYeXeSPVTVgn2eJ5vmRTZ11978jy2Kg2wI7xa9Tyr8ag==}
     engines: {node: '>=18.0.0'}
+
+  '@azure/keyvault-keys@4.11.0':
+    resolution: {integrity: sha512-aj4FiVbwimC/avV4SKJ2ZAmkK1H7fh4XWHYZVBogDRlbUJHuNTZqMRlOI4QKhIvqHQhWMryw2hNtsxyvjY9HHw==}
+    engines: {node: '>=22.0.0'}
 
   '@azure/logger@1.4.0':
     resolution: {integrity: sha512-rbAE25KUfjU/s3XHUdJgceoCP5dEOpMx85J04kF+QMdta73XkuG9JGHHinch+XIoKpBdqljin+KqURpJriSzLA==}
@@ -2650,6 +2660,10 @@ packages:
 
   '@azure/msal-browser@4.30.0':
     resolution: {integrity: sha512-HBBKfbZkMVzzF5bofvS1cXuNHFVc+gt4/HOnCmG/0hsHuZRJvJvDg/+7nTwIpoqvJc8BQp5o23rBUfisOLxR+w==}
+    engines: {node: '>=0.8.0'}
+
+  '@azure/msal-browser@5.31.2':
+    resolution: {integrity: sha512-nLoWuabcj67wiefYFryIXFlWUd9bm7Klv6+l7GmuhKBZ9WVqvRSYoYlqAOVMDgaPpXjhzrnAUeKE0dIZEr/nfQ==}
     engines: {node: '>=0.8.0'}
 
   '@azure/msal-common@15.14.2':
@@ -2660,9 +2674,17 @@ packages:
     resolution: {integrity: sha512-VQ5/gTLFADkwue+FohVuCqlzFPUq4xSrX8jeZe+iwZuY6moliNC8xt86qPVNYdtbQfELDf2Nu6LI+demFPHGgw==}
     engines: {node: '>=0.8.0'}
 
+  '@azure/msal-common@16.18.0':
+    resolution: {integrity: sha512-s8KSGftv9kpQDD4RpOPTdsyK3SjSIKdCNDfAjeWOQAKi/EkNZ0Bk9ePZS+rUdYXXSSuQH5n992+zOZFP60W+uw==}
+    engines: {node: '>=0.8.0'}
+
   '@azure/msal-node@3.8.7':
     resolution: {integrity: sha512-a+Xnrae+uwLnlw68bplS1X4kuJ9F/7K6afuMFyRkNIskhjgDezl5Fhrx+1pmAlDmC0VaaAxjRQMp1OmcqVwkIg==}
     engines: {node: '>=16'}
+
+  '@azure/msal-node@7.2.4':
+    resolution: {integrity: sha512-zJxXVdSuWgog5ZVKGfS/OqZqKGkNu/N55xHlyGYvwJzjgWJWqCg0zy9meOCa7CFG1npTGdX4bvtNS/zZ7tQdzg==}
+    engines: {node: '>=20'}
 
   '@azure/msal-react@3.0.29':
     resolution: {integrity: sha512-RpFfq3aIpmKajcshbaJH7Q/1CesxQRAeKorMv+uMpDw98jvi+/L0RJkNnTRmeXrV3aM34kj2LFWBQrQ9DOXs1Q==}
@@ -4406,9 +4428,6 @@ packages:
   '@js-joda/core@5.7.0':
     resolution: {integrity: sha512-WBu4ULVVxySLLzK1Ppq+OdfP+adRS4ntmDQT915rzDJ++i95gc2jZkM5B6LWEAwN3lGXpfie3yPABozdD3K3Vg==}
 
-  '@js-joda/core@6.3.2':
-    resolution: {integrity: sha512-BVsYu84Gut8YTNR1v5/PnifmqXv4SVcfA/hVIM/mXADZfIocip/DfNppBtv+4am5hGH1XuH6FSoU8OHkBvZMeA==}
-
   '@js-sdsl/ordered-map@4.4.2':
     resolution: {integrity: sha512-iUKgm52T8HOE/makSxjqoWhe95ZJA1/G1sYsGev2JDKUSS14KAgg1LHb+Ba+IPow0xflbnSkOsZcO08C7w1gYw==}
 
@@ -5325,46 +5344,70 @@ packages:
   '@peculiar/asn1-android@2.6.0':
     resolution: {integrity: sha512-cBRCKtYPF7vJGN76/yG8VbxRcHLPF3HnkoHhKOZeHpoVtbMYfY9ROKtH3DtYUY9m8uI1Mh47PRhHf2hSK3xcSQ==}
 
-  '@peculiar/asn1-cms@2.6.1':
-    resolution: {integrity: sha512-vdG4fBF6Lkirkcl53q6eOdn3XYKt+kJTG59edgRZORlg/3atWWEReRCx5rYE1ZzTTX6vLK5zDMjHh7vbrcXGtw==}
+  '@peculiar/asn1-asym-key@2.11.1':
+    resolution: {integrity: sha512-YtXR0FbDtjHuNGvWXD4HFE7th5xYwG67O+ApDH/FZsjj5MOrWHzDvqwZ1vm6uFUJtMAkUDcF6VMPGOJ5gnLyUA==}
+    engines: {node: '>=14'}
 
-  '@peculiar/asn1-csr@2.6.1':
-    resolution: {integrity: sha512-WRWnKfIocHyzFYQTka8O/tXCiBquAPSrRjXbOkHbO4qdmS6loffCEGs+rby6WxxGdJCuunnhS2duHURhjyio6w==}
+  '@peculiar/asn1-cms@2.11.1':
+    resolution: {integrity: sha512-Bk+oatE62dW0Tzzpfk6vdQxfGGEfvuGdWgmijnKjcv7HqZCJISs85z4zw2uDArrk+R1Oel1wts/BBl7HHrtAcA==}
+    engines: {node: '>=14'}
 
-  '@peculiar/asn1-ecc@2.6.1':
-    resolution: {integrity: sha512-+Vqw8WFxrtDIN5ehUdvlN2m73exS2JVG0UAyfVB31gIfor3zWEAQPD+K9ydCxaj3MLen9k0JhKpu9LqviuCE1g==}
+  '@peculiar/asn1-csr@2.11.1':
+    resolution: {integrity: sha512-KVfbXaKng8886/tOPG55t5K1XkTkGbR4amjIJzytXWobFU5nZgw/sKnSpa1hxP17nUSsrOF/7Mt9WUYeyLsi6Q==}
+    engines: {node: '>=14'}
 
-  '@peculiar/asn1-pfx@2.6.1':
-    resolution: {integrity: sha512-nB5jVQy3MAAWvq0KY0R2JUZG8bO/bTLpnwyOzXyEh/e54ynGTatAR+csOnXkkVD9AFZ2uL8Z7EV918+qB1qDvw==}
+  '@peculiar/asn1-ecc@2.11.1':
+    resolution: {integrity: sha512-7MSNji77fQa/oN3WAfwagMy8EoJFg50sW4hZ1dtr0zU1BSugit0I2DGpIdPhvkNplopQhz5bogxpn1077eaamA==}
+    engines: {node: '>=14'}
 
-  '@peculiar/asn1-pkcs8@2.6.1':
-    resolution: {integrity: sha512-JB5iQ9Izn5yGMw3ZG4Nw3Xn/hb/G38GYF3lf7WmJb8JZUydhVGEjK/ZlFSWhnlB7K/4oqEs8HnfFIKklhR58Tw==}
+  '@peculiar/asn1-pfx@2.11.1':
+    resolution: {integrity: sha512-2SN2z8qkc2hk/GgTYA8RN54wtsCDZShg9gI2Mq1vLhdj1adcv5fhTbiEmExZUaAMqlizxiEpULQDfHM5iYtn1g==}
+    engines: {node: '>=14'}
 
-  '@peculiar/asn1-pkcs9@2.6.1':
-    resolution: {integrity: sha512-5EV8nZoMSxeWmcxWmmcolg22ojZRgJg+Y9MX2fnE2bGRo5KQLqV5IL9kdSQDZxlHz95tHvIq9F//bvL1OeNILw==}
+  '@peculiar/asn1-pkcs8@2.11.1':
+    resolution: {integrity: sha512-HqsSrnpQghRp9SM9QSmR6fa4z/BNktnKq7928+oq4qF0VAnuHZ4cyePKvcxh9fP4taBCP/WHNItlVNsYaQm2qw==}
+    engines: {node: '>=14'}
 
-  '@peculiar/asn1-rsa@2.6.1':
-    resolution: {integrity: sha512-1nVMEh46SElUt5CB3RUTV4EG/z7iYc7EoaDY5ECwganibQPkZ/Y2eMsTKB/LeyrUJ+W/tKoD9WUqIy8vB+CEdA==}
+  '@peculiar/asn1-pkcs9@2.11.1':
+    resolution: {integrity: sha512-OHFkTg8D2zYafILqFE4KPbqX8srpvd3diGDc2h2cduumawc765mOHGcuFMGvLWlL2bbCMWMmMSCtlXptsOuiPA==}
+    engines: {node: '>=14'}
+
+  '@peculiar/asn1-rsa@2.11.1':
+    resolution: {integrity: sha512-6KwKGjulF489CpidZqkogNgLj6oGzgC4BL2FClM8PuJQ4t5NqT4q4a6A4vrSxBIBhMnL8hGYkLOpbVw0Vq38Tw==}
+    engines: {node: '>=14'}
+
+  '@peculiar/asn1-schema@2.11.1':
+    resolution: {integrity: sha512-jaU9OaCcbZUdyXx9hMETZB9xoNmxTGjOGFqd3cOwKFkpKnyKd9WxF3uqj4PvX4cyOMP9bSdHg5YyML2qtx/d/g==}
+    engines: {node: '>=14'}
 
   '@peculiar/asn1-schema@2.6.0':
     resolution: {integrity: sha512-xNLYLBFTBKkCzEZIw842BxytQQATQv+lDTCEMZ8C196iJcJJMBUZxrhSTxLaohMyKK8QlzRNTRkUmanucnDSqg==}
 
-  '@peculiar/asn1-x509-attr@2.6.1':
-    resolution: {integrity: sha512-tlW6cxoHwgcQghnJwv3YS+9OO1737zgPogZ+CgWRUK4roEwIPzRH4JEiG770xe5HX2ATfCpmX60gurfWIF9dcQ==}
+  '@peculiar/asn1-x509-attr@2.11.1':
+    resolution: {integrity: sha512-n7RKFrbTzt8pGBlZ90kmKEn1qsLTTyw7lrvHMK0xsA42kQugPk/GXYpNbEcl7DkkdVsU/one5UX7KQPfxLj8vQ==}
+    engines: {node: '>=14'}
 
-  '@peculiar/asn1-x509@2.6.1':
-    resolution: {integrity: sha512-O9jT5F1A2+t3r7C4VT7LYGXqkGLK7Kj1xFpz7U0isPrubwU5PbDoyYtx6MiGst29yq7pXN5vZbQFKRCP+lLZlA==}
+  '@peculiar/asn1-x509-post-quantum@2.11.1':
+    resolution: {integrity: sha512-yD/pxCQ97nzwF7MGAW4kRd1WVLiMPhD39HxOnAr38DfGFwbpVhPnMbq+r6WX0XUrxn4w8ulsTdUafwVl46igLA==}
+    engines: {node: '>=14'}
+
+  '@peculiar/asn1-x509@2.11.1':
+    resolution: {integrity: sha512-SXU4/X6B3FquqQAN6ARI0bFDUV7+L1WlvPEPMKzEMkstd2D7UyM0r93fv241+OjdhqAKYGx5MvV3gzZMAp0APA==}
+    engines: {node: '>=14'}
 
   '@peculiar/json-schema@1.1.12':
     resolution: {integrity: sha512-coUfuoMeIB7B8/NMekxaDzLhaYmp0HZNPEjYRm9goRou8UZIC3z21s0sL9AWoCw4EG876QyO3kYrc61WNF9B/w==}
     engines: {node: '>=8.0.0'}
 
+  '@peculiar/utils@2.0.3':
+    resolution: {integrity: sha512-+oL3HPFRIZ1St2K50lWCXiioIgSoxzz7R1J3uF6neO2yl1sgmpgY6XXJH4BdpoDkMWznQTeYF6oWNDZLCdQ4eQ==}
+
   '@peculiar/webcrypto@1.5.0':
     resolution: {integrity: sha512-BRs5XUAwiyCDQMsVA9IDvDa7UBR9gAvPHgugOeGng3YN6vJ9JYonyDc0lNczErgtCWtucjR5N7VtaonboD/ezg==}
     engines: {node: '>=10.12.0'}
 
-  '@peculiar/x509@1.14.3':
-    resolution: {integrity: sha512-C2Xj8FZ0uHWeCXXqX5B4/gVFQmtSkiuOolzAgutjTfseNOHT3pUjljDZsTSxXFGgio54bCzVFqmEOUrIVk8RDA==}
+  '@peculiar/x509@2.2.0':
+    resolution: {integrity: sha512-adpW58ySPQMOUPv8pTKT3RIyCFqfUFt8X05ukPdtkQToXDVr8dMtxuenik1yx8tNFTbpApWsM/Hi5SzlIx48+Q==}
     engines: {node: '>=20.0.0'}
 
   '@pinojs/redact@0.4.0':
@@ -6104,16 +6147,12 @@ packages:
     resolution: {integrity: sha512-7eDbqKv/OBd11jjdZjUwFGN8sHWkeUqLeHXHQxQ1azja2IM7WIH+z/aLgzR6LhB3/MINNwtjesDpjGqTMj2JKQ==}
     engines: {node: '>=12.0'}
 
-  '@simplewebauthn/browser@13.3.0':
-    resolution: {integrity: sha512-BE/UWv6FOToAdVk0EokzkqQQDOWtNydYlY6+OrmiZ5SCNmb41VehttboTetUM3T/fr6EAFYVXjz4My2wg230rQ==}
+  '@simplewebauthn/browser@14.2.0':
+    resolution: {integrity: sha512-NQlI3PqGBCJ6HN/VdEltGWr4fqPawbDftgULgMJKd9H84rcJ/I7u11zXjCz7hBHf3/RlhOhXIeuPJo7jbJhu7w==}
 
-  '@simplewebauthn/server@13.3.3':
-    resolution: {integrity: sha512-LelX/lcy5cjc15A86i/aNxHhB5eU7dd20QsbP0VLAf9e38+SLlsnqCCyecx3xqfGofhmX05h1J9fKRYWxw+luA==}
-    engines: {node: '>=20.0.0'}
-
-  '@simplewebauthn/types@12.0.0':
-    resolution: {integrity: sha512-q6y8MkoV8V8jB4zzp18Uyj2I7oFp2/ONL8c3j8uT06AOWu3cIChc1au71QYHrP2b+xDapkGTiv+9lX7xkTlAsA==}
-    deprecated: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
+  '@simplewebauthn/server@14.2.0':
+    resolution: {integrity: sha512-PxdSgEtVECr8UVuPMuH5h8dfbywrd8uw+daU/q8mx/Aoxr2dLmd/PIIuXmf9t4gKBKlDn6hX4DfsBTsVF03AjQ==}
+    engines: {node: '>=22.0.0'}
 
   '@sinclair/typebox@0.34.52':
     resolution: {integrity: sha512-XiMQh7qqVlxZzcVD+kkGMNGMzcTrDMLWI7S4x7z1MkCkbDPrekpZXEUK0eZqZFMuHQg2a2DZOcDIh9o5v3Gonw==}
@@ -7133,6 +7172,10 @@ packages:
 
   asn1js@3.0.7:
     resolution: {integrity: sha512-uLvq6KJu04qoQM6gvBfKFjlh6Gl0vOKQuR5cJMDHQkmwfMOQeN3F3SHCv9SNYSL+CRoHvOGFfllDlVz03GQjvQ==}
+    engines: {node: '>=12.0.0'}
+
+  asn1js@3.1.0:
+    resolution: {integrity: sha512-HWYi1THkOqguCiO+vwj09ZkQFD2kKEsejYHAYCtX0D80WVdoDnvRc9IukXX/jeb0T9NRWJnRtqwdbHltnFjwXA==}
     engines: {node: '>=12.0.0'}
 
   assertion-error@2.0.1:
@@ -8694,8 +8737,8 @@ packages:
     peerDependencies:
       graphql: 16.15.0
 
-  graphql-query-complexity@1.1.1:
-    resolution: {integrity: sha512-q0u1yrPYdEYnhEL4x6xeEoOHdHUV4hISrI/uDFhOaxLvIN60RqlzV3kW6N0f+0pygGM9wjskl1cD5/55G+TPmw==}
+  graphql-query-complexity@2.0.0:
+    resolution: {integrity: sha512-gmdNp8Lq3KbJcWeX9mpIqpIxD2oDEVO5QgZtw7eiDB7Q1RYMlqDFQnGq6ZcaDclBNcwTnyOCHUtEr3qAjnUDVg==}
     peerDependencies:
       graphql: 16.15.0
 
@@ -9020,6 +9063,10 @@ packages:
   is-hexadecimal@2.0.1:
     resolution: {integrity: sha512-DgZQp241c8oO6cA1SbTEWiXeoxV42vlcJxgH+B3hi1AiqqKruZR3ZGF8In3fj4+/y/7rHvlOZLZtgJ/4ttYGZg==}
 
+  is-in-ssh@1.0.0:
+    resolution: {integrity: sha512-jYa6Q9rH90kR1vKB6NM7qqd1mge3Fx4Dhw5TVlK1MUBqhEOuCagrEHMevNuCcbECmXZ0ThXkRm+Ymr51HwEPAw==}
+    engines: {node: '>=20'}
+
   is-inside-container@1.0.0:
     resolution: {integrity: sha512-KIYLCCJghfHZxqjYBE7rEy0OBuTd5xCHS7tHVgvCLkx7StIoaxwNW3hCALgEUjFfeRk+MG/Qxmp/vtETEF3tRA==}
     engines: {node: '>=14.16'}
@@ -9271,9 +9318,9 @@ packages:
   jwa@2.0.1:
     resolution: {integrity: sha512-hRF04fqJIP8Abbkq5NKGN0Bbr3JxlQ+qhZufXVr0DvujKy93ZCbXZMHDL4EOtodSbCWxOqR8MS1tXA5hwqCXDg==}
 
-  jwks-rsa@3.2.2:
-    resolution: {integrity: sha512-BqTyEDV+lS8F2trk3A+qJnxV5Q9EqKCBJOPti3W97r7qTympCZjb7h2X6f2kc+0K3rsSTY1/6YG2eaXKoj497w==}
-    engines: {node: '>=14'}
+  jwks-rsa@4.1.0:
+    resolution: {integrity: sha512-sbkByqyATKYJP5F4RXj03N5TUNC0QLTjCAZvwTzC4BwJZ8e0/cWxN8YROnyUth2g1/ONWi4eSFHeu6oYalrc3Q==}
+    engines: {node: ^20.19.0 || ^22.12.0 || >= 23.0.0}
 
   jws@4.0.1:
     resolution: {integrity: sha512-EKI/M/yqPncGUUh44xz0PxSidXFr/+r0pA70+gIYhjv+et7yxM+s29Y+VGDkovRofQem0fs7Uvf4+YmAdyRduA==}
@@ -9627,8 +9674,8 @@ packages:
     resolution: {integrity: sha512-Jo6dJ04CmSjuznwJSS3pUeWmd/H0ffTlkXXgwZi+eq1UCmqQwCh+eLsYOYCwY991i2Fah4h1BEMCx4qThGbsiA==}
     engines: {node: '>=10'}
 
-  lru-memoizer@2.3.0:
-    resolution: {integrity: sha512-GXn7gyHAMhO13WSKrIiNfztwxodVsP8IoZ3XfrJV4yH2x0/OeTO/FIaAHTY5YekdGgW94njfuKmyyt1E0mR6Ug==}
+  lru-memoizer@3.0.0:
+    resolution: {integrity: sha512-m83w/cYXLdUIboKSPxzPAGfYnk+vqeDYXuoSrQRw1q+yVEd8IXhvMufN8Q5TIPe7e2jyX4SRNrDJI2Skw1yznQ==}
 
   lru-queue@0.1.0:
     resolution: {integrity: sha512-BpdYkt9EvGl8OfWHDQPISVpcl5xZthb+XPsbELj5AQXxIC8IriDZIQYjBJPEm5rS420sjZ0TLEzRcq5KdBhYrQ==}
@@ -10064,6 +10111,10 @@ packages:
     resolution: {integrity: sha512-YgBpdJHPyQ2UE5x+hlSXcnejzAvD0b22U2OuAP+8OnlJT+PjWPxtgmGqKKc+RgTM63U9gN0YzrYc71R2WT/hTA==}
     engines: {node: '>=18'}
 
+  open@11.0.4:
+    resolution: {integrity: sha512-++Zlftm0kVLPmzC06t6epuWmcRMDbI4z5P3NNX979WA/k23+NtSOynEGzsVfZwguKw2mi5umVgnBlJQMwRz4Pg==}
+    engines: {node: '>=20'}
+
   open@8.4.2:
     resolution: {integrity: sha512-7x81NCL719oNbsq/3mh+hVrAWmFuEYUqrq/Iw3kUzH8ReypT9QQ0BLoJS7/G9k6N81XjW4qHWtjWwe/9eLy1EQ==}
     engines: {node: '>=12'}
@@ -10456,6 +10507,10 @@ packages:
     resolution: {integrity: sha512-EMsphSQ1YkQqKZL2cuG0zHkmjCCzQqQ71l2GXITqRwjhRleCdv00bDk/ktaSi0LnlaPzAc3535KTrjXsTdtx7A==}
     engines: {node: '>=12'}
 
+  powershell-utils@0.2.1:
+    resolution: {integrity: sha512-C+y9x90UElAddDZmV4qOx9W53B61PO7cIqWz2dQsWlwswuq4mr8NEwytdGKboYbQlGZ3awrkTeNvcZiZNHnQ8A==}
+    engines: {node: '>=20'}
+
   prebuild-install@7.1.3:
     resolution: {integrity: sha512-8Mf2cbV7x1cXPUILADGI3wuhfqWvtiLA1iclTDbFRZkgRQS0NqsPZphna9V+HyTEadheuPmjaJMsbzKQFOzLug==}
     engines: {node: '>=10'}
@@ -10590,6 +10645,10 @@ packages:
 
   pvutils@1.1.5:
     resolution: {integrity: sha512-KTqnxsgGiQ6ZAzZCVlJH5eOjSnvlyEgx1m8bkRJfOhmGRqfo5KLvmAlACQkrjEtOQ4B7wF9TdSLIs9O90MX9xA==}
+    engines: {node: '>=16.0.0'}
+
+  pvutils@1.2.0:
+    resolution: {integrity: sha512-BbubeCEyTuQjVMakvJQ/Sxbc93F2pwmbsxONT/ZRrwU7Ua38d8unYTwXpTVLAKJ4BDuH9IGztCjQcd/N/39Dvg==}
     engines: {node: '>=16.0.0'}
 
   qified@0.10.1:
@@ -11362,9 +11421,9 @@ packages:
     resolution: {integrity: sha512-pk1Q16Yl62iocuQB+RWbg6rFUFkIyzqOFQ6NfysCltRvQqKwfurgj8v/f2X+CKvDhSL4IJ0cCOfCHDg9PWEEYA==}
     engines: {node: '>=18.17'}
 
-  tedious@19.2.2:
-    resolution: {integrity: sha512-ITsLV/XXXAuJ/+pgnod4lcJH83WPK7+y2aqOwK/ERoC4zX73wfRIVc7BofuHCqDTqpd6j1RwTBtjKNuuOLEvfw==}
-    engines: {node: '>=18.17'}
+  tedious@20.4.4:
+    resolution: {integrity: sha512-aD5Uno/tUEp5Dqj3Ikc7nZEiHR4qv421pCz7ZdcME9Orc2Yh8hLFnbIApBJO7BGPxTyNDBGVUCJpcsk2ot6srg==}
+    engines: {node: '>=22'}
 
   thread-stream@4.2.1:
     resolution: {integrity: sha512-Stg6edJXC/6/xqGwSXwFokrUhChJ18amEjpKH89WrQQ0oVFDF+pUUcTpiwWhFUrE89Vf16FBOlwhaw+lescxMQ==}
@@ -11939,6 +11998,10 @@ packages:
     resolution: {integrity: sha512-h3Fbisa2nKGPxCpm89Hk33lBLsnaGBvctQopaBSOW/uIs6FTe1ATyAnKFJrzVs9vpGdsTe73WF3V4lIsk4Gacw==}
     engines: {node: '>=18'}
 
+  wsl-utils@1.0.1:
+    resolution: {integrity: sha512-c16PKLIRxBYpR3jSWsdS7SFp0COm5SOQdiFjY818dYFHJbMGuLBszpF07LBWmOS1uzrHa9VGdynsEgoeKy0oOQ==}
+    engines: {node: '>=20'}
+
   xero-node@13.5.0:
     resolution: {integrity: sha512-9Y/mfefh0hCZ82IG6lxLiqZ2M2k7PIyOe/x04cyNTQnEdO5NbhxOMu/oJYeZvGojKCbUpNUcrEU9OYKbJ8Tklg==}
 
@@ -12485,6 +12548,8 @@ snapshots:
     dependencies:
       tslib: 2.9.1
 
+  '@azure/core-process@1.0.0': {}
+
   '@azure/core-rest-pipeline@1.25.1':
     dependencies:
       '@azure/abort-controller': 2.2.0
@@ -12540,11 +12605,41 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
+  '@azure/identity@4.14.1':
+    dependencies:
+      '@azure/abort-controller': 2.2.0
+      '@azure/core-auth': 1.11.0
+      '@azure/core-client': 1.11.2
+      '@azure/core-process': 1.0.0
+      '@azure/core-rest-pipeline': 1.25.1
+      '@azure/core-tracing': 1.4.0
+      '@azure/core-util': 1.14.0
+      '@azure/logger': 1.4.0
+      '@azure/msal-browser': 5.31.2
+      '@azure/msal-node': 7.2.4
+      open: 11.0.4
+      tslib: 2.9.1
+    transitivePeerDependencies:
+      - supports-color
+
   '@azure/keyvault-common@2.0.0':
     dependencies:
       '@azure/abort-controller': 2.2.0
       '@azure/core-auth': 1.11.0
       '@azure/core-client': 1.11.2
+      '@azure/core-rest-pipeline': 1.25.1
+      '@azure/core-tracing': 1.4.0
+      '@azure/core-util': 1.14.0
+      '@azure/logger': 1.4.0
+      tslib: 2.9.1
+    transitivePeerDependencies:
+      - supports-color
+
+  '@azure/keyvault-common@2.1.1':
+    dependencies:
+      '@azure-rest/core-client': 2.5.1
+      '@azure/abort-controller': 2.2.0
+      '@azure/core-auth': 1.11.0
       '@azure/core-rest-pipeline': 1.25.1
       '@azure/core-tracing': 1.4.0
       '@azure/core-util': 1.14.0
@@ -12571,6 +12666,22 @@ snapshots:
       - '@azure/core-client'
       - supports-color
 
+  '@azure/keyvault-keys@4.11.0':
+    dependencies:
+      '@azure-rest/core-client': 2.5.1
+      '@azure/abort-controller': 2.2.0
+      '@azure/core-auth': 1.11.0
+      '@azure/core-lro': 2.7.2
+      '@azure/core-paging': 1.6.2
+      '@azure/core-rest-pipeline': 1.25.1
+      '@azure/core-tracing': 1.4.0
+      '@azure/core-util': 1.14.0
+      '@azure/keyvault-common': 2.1.1
+      '@azure/logger': 1.4.0
+      tslib: 2.9.1
+    transitivePeerDependencies:
+      - supports-color
+
   '@azure/logger@1.4.0':
     dependencies:
       '@typespec/ts-http-runtime': 0.3.11
@@ -12582,15 +12693,26 @@ snapshots:
     dependencies:
       '@azure/msal-common': 15.17.0
 
+  '@azure/msal-browser@5.31.2':
+    dependencies:
+      '@azure/msal-common': 16.18.0
+
   '@azure/msal-common@15.14.2': {}
 
   '@azure/msal-common@15.17.0': {}
+
+  '@azure/msal-common@16.18.0': {}
 
   '@azure/msal-node@3.8.7':
     dependencies:
       '@azure/msal-common': 15.14.2
       jsonwebtoken: 9.0.3
       uuid: 8.3.2
+
+  '@azure/msal-node@7.2.4':
+    dependencies:
+      '@azure/msal-common': 16.18.0
+      jsonwebtoken: 9.0.3
 
   '@azure/msal-react@3.0.29(@azure/msal-browser@4.30.0)(react@19.3.1)':
     dependencies:
@@ -14915,8 +15037,6 @@ snapshots:
 
   '@js-joda/core@5.7.0': {}
 
-  '@js-joda/core@6.3.2': {}
-
   '@js-sdsl/ordered-map@4.4.2': {}
 
   '@jsep-plugin/assignment@1.4.0(jsep@1.6.0)':
@@ -15013,6 +15133,38 @@ snapshots:
       mikro-orm: 6.6.20
       reflect-metadata: 0.2.2
 
+  '@mikro-orm/knex@6.6.20(@mikro-orm/core@6.6.20)':
+    dependencies:
+      '@mikro-orm/core': 6.6.20
+      fs-extra: 11.3.3
+      knex: 3.2.10
+      sqlstring: 2.3.3
+    transitivePeerDependencies:
+      - mysql
+      - mysql2
+      - pg
+      - pg-native
+      - pg-query-stream
+      - sqlite3
+      - supports-color
+      - tedious
+
+  '@mikro-orm/knex@6.6.20(@mikro-orm/core@6.6.20)(mysql2@3.20.0(@types/node@26.6.12))':
+    dependencies:
+      '@mikro-orm/core': 6.6.20
+      fs-extra: 11.3.3
+      knex: 3.2.10(mysql2@3.20.0(@types/node@26.6.12))
+      sqlstring: 2.3.3
+    transitivePeerDependencies:
+      - mysql
+      - mysql2
+      - pg
+      - pg-native
+      - pg-query-stream
+      - sqlite3
+      - supports-color
+      - tedious
+
   '@mikro-orm/knex@6.6.20(@mikro-orm/core@6.6.20)(mysql2@3.20.0(@types/node@26.6.12))(pg@8.20.0)':
     dependencies:
       '@mikro-orm/core': 6.6.20
@@ -15061,11 +15213,43 @@ snapshots:
       - supports-color
       - tedious
 
+  '@mikro-orm/knex@6.6.20(@mikro-orm/core@6.6.20)(mysql2@3.26.6(@types/node@26.6.12))(pg@8.23.1)':
+    dependencies:
+      '@mikro-orm/core': 6.6.20
+      fs-extra: 11.3.3
+      knex: 3.2.10(mysql2@3.26.6(@types/node@26.6.12))(pg@8.23.1)
+      sqlstring: 2.3.3
+    transitivePeerDependencies:
+      - mysql
+      - mysql2
+      - pg
+      - pg-native
+      - pg-query-stream
+      - sqlite3
+      - supports-color
+      - tedious
+
   '@mikro-orm/knex@6.6.20(@mikro-orm/core@6.6.20)(mysql2@3.26.6(@types/node@26.6.12))(pg@8.23.1)(sqlite3@5.1.7)':
     dependencies:
       '@mikro-orm/core': 6.6.20
       fs-extra: 11.3.3
       knex: 3.2.10(mysql2@3.26.6(@types/node@26.6.12))(pg@8.23.1)(sqlite3@5.1.7)
+      sqlstring: 2.3.3
+    transitivePeerDependencies:
+      - mysql
+      - mysql2
+      - pg
+      - pg-native
+      - pg-query-stream
+      - sqlite3
+      - supports-color
+      - tedious
+
+  '@mikro-orm/knex@6.6.20(@mikro-orm/core@6.6.20)(pg@8.20.0)':
+    dependencies:
+      '@mikro-orm/core': 6.6.20
+      fs-extra: 11.3.3
+      knex: 3.2.10(pg@8.20.0)
       sqlstring: 2.3.3
     transitivePeerDependencies:
       - mysql
@@ -15093,11 +15277,43 @@ snapshots:
       - supports-color
       - tedious
 
-  '@mikro-orm/knex@6.6.20(@mikro-orm/core@6.6.20)(pg@8.20.0)(tedious@19.2.1)':
+  '@mikro-orm/knex@6.6.20(@mikro-orm/core@6.6.20)(pg@8.20.0)(tedious@19.2.1(@azure/core-client@1.11.2))':
     dependencies:
       '@mikro-orm/core': 6.6.20
       fs-extra: 11.3.3
-      knex: 3.2.10(pg@8.20.0)(tedious@19.2.1)
+      knex: 3.2.10(pg@8.20.0)(tedious@19.2.1(@azure/core-client@1.11.2))
+      sqlstring: 2.3.3
+    transitivePeerDependencies:
+      - mysql
+      - mysql2
+      - pg
+      - pg-native
+      - pg-query-stream
+      - sqlite3
+      - supports-color
+      - tedious
+
+  '@mikro-orm/knex@6.6.20(@mikro-orm/core@6.6.20)(pg@8.23.1)':
+    dependencies:
+      '@mikro-orm/core': 6.6.20
+      fs-extra: 11.3.3
+      knex: 3.2.10(pg@8.23.1)
+      sqlstring: 2.3.3
+    transitivePeerDependencies:
+      - mysql
+      - mysql2
+      - pg
+      - pg-native
+      - pg-query-stream
+      - sqlite3
+      - supports-color
+      - tedious
+
+  '@mikro-orm/knex@6.6.20(@mikro-orm/core@6.6.20)(sqlite3@5.1.7)':
+    dependencies:
+      '@mikro-orm/core': 6.6.20
+      fs-extra: 11.3.3
+      knex: 3.2.10(sqlite3@5.1.7)
       sqlstring: 2.3.3
     transitivePeerDependencies:
       - mysql
@@ -15125,11 +15341,11 @@ snapshots:
       - supports-color
       - tedious
 
-  '@mikro-orm/knex@6.6.20(@mikro-orm/core@6.6.20)(tedious@19.2.2(@azure/core-client@1.11.2))':
+  '@mikro-orm/knex@6.6.20(@mikro-orm/core@6.6.20)(tedious@20.4.4)':
     dependencies:
       '@mikro-orm/core': 6.6.20
       fs-extra: 11.3.3
-      knex: 3.2.10(tedious@19.2.2(@azure/core-client@1.11.2))
+      knex: 3.2.10(tedious@20.4.4)
       sqlstring: 2.3.3
     transitivePeerDependencies:
       - mysql
@@ -15160,10 +15376,10 @@ snapshots:
       - sqlite3
       - supports-color
 
-  '@mikro-orm/mssql@6.6.20(@mikro-orm/core@6.6.20)(pg@8.20.0)':
+  '@mikro-orm/mssql@6.6.20(@azure/core-client@1.11.2)(@mikro-orm/core@6.6.20)(pg@8.20.0)':
     dependencies:
       '@mikro-orm/core': 6.6.20
-      '@mikro-orm/knex': 6.6.20(@mikro-orm/core@6.6.20)(pg@8.20.0)(tedious@19.2.1)
+      '@mikro-orm/knex': 6.6.20(@mikro-orm/core@6.6.20)(pg@8.20.0)(tedious@19.2.1(@azure/core-client@1.11.2))
       tedious: 19.2.1(@azure/core-client@1.11.2)
       tsqlstring: 1.0.1
     transitivePeerDependencies:
@@ -15178,6 +15394,24 @@ snapshots:
       - pg-query-stream
       - sqlite3
       - supports-color
+
+  '@mikro-orm/mysql@6.6.20(@mikro-orm/core@6.6.20)(@types/node@26.6.12)':
+    dependencies:
+      '@mikro-orm/core': 6.6.20
+      '@mikro-orm/knex': 6.6.20(@mikro-orm/core@6.6.20)(mysql2@3.20.0(@types/node@26.6.12))
+      mysql2: 3.20.0(@types/node@26.6.12)
+    transitivePeerDependencies:
+      - '@types/node'
+      - better-sqlite3
+      - libsql
+      - mariadb
+      - mysql
+      - pg
+      - pg-native
+      - pg-query-stream
+      - sqlite3
+      - supports-color
+      - tedious
 
   '@mikro-orm/mysql@6.6.20(@mikro-orm/core@6.6.20)(@types/node@26.6.12)(pg@8.20.0)':
     dependencies:
@@ -15218,7 +15452,7 @@ snapshots:
   '@mikro-orm/postgresql@6.6.20(@mikro-orm/core@6.6.20)':
     dependencies:
       '@mikro-orm/core': 6.6.20
-      '@mikro-orm/knex': 6.6.20(@mikro-orm/core@6.6.20)(pg@8.20.0)(tedious@19.2.1)
+      '@mikro-orm/knex': 6.6.20(@mikro-orm/core@6.6.20)(pg@8.20.0)
       pg: 8.20.0
       pg-connection-string: 2.12.0
       postgres-array: 3.0.4
@@ -15254,6 +15488,26 @@ snapshots:
       - pg-native
       - pg-query-stream
       - sqlite3
+      - supports-color
+      - tedious
+
+  '@mikro-orm/sqlite@6.6.20(@mikro-orm/core@6.6.20)':
+    dependencies:
+      '@mikro-orm/core': 6.6.20
+      '@mikro-orm/knex': 6.6.20(@mikro-orm/core@6.6.20)(sqlite3@5.1.7)
+      fs-extra: 11.3.3
+      sqlite3: 5.1.7
+      sqlstring-sqlite: 0.1.1
+    transitivePeerDependencies:
+      - better-sqlite3
+      - bluebird
+      - libsql
+      - mariadb
+      - mysql
+      - mysql2
+      - pg
+      - pg-native
+      - pg-query-stream
       - supports-color
       - tedious
 
@@ -16070,64 +16324,78 @@ snapshots:
 
   '@peculiar/asn1-android@2.6.0':
     dependencies:
-      '@peculiar/asn1-schema': 2.6.0
-      asn1js: 3.0.7
+      '@peculiar/asn1-schema': 2.11.1
+      asn1js: 3.1.0
       tslib: 2.9.1
 
-  '@peculiar/asn1-cms@2.6.1':
+  '@peculiar/asn1-asym-key@2.11.1':
     dependencies:
-      '@peculiar/asn1-schema': 2.6.0
-      '@peculiar/asn1-x509': 2.6.1
-      '@peculiar/asn1-x509-attr': 2.6.1
-      asn1js: 3.0.7
+      '@peculiar/asn1-pkcs8': 2.11.1
+      '@peculiar/asn1-schema': 2.11.1
+      '@peculiar/asn1-x509': 2.11.1
+      asn1js: 3.1.0
       tslib: 2.9.1
 
-  '@peculiar/asn1-csr@2.6.1':
+  '@peculiar/asn1-cms@2.11.1':
     dependencies:
-      '@peculiar/asn1-schema': 2.6.0
-      '@peculiar/asn1-x509': 2.6.1
-      asn1js: 3.0.7
+      '@peculiar/asn1-schema': 2.11.1
+      '@peculiar/asn1-x509': 2.11.1
+      '@peculiar/asn1-x509-attr': 2.11.1
+      asn1js: 3.1.0
       tslib: 2.9.1
 
-  '@peculiar/asn1-ecc@2.6.1':
+  '@peculiar/asn1-csr@2.11.1':
     dependencies:
-      '@peculiar/asn1-schema': 2.6.0
-      '@peculiar/asn1-x509': 2.6.1
-      asn1js: 3.0.7
+      '@peculiar/asn1-schema': 2.11.1
+      '@peculiar/asn1-x509': 2.11.1
+      asn1js: 3.1.0
       tslib: 2.9.1
 
-  '@peculiar/asn1-pfx@2.6.1':
+  '@peculiar/asn1-ecc@2.11.1':
     dependencies:
-      '@peculiar/asn1-cms': 2.6.1
-      '@peculiar/asn1-pkcs8': 2.6.1
-      '@peculiar/asn1-rsa': 2.6.1
-      '@peculiar/asn1-schema': 2.6.0
-      asn1js: 3.0.7
+      '@peculiar/asn1-schema': 2.11.1
+      '@peculiar/asn1-x509': 2.11.1
+      asn1js: 3.1.0
       tslib: 2.9.1
 
-  '@peculiar/asn1-pkcs8@2.6.1':
+  '@peculiar/asn1-pfx@2.11.1':
     dependencies:
-      '@peculiar/asn1-schema': 2.6.0
-      '@peculiar/asn1-x509': 2.6.1
-      asn1js: 3.0.7
+      '@peculiar/asn1-cms': 2.11.1
+      '@peculiar/asn1-pkcs8': 2.11.1
+      '@peculiar/asn1-rsa': 2.11.1
+      '@peculiar/asn1-schema': 2.11.1
+      asn1js: 3.1.0
       tslib: 2.9.1
 
-  '@peculiar/asn1-pkcs9@2.6.1':
+  '@peculiar/asn1-pkcs8@2.11.1':
     dependencies:
-      '@peculiar/asn1-cms': 2.6.1
-      '@peculiar/asn1-pfx': 2.6.1
-      '@peculiar/asn1-pkcs8': 2.6.1
-      '@peculiar/asn1-schema': 2.6.0
-      '@peculiar/asn1-x509': 2.6.1
-      '@peculiar/asn1-x509-attr': 2.6.1
-      asn1js: 3.0.7
+      '@peculiar/asn1-schema': 2.11.1
+      '@peculiar/asn1-x509': 2.11.1
+      asn1js: 3.1.0
       tslib: 2.9.1
 
-  '@peculiar/asn1-rsa@2.6.1':
+  '@peculiar/asn1-pkcs9@2.11.1':
     dependencies:
-      '@peculiar/asn1-schema': 2.6.0
-      '@peculiar/asn1-x509': 2.6.1
-      asn1js: 3.0.7
+      '@peculiar/asn1-cms': 2.11.1
+      '@peculiar/asn1-pfx': 2.11.1
+      '@peculiar/asn1-pkcs8': 2.11.1
+      '@peculiar/asn1-schema': 2.11.1
+      '@peculiar/asn1-x509': 2.11.1
+      '@peculiar/asn1-x509-attr': 2.11.1
+      asn1js: 3.1.0
+      tslib: 2.9.1
+
+  '@peculiar/asn1-rsa@2.11.1':
+    dependencies:
+      '@peculiar/asn1-schema': 2.11.1
+      '@peculiar/asn1-x509': 2.11.1
+      asn1js: 3.1.0
+      tslib: 2.9.1
+
+  '@peculiar/asn1-schema@2.11.1':
+    dependencies:
+      '@peculiar/utils': 2.0.3
+      asn1js: 3.1.0
       tslib: 2.9.1
 
   '@peculiar/asn1-schema@2.6.0':
@@ -16136,21 +16404,33 @@ snapshots:
       pvtsutils: 1.3.6
       tslib: 2.9.1
 
-  '@peculiar/asn1-x509-attr@2.6.1':
+  '@peculiar/asn1-x509-attr@2.11.1':
     dependencies:
-      '@peculiar/asn1-schema': 2.6.0
-      '@peculiar/asn1-x509': 2.6.1
-      asn1js: 3.0.7
+      '@peculiar/asn1-schema': 2.11.1
+      '@peculiar/asn1-x509': 2.11.1
+      asn1js: 3.1.0
       tslib: 2.9.1
 
-  '@peculiar/asn1-x509@2.6.1':
+  '@peculiar/asn1-x509-post-quantum@2.11.1':
     dependencies:
-      '@peculiar/asn1-schema': 2.6.0
-      asn1js: 3.0.7
-      pvtsutils: 1.3.6
+      '@peculiar/asn1-asym-key': 2.11.1
+      '@peculiar/asn1-schema': 2.11.1
+      '@peculiar/asn1-x509': 2.11.1
+      asn1js: 3.1.0
+      tslib: 2.9.1
+
+  '@peculiar/asn1-x509@2.11.1':
+    dependencies:
+      '@peculiar/asn1-schema': 2.11.1
+      '@peculiar/utils': 2.0.3
+      asn1js: 3.1.0
       tslib: 2.9.1
 
   '@peculiar/json-schema@1.1.12':
+    dependencies:
+      tslib: 2.9.1
+
+  '@peculiar/utils@2.0.3':
     dependencies:
       tslib: 2.9.1
 
@@ -16162,17 +16442,17 @@ snapshots:
       tslib: 2.9.1
       webcrypto-core: 1.8.1
 
-  '@peculiar/x509@1.14.3':
+  '@peculiar/x509@2.2.0':
     dependencies:
-      '@peculiar/asn1-cms': 2.6.1
-      '@peculiar/asn1-csr': 2.6.1
-      '@peculiar/asn1-ecc': 2.6.1
-      '@peculiar/asn1-pkcs9': 2.6.1
-      '@peculiar/asn1-rsa': 2.6.1
-      '@peculiar/asn1-schema': 2.6.0
-      '@peculiar/asn1-x509': 2.6.1
+      '@peculiar/asn1-cms': 2.11.1
+      '@peculiar/asn1-csr': 2.11.1
+      '@peculiar/asn1-ecc': 2.11.1
+      '@peculiar/asn1-pkcs9': 2.11.1
+      '@peculiar/asn1-rsa': 2.11.1
+      '@peculiar/asn1-schema': 2.11.1
+      '@peculiar/asn1-x509': 2.11.1
+      '@peculiar/asn1-x509-post-quantum': 2.11.1
       pvtsutils: 1.3.6
-      reflect-metadata: 0.2.2
       tslib: 2.9.1
       tsyringe: 4.10.0
 
@@ -16797,20 +17077,20 @@ snapshots:
       - '@types/node'
       - encoding
 
-  '@simplewebauthn/browser@13.3.0': {}
+  '@simplewebauthn/browser@14.2.0': {}
 
-  '@simplewebauthn/server@13.3.3':
+  '@simplewebauthn/server@14.2.0':
     dependencies:
       '@hexagon/base64': 1.1.28
       '@levischuck/tiny-cbor': 0.2.11
       '@peculiar/asn1-android': 2.6.0
-      '@peculiar/asn1-ecc': 2.6.1
-      '@peculiar/asn1-rsa': 2.6.1
-      '@peculiar/asn1-schema': 2.6.0
-      '@peculiar/asn1-x509': 2.6.1
-      '@peculiar/x509': 1.14.3
-
-  '@simplewebauthn/types@12.0.0': {}
+      '@peculiar/asn1-ecc': 2.11.1
+      '@peculiar/asn1-rsa': 2.11.1
+      '@peculiar/asn1-schema': 2.11.1
+      '@peculiar/asn1-x509': 2.11.1
+      '@peculiar/asn1-x509-post-quantum': 2.11.1
+      '@peculiar/x509': 2.2.0
+      reflect-metadata: 0.2.2
 
   '@sinclair/typebox@0.34.52': {}
 
@@ -17798,6 +18078,12 @@ snapshots:
     dependencies:
       pvtsutils: 1.3.6
       pvutils: 1.1.5
+      tslib: 2.9.1
+
+  asn1js@3.1.0:
+    dependencies:
+      pvtsutils: 1.3.6
+      pvutils: 1.2.0
       tslib: 2.9.1
 
   assertion-error@2.0.1: {}
@@ -19632,7 +19918,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  graphql-query-complexity@1.1.1(graphql@16.15.0):
+  graphql-query-complexity@2.0.0(graphql@16.15.0):
     dependencies:
       graphql: 16.15.0
       lodash.get: 4.4.2
@@ -19973,6 +20259,8 @@ snapshots:
 
   is-hexadecimal@2.0.1: {}
 
+  is-in-ssh@1.0.0: {}
+
   is-inside-container@1.0.0:
     dependencies:
       is-docker: 3.0.0
@@ -20243,13 +20531,14 @@ snapshots:
       ecdsa-sig-formatter: 1.0.11
       safe-buffer: 5.2.1
 
-  jwks-rsa@3.2.2:
+  jwks-rsa@4.1.0:
     dependencies:
       '@types/jsonwebtoken': 9.0.10
       debug: 4.4.3
-      jose: 4.15.9
+      jose: 6.3.1
       limiter: 1.1.5
-      lru-memoizer: 2.3.0
+      lru-cache: 11.6.0
+      lru-memoizer: 3.0.0
     transitivePeerDependencies:
       - supports-color
 
@@ -20277,6 +20566,46 @@ snapshots:
   keyv@5.6.0:
     dependencies:
       '@keyv/serialize': 1.1.1
+
+  knex@3.2.10:
+    dependencies:
+      colorette: 2.0.19
+      commander: 10.0.1
+      debug: 4.3.4
+      escalade: 3.2.0
+      esm: 3.2.25
+      get-package-type: 0.1.0
+      getopts: 2.3.0
+      interpret: 2.2.0
+      lodash: 4.18.1
+      pg-connection-string: 2.6.2
+      rechoir: 0.8.0
+      resolve-from: 5.0.0
+      tarn: 3.1.2
+      tildify: 2.0.0
+    transitivePeerDependencies:
+      - supports-color
+
+  knex@3.2.10(mysql2@3.20.0(@types/node@26.6.12)):
+    dependencies:
+      colorette: 2.0.19
+      commander: 10.0.1
+      debug: 4.3.4
+      escalade: 3.2.0
+      esm: 3.2.25
+      get-package-type: 0.1.0
+      getopts: 2.3.0
+      interpret: 2.2.0
+      lodash: 4.18.1
+      pg-connection-string: 2.6.2
+      rechoir: 0.8.0
+      resolve-from: 5.0.0
+      tarn: 3.1.2
+      tildify: 2.0.0
+    optionalDependencies:
+      mysql2: 3.20.0(@types/node@26.6.12)
+    transitivePeerDependencies:
+      - supports-color
 
   knex@3.2.10(mysql2@3.20.0(@types/node@26.6.12))(pg@8.20.0):
     dependencies:
@@ -20344,6 +20673,28 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
+  knex@3.2.10(mysql2@3.26.6(@types/node@26.6.12))(pg@8.23.1):
+    dependencies:
+      colorette: 2.0.19
+      commander: 10.0.1
+      debug: 4.3.4
+      escalade: 3.2.0
+      esm: 3.2.25
+      get-package-type: 0.1.0
+      getopts: 2.3.0
+      interpret: 2.2.0
+      lodash: 4.18.1
+      pg-connection-string: 2.6.2
+      rechoir: 0.8.0
+      resolve-from: 5.0.0
+      tarn: 3.1.2
+      tildify: 2.0.0
+    optionalDependencies:
+      mysql2: 3.26.6(@types/node@26.6.12)
+      pg: 8.23.1
+    transitivePeerDependencies:
+      - supports-color
+
   knex@3.2.10(mysql2@3.26.6(@types/node@26.6.12))(pg@8.23.1)(sqlite3@5.1.7):
     dependencies:
       colorette: 2.0.19
@@ -20364,6 +20715,27 @@ snapshots:
       mysql2: 3.26.6(@types/node@26.6.12)
       pg: 8.23.1
       sqlite3: 5.1.7
+    transitivePeerDependencies:
+      - supports-color
+
+  knex@3.2.10(pg@8.20.0):
+    dependencies:
+      colorette: 2.0.19
+      commander: 10.0.1
+      debug: 4.3.4
+      escalade: 3.2.0
+      esm: 3.2.25
+      get-package-type: 0.1.0
+      getopts: 2.3.0
+      interpret: 2.2.0
+      lodash: 4.18.1
+      pg-connection-string: 2.6.2
+      rechoir: 0.8.0
+      resolve-from: 5.0.0
+      tarn: 3.1.2
+      tildify: 2.0.0
+    optionalDependencies:
+      pg: 8.20.0
     transitivePeerDependencies:
       - supports-color
 
@@ -20389,7 +20761,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  knex@3.2.10(pg@8.20.0)(tedious@19.2.1):
+  knex@3.2.10(pg@8.20.0)(tedious@19.2.1(@azure/core-client@1.11.2)):
     dependencies:
       colorette: 2.0.19
       commander: 10.0.1
@@ -20408,6 +20780,48 @@ snapshots:
     optionalDependencies:
       pg: 8.20.0
       tedious: 19.2.1(@azure/core-client@1.11.2)
+    transitivePeerDependencies:
+      - supports-color
+
+  knex@3.2.10(pg@8.23.1):
+    dependencies:
+      colorette: 2.0.19
+      commander: 10.0.1
+      debug: 4.3.4
+      escalade: 3.2.0
+      esm: 3.2.25
+      get-package-type: 0.1.0
+      getopts: 2.3.0
+      interpret: 2.2.0
+      lodash: 4.18.1
+      pg-connection-string: 2.6.2
+      rechoir: 0.8.0
+      resolve-from: 5.0.0
+      tarn: 3.1.2
+      tildify: 2.0.0
+    optionalDependencies:
+      pg: 8.23.1
+    transitivePeerDependencies:
+      - supports-color
+
+  knex@3.2.10(sqlite3@5.1.7):
+    dependencies:
+      colorette: 2.0.19
+      commander: 10.0.1
+      debug: 4.3.4
+      escalade: 3.2.0
+      esm: 3.2.25
+      get-package-type: 0.1.0
+      getopts: 2.3.0
+      interpret: 2.2.0
+      lodash: 4.18.1
+      pg-connection-string: 2.6.2
+      rechoir: 0.8.0
+      resolve-from: 5.0.0
+      tarn: 3.1.2
+      tildify: 2.0.0
+    optionalDependencies:
+      sqlite3: 5.1.7
     transitivePeerDependencies:
       - supports-color
 
@@ -20432,7 +20846,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  knex@3.2.10(tedious@19.2.2(@azure/core-client@1.11.2)):
+  knex@3.2.10(tedious@20.4.4):
     dependencies:
       colorette: 2.0.19
       commander: 10.0.1
@@ -20449,7 +20863,7 @@ snapshots:
       tarn: 3.1.2
       tildify: 2.0.0
     optionalDependencies:
-      tedious: 19.2.2(@azure/core-client@1.11.2)
+      tedious: 20.4.4
     transitivePeerDependencies:
       - supports-color
 
@@ -20718,10 +21132,10 @@ snapshots:
     dependencies:
       yallist: 4.0.0
 
-  lru-memoizer@2.3.0:
+  lru-memoizer@3.0.0:
     dependencies:
       lodash.clonedeep: 4.5.0
-      lru-cache: 6.0.0
+      lru-cache: 11.6.0
 
   lru-queue@0.1.0:
     dependencies:
@@ -21142,6 +21556,15 @@ snapshots:
       define-lazy-prop: 3.0.0
       is-inside-container: 1.0.0
       wsl-utils: 0.1.0
+
+  open@11.0.4:
+    dependencies:
+      default-browser: 5.5.1
+      define-lazy-prop: 3.0.0
+      is-in-ssh: 1.0.0
+      is-inside-container: 1.0.0
+      powershell-utils: 0.2.1
+      wsl-utils: 1.0.1
 
   open@8.4.2:
     dependencies:
@@ -21615,6 +22038,8 @@ snapshots:
 
   postgres-interval@4.0.2: {}
 
+  powershell-utils@0.2.1: {}
+
   prebuild-install@7.1.3:
     dependencies:
       detect-libc: 2.1.2
@@ -21795,6 +22220,8 @@ snapshots:
       tslib: 2.9.1
 
   pvutils@1.1.5: {}
+
+  pvutils@1.2.0: {}
 
   qified@0.10.1:
     dependencies:
@@ -22696,20 +23123,17 @@ snapshots:
       - '@azure/core-client'
       - supports-color
 
-  tedious@19.2.2(@azure/core-client@1.11.2):
+  tedious@20.4.4:
     dependencies:
       '@azure/core-auth': 1.11.0
-      '@azure/identity': 4.13.0
-      '@azure/keyvault-keys': 4.10.0(@azure/core-client@1.11.2)
-      '@js-joda/core': 6.3.2
+      '@azure/identity': 4.14.1
+      '@azure/keyvault-keys': 4.11.0
       '@types/node': 26.6.12
       bl: 6.1.6
       iconv-lite: 0.7.3
       js-md4: 0.3.2
       native-duplexpair: 1.0.0
-      sprintf-js: 1.1.3
     transitivePeerDependencies:
-      - '@azure/core-client'
       - supports-color
 
   thread-stream@4.2.1:
@@ -23203,6 +23627,11 @@ snapshots:
   wsl-utils@0.1.0:
     dependencies:
       is-wsl: 3.1.1
+
+  wsl-utils@1.0.1:
+    dependencies:
+      is-wsl: 3.1.1
+      powershell-utils: 0.2.1
 
   xero-node@13.5.0:
     dependencies:

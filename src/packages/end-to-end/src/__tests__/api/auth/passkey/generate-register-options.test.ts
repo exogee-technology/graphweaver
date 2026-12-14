@@ -13,7 +13,7 @@ import {
 import Graphweaver from '@exogee/graphweaver-server';
 import assert from 'assert';
 import gql from 'graphql-tag';
-import { PublicKeyCredentialCreationOptionsJSON } from '@simplewebauthn/types';
+import type { PublicKeyCredentialCreationOptionsJSON } from '@simplewebauthn/server';
 import { BaseDataProvider } from '@exogee/graphweaver';
 
 const MOCK_CHALLENGE = 'MOCK CHALLENGE';
