@@ -1,5 +1,6 @@
 import { logger } from '@exogee/logger';
 import { Filter } from '@exogee/graphweaver';
+import { ForbiddenError } from 'apollo-server-errors';
 
 import {
 	AccessControlList,
@@ -231,6 +232,32 @@ export const andFilters = <G>(...filters: (Filter<G> | undefined)[]): ListInputF
 	return Object.assign(andFilter, filter);
 };
 
+const isPlainObject = (value: unknown): value is Record<string, unknown> =>
+	typeof value === 'object' &&
+	value !== null &&
+	(Object.getPrototypeOf(value) === Object.prototype || Object.getPrototypeOf(value) === null);
+
+/**
+ * Whether a filter returned by an access control function has a value that is not set, such as
+ * `{ ownerId: context.user?.id }` for a guest, or `{ tenantId_in: [] }`.
+ *
+ * Filters are cleaned before they reach a data provider, and cleaning drops undefined values and
+ * empty arrays, so such a filter would match every row instead of none.
+ */
+export const accessFilterHasUnsetValues = (filter: unknown): boolean => {
+	if (!isPlainObject(filter)) return false;
+
+	return Object.entries(filter).some(([key, value]) => {
+		if (value === undefined) return true;
+		if (Array.isArray(value)) {
+			const items = value.filter((item) => item != null);
+			if (items.length === 0 && key !== '_and') return true;
+			return items.some(accessFilterHasUnsetValues);
+		}
+		return accessFilterHasUnsetValues(value);
+	});
+};
+
 /**
  * Evaluates any filters in an access control value and returns the resulting query filter
  *
@@ -264,6 +291,13 @@ export const evaluateAccessControlValue = async <G, TContext extends Authorizati
 		const filters: Filter<G>[] = evaluatedFilters.filter(
 			(filter): filter is Awaited<Filter<G>> => typeof filter === 'object' && filter !== null
 		);
+
+		if (filters.some(accessFilterHasUnsetValues)) {
+			logger.trace(
+				'Raising ForbiddenError: A permissions filter has a value that is not set, so it cannot be applied.'
+			);
+			throw new ForbiddenError(GENERIC_AUTH_ERROR_MESSAGE);
+		}
 
 		// Apply to original search criteria
 		return filters.length > 1 ? ({ _or: filters } as Filter<G>) : filters[0];
