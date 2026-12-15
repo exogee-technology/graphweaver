@@ -61,8 +61,7 @@ import { GraphQLByte, ISODateStringScalar } from '@exogee/graphweaver-scalars';
 
 export type GraphweaverSchemaExtension = Readonly<GraphQLObjectTypeExtensions<any, any>> & {
 	graphweaverSchemaInfo:
-		| GraphweaverSchemaInfoExtensionWithSourceEntity
-		| GraphweaverOtherSchemaInfoExtension;
+		GraphweaverSchemaInfoExtensionWithSourceEntity | GraphweaverOtherSchemaInfoExtension;
 };
 
 export type GraphweaverOtherSchemaInfoExtension = {
