@@ -46,7 +46,7 @@
 		"react": "19.3.1",
 		"react-dom": "19.3.1",
 		"wouter": "3.13.0",
-		"xero-node": "13.5.0"
+		"xero-node": "21.0.0"
 	},
 	"devDependencies": {
 		"@types/node": "26.6.12",
