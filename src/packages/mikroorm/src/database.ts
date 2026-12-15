@@ -12,6 +12,8 @@ import {
 import { ReflectMetadataProvider } from '@mikro-orm/decorators/legacy';
 import { logger, safeErrorLog } from '@exogee/logger';
 
+import { mergeConnectionOptions, redactClientUrl } from './utils/connection-options';
+
 import type { EntityManager as PgEntityManager, PostgreSqlDriver } from '@mikro-orm/postgresql';
 import type { EntityManager as MyEntityManager, MySqlDriver } from '@mikro-orm/mysql';
 import type { EntityManager as SqliteEntityManager, SqliteDriver } from '@mikro-orm/sqlite';
@@ -217,24 +219,22 @@ class DatabaseImplementation {
 		// And finally we can override all of this with environment variables if needed.
 		const environmentOverrides = await this.getEnvironmentOverrides(connectionOptions?.secretArn);
 
-		// Create a function we can use to filter out undefined values in the object.
-		const filterUndefined = (obj?: Options) => {
-			if (!obj) return {};
-
-			for (const key of Object.keys(obj) as Array<keyof Options>) {
-				if (obj[key] === undefined) delete obj[key];
-			}
-
-			return obj;
-		};
-
-		// Apply each in order so the correct value wins.
-		return {
-			...defaults,
-			...filterUndefined(environmentOverrides),
-			...filterUndefined(resolvedMikroOrmConfig),
-		};
+		return mergeConnectionOptions({
+			defaults,
+			environmentOverrides,
+			mikroOrmConfig: resolvedMikroOrmConfig,
+		});
 	};
+
+	private describeConnectionTarget(orm: MikroORM<IDatabaseDriver<Connection>>) {
+		try {
+			const { host, port, user, database } = orm.em.getConnection().getConnectionOptions();
+			return { host, port, user, database };
+		} catch {
+			// Drivers without a connection URL (such as SQLite) can't describe a host, only a database.
+			return { database: orm.config.get('dbName') };
+		}
+	}
 
 	public getRepository = <T extends AnyEntity<T>>(entityName: EntityName<T>) =>
 		this.em.getRepository(entityName);
@@ -259,6 +259,7 @@ class DatabaseImplementation {
 
 		// Log the params, obfuscating the password used for the connection if there is one.
 		const { password, ...rest } = params;
+		if (rest.clientUrl) rest.clientUrl = redactClientUrl(rest.clientUrl);
 		logger.info(
 			{ connectionParams: rest },
 			'Connecting to database using MikroORM. Note: connectionParams have password removed for security.'
@@ -287,7 +288,9 @@ class DatabaseImplementation {
 			...params,
 		});
 
-		logger.trace({ dbName: params.dbName, host: params.host }, 'Creating database connection');
+		// Log where MikroORM will actually connect. `clientUrl` and any explicit connection options
+		// combine, so this is the place to look if queries go to an unexpected database.
+		logger.info(this.describeConnectionTarget(orm), 'Creating database connection');
 		await orm.connect();
 
 		logger.trace('Caching connection');
