@@ -14,6 +14,9 @@ export interface WithDataEntity<D> {
 export const dataEntityForGraphQLEntity = <G, D>(entity: G & WithDataEntity<D>): D | undefined =>
 	entity[dataEntityPropertyKey];
 
+const isTaggedWithDataEntity = (value: unknown): boolean =>
+	typeof value === 'object' && value !== null && dataEntityPropertyKey in value;
+
 // Covert the data entity from the backend to the GraphQL entity
 export const fromBackendEntity = <G = unknown, D = unknown>(
 	entityOrMetadata: EntityMetadata<G, D> | (new (...args: any[]) => G),
@@ -31,7 +34,13 @@ export const fromBackendEntity = <G = unknown, D = unknown>(
 	// on the way through from D to G, no worries, implement fromBackendEntity on your entity class and we'll call it.
 	let entity: G = dataEntity as unknown as G;
 
-	if (
+	// If this has already been converted, converting it again would treat the GraphQL entity as if it were
+	// the data entity, and the original data entity that relationship resolvers rely on would be lost.
+	const alreadyConverted = isTaggedWithDataEntity(dataEntity);
+
+	if (alreadyConverted) {
+		// Leave it as it is.
+	} else if (
 		isTransformableGraphQLEntityClass<G, D>(entityMetadata.target) &&
 		entityMetadata.target.fromBackendEntity
 	) {
@@ -52,9 +61,33 @@ export const fromBackendEntity = <G = unknown, D = unknown>(
 
 	// Always tag on the original data entity in a hidden way so that we can read it from
 	// resolvers and access it later.
-	(entity as WithDataEntity<D>)[dataEntityPropertyKey] = dataEntity;
+	if (!alreadyConverted) (entity as WithDataEntity<D>)[dataEntityPropertyKey] = dataEntity;
 
 	return entity;
+};
+
+// Custom queries and mutations can return data entities straight from a provider or ORM, or entities
+// that have already been through fromBackendEntity. Relationship resolvers need the data entity tagged
+// onto the GraphQL entity, so convert anything that hasn't been converted yet.
+export const fromBackendEntityIfNeeded = <G = unknown, D = unknown>(
+	entityMetadata: EntityMetadata<G, D>,
+	value: unknown
+) => {
+	if (value === null || typeof value !== 'object') return value;
+
+	// Checked before the instanceof check below, which would otherwise attach a converted entity to itself.
+	if (isTaggedWithDataEntity(value)) return value;
+
+	// If they've built an instance of the GraphQL entity class themselves, transforming it as if it were a
+	// data entity could mangle it. The best we can do is treat it as its own data entity.
+	// As in fromBackendEntity, G and D are sometimes the same class, which is what we're checking for.
+	const dataEntityType: unknown = entityMetadata.provider?.entityType;
+	if (value instanceof entityMetadata.target && entityMetadata.target !== dataEntityType) {
+		(value as unknown as WithDataEntity<unknown>)[dataEntityPropertyKey] = value;
+		return value;
+	}
+
+	return fromBackendEntity(entityMetadata, value as D);
 };
 
 const defaultFromBackendEntity = <G, D>(entityMetadata: EntityMetadata<G, D>, dataEntity: D) => {

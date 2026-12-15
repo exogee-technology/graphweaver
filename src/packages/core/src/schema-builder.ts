@@ -1051,7 +1051,7 @@ class SchemaBuilderImplementation {
 								...customQuery,
 								args: customArgs,
 								type: isList ? new GraphQLList(graphQLType) : graphQLType,
-								resolve: trace(resolvers.baseResolver(customQuery.resolver)),
+								resolve: trace(resolvers.customEntityResolver(customQuery.resolver, metadata)),
 								extensions: {
 									directives: customQuery.directives ?? {},
 								},
@@ -1261,7 +1261,7 @@ class SchemaBuilderImplementation {
 							...customMutation,
 							args: customArgs,
 							type: isList ? new GraphQLList(graphQLType) : graphQLType,
-							resolve: trace(resolvers.baseResolver(customMutation.resolver)),
+							resolve: trace(resolvers.customEntityResolver(customMutation.resolver, metadata)),
 							extensions: {
 								directives: customMutation.directives ?? {},
 							},
