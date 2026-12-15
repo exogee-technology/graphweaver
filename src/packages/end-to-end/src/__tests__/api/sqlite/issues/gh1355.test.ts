@@ -1,7 +1,7 @@
 // https://github.com/exogee-technology/graphweaver/issues/1355
 // bigint primary keys come back from MikroORM as JS bigint values, which the GraphQL ID scalar
 // must serialise as strings rather than throwing "ID cannot represent value".
-import { after, before, beforeEach, describe, test } from 'node:test';
+import { after, before, describe, test } from 'node:test';
 import gql from 'graphql-tag';
 import assert from 'assert';
 import Graphweaver from '@exogee/graphweaver-server';
@@ -12,161 +12,100 @@ import { SqliteDriver } from '@mikro-orm/sqlite';
 
 // Both outside the 32-bit range of GraphQL's Int. They stay below Number.MAX_SAFE_INTEGER because the
 // SQLite driver itself reads integers as JS numbers before MikroORM converts them to bigint.
-const ARTIST_ID = BigInt('4000000000001');
-const ALBUM_ID = BigInt('4000000000002');
+const PARENT_ID = BigInt('4000000000001');
+const CHILD_ID = BigInt('4000000000002');
 
-const OrmArtist = defineEntity({
-	name: 'Gh1355Artist',
-	tableName: 'artist',
+// Mirrors the table from the issue, plus a self-reference so a bigint foreign key is covered too.
+const OrmNote = defineEntity({
+	name: 'Gh1355Note',
+	tableName: 'test',
 	properties: (p) => ({
 		id: p.bigint().primary(),
-		name: p.string(),
-		albums: () => p.oneToMany(OrmAlbum).mappedBy('artist'),
+		note: p.text(),
+		parent: () => p.manyToOne(OrmNote).ref().nullable(),
 	}),
 });
+type OrmNote = InferEntity<typeof OrmNote>;
 
-const OrmAlbum = defineEntity({
-	name: 'Gh1355Album',
-	tableName: 'album',
-	properties: (p) => ({
-		id: p.bigint().primary(),
-		title: p.string(),
-		artist: () => p.manyToOne(OrmArtist).ref().nullable(),
-	}),
-});
-
-type OrmArtist = InferEntity<typeof OrmArtist>;
-type OrmAlbum = InferEntity<typeof OrmAlbum>;
-
+const connectionManagerId = 'gh1355';
 const connection = {
-	connectionManagerId: 'gh1355',
-	mikroOrmConfig: {
-		entities: [OrmArtist, OrmAlbum],
-		driver: SqliteDriver,
-		dbName: ':memory:',
-	},
+	connectionManagerId,
+	mikroOrmConfig: { entities: [OrmNote], driver: SqliteDriver, dbName: ':memory:' },
 };
 
-@Entity<Artist>('Artist', {
-	provider: new MikroBackendProvider(OrmArtist.class as new () => OrmArtist, connection),
+@Entity<Note>('Note', {
+	provider: new MikroBackendProvider(OrmNote.class as new () => OrmNote, connection),
 })
-class Artist {
+class Note {
 	@Field(() => ID, { primaryKeyField: true })
 	id!: bigint;
 
 	@Field(() => String)
-	name!: string;
+	note!: string;
 
-	@RelationshipField<Album>(() => [Album], { relatedField: 'artist' })
-	albums!: Album[];
-}
-
-@Entity<Album>('Album', {
-	provider: new MikroBackendProvider(OrmAlbum.class as new () => OrmAlbum, connection),
-})
-class Album {
-	@Field(() => ID, { primaryKeyField: true })
-	id!: bigint;
-
-	@Field(() => String)
-	title!: string;
-
-	@RelationshipField<Album>(() => Artist, { id: (entity) => entity.artist?.id, nullable: true })
-	artist?: Artist;
+	@RelationshipField<Note>(() => Note, { id: (entity) => entity.parent?.id, nullable: true })
+	parent?: Note;
 }
 
 const graphweaver = new Graphweaver();
 
-const execute = async <T>(query: ReturnType<typeof gql>, variables?: Record<string, unknown>) => {
-	const response = await graphweaver.executeOperation<T>({ query, variables });
-	assert(response.body.kind === 'single');
-	expect(response.body.singleResult.errors).toBeUndefined();
-	return response.body.singleResult.data as T;
-};
-
 before(async () => {
-	const database = await ConnectionManager.connect('gh1355', connection);
+	const database = await ConnectionManager.connect(connectionManagerId, connection);
 	assert(database);
 	await database.orm.schema.create();
-});
-
-after(async () => {
-	await ConnectionManager.close('gh1355');
-});
-
-beforeEach(async () => {
-	const database = ConnectionManager.database('gh1355');
-	assert(database);
-	await database.orm.schema.clear();
 
 	const em = database.em.fork();
-	const artist = em.create(OrmArtist, { id: ARTIST_ID, name: 'Nina Simone' });
-	em.create(OrmAlbum, { id: ALBUM_ID, title: 'Pastel Blues', artist });
+	const parent = em.create(OrmNote, { id: PARENT_ID, note: 'parent' });
+	em.create(OrmNote, { id: CHILD_ID, note: 'child', parent });
 	await em.flush();
 });
 
+after(() => ConnectionManager.close(connectionManagerId));
+
 describe('#1355 - bigint primary keys', () => {
-	test('serialises bigint IDs as strings without losing precision', async () => {
-		const { artists } = await execute<{
-			artists: { id: string; name: string; albums: { id: string; title: string }[] }[];
-		}>(gql`
-			query {
-				artists {
-					id
-					name
-					albums {
+	test('serialises bigint IDs, including bigint foreign keys, as strings', async () => {
+		const response = await graphweaver.executeOperation<{
+			notes: { id: string; note: string; parent: { id: string } | null }[];
+		}>({
+			query: gql`
+				query {
+					notes(pagination: { orderBy: { id: ASC } }) {
 						id
-						title
+						note
+						parent {
+							id
+						}
 					}
 				}
-			}
-		`);
+			`,
+		});
 
-		expect(artists).toEqual([
-			{
-				id: ARTIST_ID.toString(),
-				name: 'Nina Simone',
-				albums: [{ id: ALBUM_ID.toString(), title: 'Pastel Blues' }],
-			},
-		]);
-	});
-
-	test('resolves a bigint foreign key relationship', async () => {
-		const { albums } = await execute<{
-			albums: { id: string; artist: { id: string; name: string } }[];
-		}>(gql`
-			query {
-				albums {
-					id
-					artist {
-						id
-						name
-					}
-				}
-			}
-		`);
-
-		expect(albums).toEqual([
-			{
-				id: ALBUM_ID.toString(),
-				artist: { id: ARTIST_ID.toString(), name: 'Nina Simone' },
-			},
+		assert(response.body.kind === 'single');
+		expect(response.body.singleResult.errors).toBeUndefined();
+		expect(response.body.singleResult.data?.notes).toEqual([
+			{ id: PARENT_ID.toString(), note: 'parent', parent: null },
+			{ id: CHILD_ID.toString(), note: 'child', parent: { id: PARENT_ID.toString() } },
 		]);
 	});
 
 	test('fetches a single entity by bigint ID', async () => {
-		const { artist } = await execute<{ artist: { id: string; name: string } }>(
-			gql`
+		const response = await graphweaver.executeOperation<{ note: { id: string; note: string } }>({
+			query: gql`
 				query ($id: ID!) {
-					artist(id: $id) {
+					note(id: $id) {
 						id
-						name
+						note
 					}
 				}
 			`,
-			{ id: ARTIST_ID.toString() }
-		);
+			variables: { id: CHILD_ID.toString() },
+		});
 
-		expect(artist).toEqual({ id: ARTIST_ID.toString(), name: 'Nina Simone' });
+		assert(response.body.kind === 'single');
+		expect(response.body.singleResult.errors).toBeUndefined();
+		expect(response.body.singleResult.data?.note).toEqual({
+			id: CHILD_ID.toString(),
+			note: 'child',
+		});
 	});
 });
