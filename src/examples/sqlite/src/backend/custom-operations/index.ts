@@ -36,6 +36,7 @@ graphweaverMetadata.addQuery({
 	name: 'topSellingTracks',
 	description: 'The tracks that have sold the most copies, best sellers first.',
 	getType: () => [Track],
+	// Arguments are required. To make one optional, or give it a default, use the { type } form.
 	args: {
 		limit: { type: () => Number, nullable: true, defaultValue: 10 },
 	},
@@ -64,11 +65,9 @@ graphweaverMetadata.addMutation({
 	name: 'setAlbumPrice',
 	description: 'Sets the price of every track on an album, and returns the tracks.',
 	getType: () => [Track],
-	// Arguments written as { type } are required unless marked nullable. The shorthand form,
-	// `albumId: () => ID`, makes an optional argument.
 	args: {
-		albumId: { type: () => ID },
-		unitPrice: { type: () => Number },
+		albumId: () => ID,
+		unitPrice: () => Number,
 	},
 	resolver: async ({
 		args: { albumId, unitPrice },

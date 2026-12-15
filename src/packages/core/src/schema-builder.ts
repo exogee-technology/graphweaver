@@ -936,7 +936,8 @@ class SchemaBuilderImplementation {
 					) as GraphQLInputType;
 				}
 
-				if (isArgMetadata(details) && !details.nullable) {
+				// Arguments are required unless they're marked nullable, which only the { type } form can do.
+				if (!isArgMetadata(details) || !details.nullable) {
 					inputType = nonNullInputType(inputType);
 				}
 
