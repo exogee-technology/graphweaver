@@ -79,7 +79,7 @@ export const isTopLevelFilterProperty = (key: string) => topLevelFilterPropertie
 export type Filter<G> = FilterEntity<G> & FilterTopLevelProperties<G> & FilterWithOperators<G>;
 
 export interface GraphQLArgs<G> {
-	items?: Partial<G>[];
+	items?: CreateOrUpdateInput<G>[];
 	filter?: Filter<G>;
 	pagination?: PaginationOptions;
 }
@@ -159,13 +159,36 @@ export interface HookParams<G, TContext = BaseContext> {
 	context: TContext;
 	transactional: boolean;
 	fields?: ResolveTree;
+	/**
+	 * The entities the operation returned. Only set for after hooks: in a before hook the operation
+	 * hasn't run yet, so look at `args` instead, e.g. `args.items` for a create or update.
+	 */
 	entities?: (G | null)[];
 	deleted?: boolean; // Used by a delete operation to indicate if successful
 }
 
+// A field's value, or for a related entity, its nested input. The union with T keeps
+// Partial<G> assignable to CreateOrUpdateInput<G> even when G is a type parameter.
+type CreateOrUpdateInputValue<T> =
+	| T
+	| (T extends Date | ((...args: any[]) => unknown)
+			? never
+			: T extends readonly (infer U)[]
+				? CreateOrUpdateInputValue<U>[]
+				: T extends object
+					? CreateOrUpdateInput<T>
+					: never);
+
+/**
+ * An entity as it arrives in a create or update mutation. Every field is optional, and so is every
+ * field of a related entity, so a relationship can be set with just a reference to the entity it
+ * points to, e.g. `item.author = { id: '5' }`, as well as with a nested create or update.
+ */
+export type CreateOrUpdateInput<G> = { [K in keyof G]?: CreateOrUpdateInputValue<G[K]> };
+
 export interface CreateOrUpdateHookParams<G, TContext = BaseContext>
 	extends HookParams<G, TContext> {
-	args: { items: Partial<G>[] };
+	args: { items: CreateOrUpdateInput<G>[] };
 }
 
 export interface ReadHookParams<G, TContext = BaseContext> extends HookParams<G, TContext> {

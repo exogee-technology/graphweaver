@@ -334,7 +334,11 @@ const _createOrUpdate = async <G>(
 				: createParams;
 
 		// Combine update and create items into a single array
-		const data = [...(updateHookParams.args?.items ?? []), ...(createHookParams.args?.items ?? [])];
+		// Hooks can set a relationship to a reference like { id }, which the write handles.
+		const data = [
+			...(updateHookParams.args?.items ?? []),
+			...(createHookParams.args?.items ?? []),
+		] as Partial<G>[];
 
 		const entities = (await createOrUpdateEntities(data, entity, info, context)) as G[];
 

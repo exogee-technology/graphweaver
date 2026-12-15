@@ -1,5 +1,10 @@
 import { pluralise } from '../utils/plural';
-import { CollectEntityInformationArgs, graphweaverMetadata, HookRegistration } from '../metadata';
+import {
+	CollectEntityInformationArgs,
+	EntityHookFunction,
+	graphweaverMetadata,
+	HookRegistration,
+} from '../metadata';
 import { HookManager, hookManagerMap, HookRegister } from '../hook-manager';
 import { CreateOrUpdateHookParams, DeleteHookParams, ReadHookParams } from '../types';
 
@@ -9,9 +14,9 @@ export type EntityOptions<G = unknown> = Partial<
 	Omit<CollectEntityInformationArgs<G, any>, 'fields' | 'gqlEntityType'>
 >;
 
-export type CustomHookFunction<G> = (
-	params: CreateOrUpdateHookParams<G> | DeleteHookParams<G> | ReadHookParams<G>
-) => Promise<Partial<G>> | Partial<G>;
+type AnyHookParams<G> = CreateOrUpdateHookParams<G> | DeleteHookParams<G> | ReadHookParams<G>;
+
+export type CustomHookFunction<G> = EntityHookFunction<AnyHookParams<G>>;
 export function Entity(name: string): ClassDecorator;
 export function Entity<G = unknown>(options: EntityOptions<G>): ClassDecorator;
 export function Entity<G = unknown>(name: string, options: EntityOptions<G>): ClassDecorator;
@@ -46,16 +51,13 @@ export function Entity<G = unknown>(
 			hookType: HookRegister,
 			hook: CustomHookFunction<G>
 		) {
-			hookManager.registerHook(
-				hookType,
-				async (params: CreateOrUpdateHookParams<G> | DeleteHookParams<G> | ReadHookParams<G>) => {
-					const modifiedParams = await Promise.resolve(hook(params));
-					return {
-						...params,
-						...modifiedParams,
-					};
-				}
-			);
+			hookManager.registerHook(hookType, async (params: AnyHookParams<G>) => {
+				const modifiedParams = await Promise.resolve(hook(params));
+				return {
+					...params,
+					...modifiedParams,
+				} as AnyHookParams<G>;
+			});
 		}
 
 		if (resolvedOptions?.hooks) {

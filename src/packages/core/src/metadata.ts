@@ -8,6 +8,7 @@ import { allOperations } from './operations';
 import {
 	AdminUIFilterType,
 	BackendProvider,
+	BaseContext,
 	CreateOrUpdateHookParams,
 	DeleteManyHookParams,
 	FieldMetadata,
@@ -18,15 +19,29 @@ import {
 	Sort,
 } from './types';
 
-export type EntityHookFunctionCreateOrUpdate<G = unknown> = (
-	params: CreateOrUpdateHookParams<G>
-) => Promise<Partial<G>> | Partial<G>;
-export type EntityHookFunctionDelete<G = unknown> = (
-	params: DeleteManyHookParams<G>
-) => Promise<Partial<G>> | Partial<G>;
-export type EntityHookFunctionRead<G = unknown> = (
-	params: ReadHookParams<G>
-) => Promise<Partial<G>> | Partial<G>;
+/**
+ * A hook given to the `@Entity` decorator. What it returns is merged into its params, and the
+ * result is passed to the next hook, so return the params, or just the parts you changed.
+ *
+ * The context is whatever your app puts in it, so say what it is on the params, e.g.
+ * `(params: CreateOrUpdateHookParams<Task, AuthorizationContext>) => ...`.
+ */
+// Declared as a method so that its params are checked bivariantly, which lets a hook declare
+// the context type it expects rather than only the base context.
+export type EntityHookFunction<P> = {
+	hook(params: P): Promise<Partial<P>> | Partial<P>;
+}['hook'];
+
+export type EntityHookFunctionCreateOrUpdate<
+	G = unknown,
+	TContext = BaseContext,
+> = EntityHookFunction<CreateOrUpdateHookParams<G, TContext>>;
+export type EntityHookFunctionDelete<G = unknown, TContext = BaseContext> = EntityHookFunction<
+	DeleteManyHookParams<G, TContext>
+>;
+export type EntityHookFunctionRead<G = unknown, TContext = BaseContext> = EntityHookFunction<
+	ReadHookParams<G, TContext>
+>;
 
 export interface HookRegistration<G> {
 	[HookRegister.BEFORE_CREATE]?: EntityHookFunctionCreateOrUpdate<G>[];
