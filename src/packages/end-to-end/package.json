@@ -50,7 +50,7 @@
 		"@mikro-orm/postgresql": "7.2.14",
 		"@mikro-orm/sqlite": "7.2.14",
 		"dotenv-cli": "11.1.0",
-		"ethers": "5.8.0",
+		"ethers": "6.17.0",
 		"graphql": "17.1.0",
 		"graphweaver": "workspace:*",
 		"jimp": "2.3.1",
