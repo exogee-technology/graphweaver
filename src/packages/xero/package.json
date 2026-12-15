@@ -28,7 +28,7 @@
 		"@apollo/server": "6.0.0",
 		"@exogee/graphweaver": "workspace:*",
 		"@exogee/logger": "workspace:*",
-		"xero-node": "13.5.0"
+		"xero-node": "21.0.0"
 	},
 	"peerDependencies": {
 		"graphql": "^17.1.0"
