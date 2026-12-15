@@ -11,5 +11,5 @@
 		"types": ["vite/client"]
 	},
 	"include": ["./src", "./@types"],
-	"exclude": ["src/**/*.test.ts", "src/**/*.stories.tsx"]
+	"exclude": ["src/**/*.test.ts"]
 }

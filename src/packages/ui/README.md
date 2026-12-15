@@ -54,5 +54,4 @@ import { graphweaverCssVariablesResolver, graphweaverTheme } from '@exogee/graph
 ## Develop
 
 - `pnpm build` builds `lib/` (ES modules plus `styles.css`) and the type declarations.
-- `pnpm storybook` runs Storybook on port 6007.
 - `../ui-standalone-fixture` is a plain Vite app that uses the built package. Its build fails if anything pulls in `@apollo/client`, `wouter`, `formik`, `graphql` or `virtual:*` modules.
