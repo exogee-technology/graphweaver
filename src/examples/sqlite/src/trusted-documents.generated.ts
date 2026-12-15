@@ -1592,6 +1592,26 @@ export const trustedDocuments = {
 				"operationName": "TraceFilterOptionsForTraceId",
 				"operationType": "query"
 			},
+			"149ca4ab2e3fc45777554863174899c306c67073b37564cd72dd869e153a1443": {
+				"body": "query topSellingTracks($limit: Float) {\n  topSellingTracks(limit: $limit) {\n    trackId\n    name\n    unitPrice\n    album {\n      albumId\n      title\n      artist {\n        artistId\n        name\n      }\n    }\n    genre {\n      genreId\n      name\n    }\n  }\n}",
+				"operationName": "topSellingTracks",
+				"operationType": "query"
+			},
+			"eb8acdf19c1bd25444c45b34dfe681de201a4ec5c5725e226f87787f235273f1": {
+				"body": "query topSellingTracks($limit: Float) {\n  topSellingTracks(limit: $limit) {\n    trackId\n    name\n    unitPrice\n    album {\n      albumId\n      title\n      artist {\n        artistId\n        name\n        __typename\n      }\n      __typename\n    }\n    genre {\n      genreId\n      name\n      __typename\n    }\n    __typename\n  }\n}",
+				"operationName": "topSellingTracks",
+				"operationType": "query"
+			},
+			"56d7094d6bb34f61bfe11c425d805f251200e4a1563692737707e09f64b66943": {
+				"body": "mutation setAlbumPrice($albumId: ID!, $unitPrice: Float!) {\n  setAlbumPrice(albumId: $albumId, unitPrice: $unitPrice) {\n    trackId\n    name\n    unitPrice\n    album {\n      albumId\n      title\n      artist {\n        artistId\n        name\n      }\n    }\n  }\n}",
+				"operationName": "setAlbumPrice",
+				"operationType": "mutation"
+			},
+			"e8621c15efdc99884a844a4d50d1e21115b79ba02d6a22b1a35220788b289ee4": {
+				"body": "mutation setAlbumPrice($albumId: ID!, $unitPrice: Float!) {\n  setAlbumPrice(albumId: $albumId, unitPrice: $unitPrice) {\n    trackId\n    name\n    unitPrice\n    album {\n      albumId\n      title\n      artist {\n        artistId\n        name\n        __typename\n      }\n      __typename\n    }\n    __typename\n  }\n}",
+				"operationName": "setAlbumPrice",
+				"operationType": "mutation"
+			},
 			"4417957bd2fbd81c79ec9a9dbaccdb475519e48d118a782a02918efdef177476": {
 				"body": "query genrePopularity {\n  genres {\n    genreId\n    name\n    tracks {\n      trackId\n      invoiceLines {\n        invoiceLineId\n        quantity\n      }\n    }\n    tracks_aggregate {\n      count\n    }\n  }\n}",
 				"operationName": "genrePopularity",
@@ -1610,6 +1630,16 @@ export const trustedDocuments = {
 			"76528551190756bc501dfc486b0f9109bb7484595b5ded64765c9aa2fe96f4dc": {
 				"body": "query salesPerEmployee {\n  employees {\n    employeeId\n    firstName\n    lastName\n    customers {\n      customerId\n      invoices {\n        invoiceId\n        invoiceDate\n        total\n        __typename\n      }\n      __typename\n    }\n    __typename\n  }\n}",
 				"operationName": "salesPerEmployee",
+				"operationType": "query"
+			},
+			"7cc7bb46042dbcf1fe94ac27f60a5dfc3e90c8df2fe1da6c4ebe3959f820326f": {
+				"body": "query TraceViewerSpans($id: String!) {\n  traces(filter: { traceId: $id }, pagination: { orderBy: { timestamp: ASC } }) {\n    id\n    spanId\n    traceId\n    parentId\n    name\n    timestamp\n    duration\n    attributes\n  }\n}",
+				"operationName": "TraceViewerSpans",
+				"operationType": "query"
+			},
+			"39a8b7b008164c23d473da35fa96e8f42448022629c5fbe1f208d9eba1c0f7f3": {
+				"body": "query TraceViewerSpans($id: String!) {\n  traces(filter: { traceId: $id }, pagination: { orderBy: { timestamp: ASC } }) {\n    id\n    spanId\n    traceId\n    parentId\n    name\n    timestamp\n    duration\n    attributes\n    __typename\n  }\n}",
+				"operationName": "TraceViewerSpans",
 				"operationType": "query"
 			}
 		}
