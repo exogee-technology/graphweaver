@@ -29,6 +29,30 @@ test('Ensure vehicles can be listed and that they have pilots', async ({ page })
 	await expect(page.getByTestId('detail-panel-field-pilots')).toContainText('pilotsChewbacca');
 });
 
+test('Ensure clicking another row while the detail panel closes opens that row', async ({
+	page,
+}) => {
+	await page.goto(`${config.adminUiUrl}/Vehicle/14`);
+	await expect(page.getByTestId('detail-panel-field-pilots')).toContainText(
+		'pilotsLuke SkywalkerWedge Antilles'
+	);
+
+	// Click the next row before the drawer has finished sliding out.
+	const atSt = page.getByRole('cell', { name: 'AT-ST' });
+	const box = await atSt.boundingBox();
+	if (!box) throw new Error('AT-ST row is not visible.');
+	await page.keyboard.press('Escape');
+	await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+
+	await expect(page.getByTestId('detail-panel-field-pilots')).toContainText('pilotsChewbacca');
+
+	// The closing drawer briefly shows the new row too, so make sure it is still open once the
+	// slide-out would have finished, rather than navigating back to the list.
+	await page.waitForTimeout(500);
+	await expect(page).toHaveURL(/\/Vehicle\/19(\?|$)/);
+	await expect(page.getByTestId('detail-panel-field-pilots')).toContainText('pilotsChewbacca');
+});
+
 test('Ensure people can be filtered', async ({ page }) => {
 	await page.goto(config.adminUiUrl);
 	await page.getByTestId('Person-entity-link').click();
