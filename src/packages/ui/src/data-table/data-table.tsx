@@ -94,7 +94,14 @@ export const DataTable = <T extends object>({
 
 	return (
 		<div className={styles.container} onScroll={handleScroll}>
-			<Table stickyHeader striped highlightOnHover={!!onRowClick} data-testid={testId}>
+			<Table
+				className={styles.table}
+				stickyHeader
+				striped="even"
+				withRowBorders={false}
+				highlightOnHover={!!onRowClick}
+				data-testid={testId}
+			>
 				<Table.Thead>
 					{table.getHeaderGroups().map((headerGroup) => (
 						<Table.Tr key={headerGroup.id}>
@@ -141,13 +148,16 @@ export const DataTable = <T extends object>({
 						</Table.Tr>
 					))}
 				</Table.Tbody>
-				<Table.Tfoot>
-					<Table.Tr>
-						<Table.Th colSpan={table.getVisibleLeafColumns().length} className={styles.footer}>
-							{loading && <Loader size="sm" data-testid="spinner" />}
-						</Table.Th>
-					</Table.Tr>
-				</Table.Tfoot>
+				{/* Only while loading, so the table doesn't end in an empty row. */}
+				{loading && (
+					<Table.Tfoot>
+						<Table.Tr>
+							<Table.Th colSpan={table.getVisibleLeafColumns().length} className={styles.footer}>
+								<Loader size="sm" data-testid="spinner" />
+							</Table.Th>
+						</Table.Tr>
+					</Table.Tfoot>
+				)}
 			</Table>
 		</div>
 	);

@@ -49,3 +49,22 @@
 		flex-wrap: wrap;
 	}
 }
+
+/* Keep a multi-select's pills on one line, scrolling sideways, so the filter bar doesn't grow. */
+.filterComponentWrapper :global(.mantine-PillsInput-input) {
+	overflow: hidden;
+}
+
+.filterComponentWrapper :global(.mantine-PillGroup-group) {
+	flex-wrap: nowrap;
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+
+.filterComponentWrapper :global(.mantine-PillGroup-group)::-webkit-scrollbar {
+	display: none;
+}
+
+.filterComponentWrapper :global(.mantine-Pill-root) {
+	flex-shrink: 0;
+}

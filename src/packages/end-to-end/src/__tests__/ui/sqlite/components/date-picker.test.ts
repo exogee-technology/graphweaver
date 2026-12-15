@@ -61,8 +61,8 @@ const invoiceDateFilter = (page: Page) =>
 			await day(page, to.label).click();
 			await page.keyboard.press('Escape');
 
-			// Account for header and footer row
-			await expect(page.getByRole('table').getByRole('row')).toHaveCount(expectedCount + 2);
+			// Account for the header row. The table only has a footer row while it's loading.
+			await expect(page.getByRole('table').getByRole('row')).toHaveCount(expectedCount + 1);
 
 			// Reopening shows the chosen range.
 			await invoiceDateFilter(page).click();
@@ -103,8 +103,8 @@ test.describe('Date picker with time', () => {
 
 test('Clearing the date filter shows every row again', async ({ page }) => {
 	await page.goto(invoiceAdminUrl);
-	// A full first page: 50 rows plus the header and footer.
-	const allRows = 52;
+	// A full first page: 50 rows plus the header.
+	const allRows = 51;
 	await expect(page.getByRole('table').getByRole('row')).toHaveCount(allRows);
 
 	await invoiceDateFilter(page).click();

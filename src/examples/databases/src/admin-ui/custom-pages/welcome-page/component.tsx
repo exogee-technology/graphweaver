@@ -55,8 +55,13 @@ export const WelcomePage = () => (
 			We're here to help!
 		</p>
 		<Space h={30} />
-		<Button className={styles.button} href="/User">
-			Get started! <Arrow className={styles.arrow} />
+		<Button
+			className={styles.button}
+			href="/User"
+			justify="space-between"
+			rightSection={<Arrow className={styles.arrow} />}
+		>
+			Get started!
 		</Button>
 	</WelcomePageLayout>
 );
