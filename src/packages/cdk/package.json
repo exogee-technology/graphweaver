@@ -33,7 +33,6 @@
 		"constructs": "^10.4.2"
 	},
 	"devDependencies": {
-		"@digitak/esrun": "3.2.26",
 		"@exogee/graphweaver": "workspace:*",
 		"@types/node": "26.6.12",
 		"aws-cdk": "2.1150.0",

@@ -13,4 +13,8 @@ void (async () => {
 		sourcemap: 'linked',
 		entryPoints,
 	});
+
+	// The ECS stack builds its image from this, relative to the compiled code.
+	const { cp } = await import('node:fs/promises');
+	await cp('./src/docker/Dockerfile', './lib/docker/Dockerfile');
 })();
