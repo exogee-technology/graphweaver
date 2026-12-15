@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { buildSchema, parse as parseDocument } from 'graphql';
 
-import { buildTrustedDocuments, hashDocument, TrustedDocumentError } from './extract';
+import { buildTrustedDocuments, hashDocument, TrustedDocumentError } from './extract.js';
 
 const schema = buildSchema(`
 	type Tag { id: ID!, name: String }

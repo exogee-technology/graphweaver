@@ -1,6 +1,6 @@
 import { App } from 'aws-cdk-lib';
 import { InstanceClass, InstanceSize, InstanceType } from 'aws-cdk-lib/aws-ec2';
-import { GraphweaverApp } from '../index';
+import { GraphweaverApp } from '../index.js';
 import { PostgresEngineVersion } from 'aws-cdk-lib/aws-rds';
 
 import * as cdk from 'aws-cdk-lib';

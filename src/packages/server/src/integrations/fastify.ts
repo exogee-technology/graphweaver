@@ -6,8 +6,8 @@ import cors from '@fastify/cors';
 import fastifyApollo, { fastifyApolloDrainPlugin } from '@as-integrations/fastify';
 import { GraphweaverPlugin } from '@exogee/graphweaver';
 import { logger } from '@exogee/logger';
-import { onRequestWrapper } from './utils';
-import { GraphweaverConfig } from '../config';
+import { onRequestWrapper } from './utils.js';
+import { GraphweaverConfig } from '../config.js';
 
 type StandaloneFastifyInstance = FastifyInstance<
 	any,

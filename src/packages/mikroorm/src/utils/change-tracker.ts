@@ -7,10 +7,10 @@ import {
 	Reference,
 } from '@mikro-orm/core';
 
-import { AuditChange, AuditRelatedEntityChange } from '../entities';
-import { AuthenticationContext } from './authentication-context';
-import { TrackedEntity } from './tracked-entity';
-import { isUntrackedProperty } from './untracked-property';
+import { AuditChange, AuditRelatedEntityChange } from '../entities/index.js';
+import { AuthenticationContext } from './authentication-context.js';
+import { TrackedEntity } from './tracked-entity.js';
+import { isUntrackedProperty } from './untracked-property.js';
 
 export class ChangeTracker implements EventSubscriber {
 	async afterFlush({ uow, em }: FlushEventArgs): Promise<void> {

@@ -7,8 +7,8 @@ import {
 	trustedDocumentBodies,
 	trustedDocumentsPlugin,
 	TRUSTED_DOCUMENT_REJECTED,
-} from './trusted-documents';
-import type { TrustedDocumentAllowList, TrustedDocumentManifest } from '../config';
+} from './trusted-documents.js';
+import type { TrustedDocumentAllowList, TrustedDocumentManifest } from '../config.js';
 
 const WEB_QUERY = 'query Tasks {\n  tasks {\n    id\n  }\n}';
 const MOBILE_QUERY = 'query Devices {\n  devices {\n    id\n  }\n}';

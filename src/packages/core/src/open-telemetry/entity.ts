@@ -1,5 +1,5 @@
-import { Entity, Field } from '../decorators';
-import { ID, Sort } from '../types';
+import { Entity, Field } from '../decorators/index.js';
+import { ID, Sort } from '../types.js';
 
 import {
 	GraphQLJSON,

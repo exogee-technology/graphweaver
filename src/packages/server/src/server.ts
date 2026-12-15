@@ -23,24 +23,24 @@ import {
 	dedupeGraphQL,
 	trustedDocumentBodies,
 	trustedDocumentsPlugin,
-} from './apollo-plugins';
+} from './apollo-plugins/index.js';
 import {
 	StartServerOptions,
 	startServerless,
 	startServerlessAzure,
 	startStandaloneServer,
-} from './integrations';
-import { GraphweaverConfig, mergeConfig } from './config';
-import { enableTracing } from './trace';
-import { pluginManager } from './plugin-manager';
+} from './integrations/index.js';
+import { GraphweaverConfig, mergeConfig } from './config.js';
+import { enableTracing } from './trace.js';
+import { pluginManager } from './plugin-manager.js';
 import { GraphQLResponse } from '@apollo/server';
 
 // Define ExecuteOperationOptions type since it's not exported from the main Apollo Server package
 interface ExecuteOperationOptions<TContext extends BaseContext> {
 	contextValue?: TContext;
 }
-import { onRequestWrapper } from './integrations/utils';
-import { apolloPluginManager } from './apollo-plugins/apollo-plugin-manager';
+import { onRequestWrapper } from './integrations/utils.js';
+import { apolloPluginManager } from './apollo-plugins/apollo-plugin-manager.js';
 
 export default class Graphweaver<TContext extends BaseContext> {
 	server: ApolloServer<TContext>;
@@ -179,7 +179,7 @@ export default class Graphweaver<TContext extends BaseContext> {
 		});
 	}
 
-	public azureHandler(): import('./integrations/azure').AzureHttpHandler {
+	public azureHandler(): import('./integrations/azure.js').AzureHttpHandler {
 		logger.info(`Graphweaver Azure handler called`);
 
 		if (this.config.fastifyOptions) {

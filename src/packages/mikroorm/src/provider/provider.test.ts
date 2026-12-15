@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { gqlToMikro } from './provider';
+import { gqlToMikro } from './provider.js';
 
 describe('gqlToMikro', () => {
 	it('transforms filter: nested -> with numbers', () => {

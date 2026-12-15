@@ -1,17 +1,19 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { createRequire } from 'node:module';
 import { rimraf } from 'rimraf';
 import { config } from '@exogee/graphweaver-config';
 
-import { viteConfig } from '../vite-config';
+import { viteConfig } from '../vite-config.js';
+
+const require = createRequire(import.meta.url);
 
 export interface FrontendBuildOptions {
 	adminUiBase?: string;
 }
 
 export const buildFrontend = async ({ adminUiBase }: FrontendBuildOptions) => {
-	// We're using the async import here because we're in CJS and vite's CJS entry point is
-	// deprecated. Once we move to ESM, we can use the ESM entry point directly above.
+	// Loaded lazily so commands that never touch the Admin UI don't pay for loading Vite.
 	const { build } = await import('vite');
 
 	// Clear the folders

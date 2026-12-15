@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
+import { createRequire } from 'node:module';
 import { BuildOptions, PluginBuild, OnResolveArgs, OnLoadArgs } from 'esbuild';
 
 export interface AdditionalFunctionConfig {
@@ -53,6 +54,18 @@ export const baseEsbuildConfig: BuildOptions = {
 	target: ['node26'],
 	format: 'cjs',
 	keepNames: true,
+
+	// The bundle is CommonJS, where esbuild leaves import.meta empty, but much of what goes into it
+	// is ES modules that read it: Graphweaver's own packages, and OpenTelemetry's exporters, which
+	// call createRequire(import.meta.url) as they load. Point it at the bundle, as __filename does.
+	define: {
+		'import.meta.url': '__graphweaverImportMetaUrl',
+		'import.meta.dirname': '__dirname',
+		'import.meta.filename': '__filename',
+	},
+	banner: {
+		js: "var __graphweaverImportMetaUrl = require('node:url').pathToFileURL(__filename).href;",
+	},
 };
 
 export const getExternalModules = (): string[] => {
@@ -90,8 +103,9 @@ export const getExternalModules = (): string[] => {
 
 	// The end user might explicitly require these, so we'll exclude them from the list of external modules.
 	const requiredModules = new Set([
-		// eslint-disable-next-line @typescript-eslint/no-require-imports
-		...Object.keys(require(path.join(process.cwd(), './package.json')).dependencies),
+		...Object.keys(
+			JSON.parse(fs.readFileSync(path.join(process.cwd(), './package.json'), 'utf8')).dependencies
+		),
 	]);
 
 	for (const value of requiredModules) {
@@ -168,6 +182,63 @@ export const checkPackageForNativeModules = () => ({
 	},
 });
 
+// WebAssembly builds made with Emscripten, such as node-sqlite3-wasm, read their .wasm file from
+// __dirname. In a bundle that is the bundle's own folder, so this plugin copies every .wasm file a
+// bundled module names and ships beside itself into the folder the bundle is written to.
+export const copyWasmFilesNextToBundle = () => ({
+	name: 'copy-wasm-files-next-to-bundle',
+	setup(build: PluginBuild) {
+		build.initialOptions.metafile = true;
+
+		build.onEnd(async (result) => {
+			if (!result.metafile || result.errors.length > 0) return;
+
+			const { outfile, outdir, absWorkingDir = process.cwd() } = build.initialOptions;
+			const outputFolder = outfile ? path.dirname(outfile) : outdir;
+			if (!outputFolder) return;
+
+			// Most folders have no .wasm files, so list each folder once before reading any module.
+			const wasmFilesIn = new Map<string, string[]>();
+			const listWasmFiles = async (folder: string) => {
+				let files = wasmFilesIn.get(folder);
+				if (!files) {
+					const entries = await fs.promises.readdir(folder).catch(() => []);
+					files = entries.filter((entry) => entry.endsWith('.wasm'));
+					wasmFilesIn.set(folder, files);
+				}
+				return files;
+			};
+
+			const filesToCopy = new Map<string, string>();
+			for (const input of Object.keys(result.metafile.inputs)) {
+				if (!/\.[cm]?js$/.test(input)) continue;
+				const inputPath = path.resolve(absWorkingDir, input);
+				const wasmFiles = await listWasmFiles(path.dirname(inputPath));
+				if (wasmFiles.length === 0) continue;
+
+				const contents = await fs.promises.readFile(inputPath, 'utf8');
+				for (const wasmFile of wasmFiles) {
+					if (!contents.includes(`"${wasmFile}"`) && !contents.includes(`'${wasmFile}'`)) continue;
+
+					const source = path.join(path.dirname(inputPath), wasmFile);
+					const existing = filesToCopy.get(wasmFile);
+					if (existing && existing !== source) {
+						throw new Error(
+							`Two bundled packages need a WebAssembly file named ${wasmFile} beside the bundle: ${existing} and ${source}.`
+						);
+					}
+					filesToCopy.set(wasmFile, source);
+				}
+			}
+
+			for (const [wasmFile, source] of filesToCopy) {
+				await fs.promises.mkdir(outputFolder, { recursive: true });
+				await fs.promises.copyFile(source, path.join(outputFolder, wasmFile));
+			}
+		});
+	},
+});
+
 // This esbuild plugin will add a start function if needed to the index.ts file
 export const addStartFunctionIfNeeded = () => ({
 	name: 'addStartFunctionIfNeeded',
@@ -175,14 +246,19 @@ export const addStartFunctionIfNeeded = () => ({
 		build.onLoad({ filter: /src\/backend\/index\.ts$/ }, async (args: OnLoadArgs) => {
 			const input = await fs.promises.readFile(args.path, 'utf8');
 
+			// Returning contents from onLoad makes esbuild read them as JavaScript unless we say
+			// otherwise, and type syntax such as `new Graphweaver<Context>()` is valid JavaScript
+			// that means something else entirely.
+			const loader = 'ts' as const;
+
 			// If the graphweaver app is a lambda or Azure function then there is nothing to change
 			if (input.includes('graphweaver.handler')) {
 				console.log('Lambda handler detected. No changes needed.');
-				return { contents: input };
+				return { contents: input, loader };
 			}
 			if (input.includes('graphweaver.azureHandler')) {
 				console.log('Azure handler detected. No changes needed.');
-				return { contents: input };
+				return { contents: input, loader };
 			}
 
 			// Otherwise this is a standalone instance so we need to start the server
@@ -195,15 +271,14 @@ export const addStartFunctionIfNeeded = () => ({
 					path: process.env.GRAPHWEAVER_API_PATH ?? '/',
 				});`;
 
-			return { contents: `${input}${startCommand}` };
+			return { contents: `${input}${startCommand}`, loader };
 		});
 	},
 });
 
 export const requireSilent = (module: string) => {
 	try {
-		// eslint-disable-next-line @typescript-eslint/no-require-imports
-		return require(module);
+		return createRequire(import.meta.url)(module);
 	} catch {
 		// If we are here we might not have the package installed so we'll just return an empty object.
 		return { browser: {}, peerDependencies: {}, dependencies: {} };

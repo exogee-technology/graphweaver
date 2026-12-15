@@ -1,5 +1,5 @@
 import { beforeEach, describe, test } from 'node:test';
-import request from 'supertest-graphql';
+import { request } from '../../../../request';
 import gql from 'graphql-tag';
 
 import { config } from '../../../../config';

@@ -3,7 +3,7 @@ import { parse, print, visit } from 'graphql';
 import * as documents from '@exogee/graphweaver-admin-ui-components/documents';
 import { enumerateAdminUiDocuments } from '@exogee/graphweaver-admin-ui-components/documents';
 
-import { buildTrustedDocuments } from './extract';
+import { buildTrustedDocuments } from './extract.js';
 
 /**
  * Every document generator the Admin UI exports, and how the enumeration covers it.

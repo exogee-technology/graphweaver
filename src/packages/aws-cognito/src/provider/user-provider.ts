@@ -1,8 +1,8 @@
-import { getOneUser, getManyUsers, mapId, createUser, toggleUserStatus } from '../util';
+import { getOneUser, getManyUsers, mapId, createUser, toggleUserStatus } from '../util.js';
 
 import { CognitoIdentityProviderClient } from '@aws-sdk/client-cognito-identity-provider';
-import { CognitoUser, CognitoUserBackendEntity } from '../entities';
-import { createProvider } from './base-provider';
+import { CognitoUser, CognitoUserBackendEntity } from '../entities/index.js';
+import { createProvider } from './base-provider.js';
 import { graphweaverMetadata } from '@exogee/graphweaver';
 
 type Context = {

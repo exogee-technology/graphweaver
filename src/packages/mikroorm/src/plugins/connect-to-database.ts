@@ -1,5 +1,5 @@
 import { ApolloServerPlugin } from '@apollo/server';
-import { ConnectionManager, ConnectionOptions } from '../database';
+import { ConnectionManager, ConnectionOptions } from '../database.js';
 
 const connectionIds = new Set<string>();
 

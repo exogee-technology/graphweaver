@@ -1,12 +1,12 @@
-import { pluralise } from '../utils/plural';
+import { pluralise } from '../utils/plural.js';
 import {
 	CollectEntityInformationArgs,
 	EntityHookFunction,
 	graphweaverMetadata,
 	HookRegistration,
-} from '../metadata';
-import { HookManager, hookManagerMap, HookRegister } from '../hook-manager';
-import { CreateOrUpdateHookParams, DeleteHookParams, ReadHookParams } from '../types';
+} from '../metadata.js';
+import { HookManager, hookManagerMap, HookRegister } from '../hook-manager.js';
+import { CreateOrUpdateHookParams, DeleteHookParams, ReadHookParams } from '../types.js';
 
 const reservedEntityNames = new Set(['GraphweaverMedia']);
 

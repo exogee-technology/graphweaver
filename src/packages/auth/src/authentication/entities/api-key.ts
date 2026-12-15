@@ -1,6 +1,6 @@
 import { Entity } from '@exogee/graphweaver';
 import { ID, Field } from '@exogee/graphweaver';
-import { ApplyAccessControlList } from '../../decorators';
+import { ApplyAccessControlList } from '../../decorators/index.js';
 
 @ApplyAccessControlList({
 	Everyone: {

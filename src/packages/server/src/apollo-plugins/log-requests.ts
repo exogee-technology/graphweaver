@@ -1,6 +1,6 @@
 import { ApolloServerPlugin } from '@apollo/server';
 import { logger } from '@exogee/logger';
-import { getDidResolveOperationItemsToLog, extractInitialQuerySegment } from './utils';
+import { getDidResolveOperationItemsToLog, extractInitialQuerySegment } from './utils.js';
 
 // This plugin logs on each request.
 export const LogRequests: ApolloServerPlugin = {

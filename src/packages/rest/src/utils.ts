@@ -1,6 +1,17 @@
+import path from 'node:path';
 import { EntityMetadata } from '@exogee/graphweaver';
 import { logger } from '@exogee/logger';
 import escapeStringRegexp from 'escape-string-regexp';
+
+/**
+ * Joins path segments onto the path of a URL, keeping its query string. Joining the whole URL as a
+ * path would collapse the `//` after the scheme, and got refuses `https:/host`.
+ */
+export const joinUrl = (baseUrl: string, ...segments: string[]) => {
+	const url = new URL(baseUrl);
+	url.pathname = path.posix.join(url.pathname, ...segments);
+	return url.toString();
+};
 
 const operatorFunctionMap = {
 	// Array Operations

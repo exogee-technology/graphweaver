@@ -1,6 +1,7 @@
 {
 	"name": "mikro-orm-sqlite-wasm",
 	"version": "3.0.0",
+	"type": "module",
 	"description": "MikroORM SQLite Driver Wasm",
 	"license": "Apache-2.0",
 	"repository": {
@@ -14,7 +15,6 @@
 		"build:types": "tsc --emitDeclarationOnly",
 		"package:pack": "pnpm pack",
 		"prettier": "prettier --write src/**/*.ts",
-		"generate:schema": "tsx ./src/utils/generate-db-schema.ts",
 		"version": "npm version --no-git-tag-version"
 	},
 	"main": "lib/index.js",
@@ -38,7 +38,6 @@
 		"@types/node": "26.6.12",
 		"esbuild": "0.28.2",
 		"glob": "15.0.3",
-		"tsx": "4.23.16",
 		"typescript": "7.0.2"
 	},
 	"keywords": [

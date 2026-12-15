@@ -7,7 +7,7 @@ import {
 import { logger } from '@exogee/logger';
 import { OperationDefinitionNode, parse } from 'graphql';
 
-import { documentIdFromExtensions } from './apollo-plugins/trusted-documents';
+import { documentIdFromExtensions } from './apollo-plugins/trusted-documents.js';
 
 /**
  * @param trustedDocumentBodies When trusted documents are on, the body of each document by id. A

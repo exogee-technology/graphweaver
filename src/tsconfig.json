@@ -1,7 +1,7 @@
 {
 	"compilerOptions": {
 		"target": "es2021",
-		"module": "es2020",
+		"module": "esnext",
 		"moduleResolution": "bundler",
 		"lib": ["ES6", "es2021", "ES2022.Error", "ES2022.Object"],
 		"allowJs": true,

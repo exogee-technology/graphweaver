@@ -2,6 +2,8 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { exec } from 'promisify-child-process';
 
+import { writePnpmWorkspace } from './pnpm-workspace';
+
 async function removeDirectory(directoryPath: string) {
 	if (fs.existsSync(directoryPath)) {
 		await fs.promises.rm(directoryPath, { recursive: true });
@@ -77,7 +79,8 @@ async function main() {
 		}
 
 		process.chdir('./local_modules/graphweaver');
-		await execAsync('pnpm i --ignore-workspace --no-lockfile');
+		await writePnpmWorkspace();
+		await execAsync('pnpm i --no-lockfile');
 	} catch (error) {
 		console.error(error);
 	}

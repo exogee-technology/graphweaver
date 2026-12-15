@@ -1,5 +1,5 @@
-import { BaseEntity } from '../entities/base-entity';
-import { Serializer } from '../serializers';
+import { BaseEntity } from '../entities/base-entity.js';
+import { Serializer } from '../serializers/index.js';
 
 interface BaseEntityClass {
 	new: () => BaseEntity;

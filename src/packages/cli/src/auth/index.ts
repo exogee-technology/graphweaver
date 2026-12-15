@@ -1,5 +1,5 @@
 import { DatabaseOptions, initialiseAuth } from '@exogee/graphweaver-builder';
-import { promptForDatabaseOptions } from '../database';
+import { promptForDatabaseOptions } from '../database.js';
 
 export const authMethods = ['password', 'api-key', 'magic-link'] as const;
 export type AuthMethod = (typeof authMethods)[number];

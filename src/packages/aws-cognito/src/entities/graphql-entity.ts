@@ -1,6 +1,6 @@
 import { ID, Entity, Field } from '@exogee/graphweaver';
 
-import { CognitoUserBackendEntity } from './backend-entity';
+import { CognitoUserBackendEntity } from './backend-entity.js';
 
 @Entity('CognitoUser')
 export class CognitoUser {

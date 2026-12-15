@@ -41,7 +41,7 @@ async function main() {
 		// Install dependencies
 		process.chdir('./app');
 		await execAsync('pwd');
-		await execAsync('pnpm i --ignore-workspace --no-lockfile');
+		await execAsync('pnpm i --no-lockfile');
 
 		// On Windows, add a small delay to allow filesystem operations to complete
 		// This prevents race conditions with pnpm symlink creation

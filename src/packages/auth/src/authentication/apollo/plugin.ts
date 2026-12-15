@@ -1,28 +1,28 @@
 import { ApolloServerPlugin } from '@apollo/server';
 import { logger } from '@exogee/logger';
-import { AuthenticationError } from '../../graphql-errors';
+import { AuthenticationError } from '../../graphql-errors.js';
 
 import {
 	AccessControlList,
 	AuthenticationMethod,
 	AuthorizationContext,
 	JwtPayload,
-} from '../../types';
-import { AuthTokenProvider, isExpired } from '../token';
-import { AclMap, requireEnvironmentVariable } from '../../helper-functions';
-import { UserProfile, UserProfileType } from '../../user-profile';
-import { ChallengeError, ErrorCodes, ForbiddenError, RestrictedFieldError } from '../../errors';
-import { verifyPassword } from '../../utils/argon2id';
-import { registerAccessControlListHook } from '../../decorators';
-import { ApiKeyProvider, getApiKeyProvider } from '../methods';
-import { upsertAuthorizationContext } from '../../authorization-context';
-import { getAddUserToContext } from '../../user-context';
+} from '../../types.js';
+import { AuthTokenProvider, isExpired } from '../token/index.js';
+import { AclMap, requireEnvironmentVariable } from '../../helper-functions.js';
+import { UserProfile, UserProfileType } from '../../user-profile.js';
+import { ChallengeError, ErrorCodes, ForbiddenError, RestrictedFieldError } from '../../errors.js';
+import { verifyPassword } from '../../utils/argon2id.js';
+import { registerAccessControlListHook } from '../../decorators/index.js';
+import { ApiKeyProvider, getApiKeyProvider } from '../methods/index.js';
+import { upsertAuthorizationContext } from '../../authorization-context.js';
+import { getAddUserToContext } from '../../user-context.js';
 import {
 	applyImplicitAllow,
 	applyImplicitDeny,
 	getImplicitAllow,
 	setImplicitAllow,
-} from '../../implicit-authorization';
+} from '../../implicit-authorization.js';
 
 export const REDIRECT_HEADER = 'X-Auth-Request-Redirect';
 

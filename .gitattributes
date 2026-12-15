@@ -1,0 +1,3 @@
+# pnpm refuses to pack a bin script whose shebang line ends in CRLF, which a Windows checkout
+# would otherwise give it, so check these out with LF everywhere.
+src/packages/*/bin/*.js text eol=lf

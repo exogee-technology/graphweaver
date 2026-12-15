@@ -1,11 +1,11 @@
 import { GraphQLJSON } from '@exogee/graphweaver-scalars';
 
-import { AdminUiFieldMetadata } from './field';
-import { AdminUiEntityAttributeMetadata } from './entity-attribute';
-import { Entity, Field } from '../decorators';
-import { AggregationType, Sort } from '../types';
-import type { Filter } from '../types';
-import { graphweaverMetadata } from '../metadata';
+import { AdminUiFieldMetadata } from './field.js';
+import { AdminUiEntityAttributeMetadata } from './entity-attribute.js';
+import { Entity, Field } from '../decorators/index.js';
+import { AggregationType, Sort } from '../types.js';
+import type { Filter } from '../types.js';
+import { graphweaverMetadata } from '../metadata.js';
 
 graphweaverMetadata.collectEnumInformation({
 	target: AggregationType,

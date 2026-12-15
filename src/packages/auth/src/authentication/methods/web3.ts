@@ -1,4 +1,4 @@
-import { AuthenticationError, ForbiddenError } from '../../graphql-errors';
+import { AuthenticationError, ForbiddenError } from '../../graphql-errors.js';
 import { logger, safeErrorLog } from '@exogee/logger';
 import Web3Token from 'web3-token';
 import ms, { StringValue } from 'ms';
@@ -9,14 +9,14 @@ import {
 	AuthenticationType,
 	AuthorizationContext,
 	MultiFactorAuthentication,
-} from '../../types';
-import { Token, AuthenticationBaseEntity } from '../entities';
-import { AuthTokenProvider } from '../token';
-import { checkAuthentication } from '../../helper-functions';
-import { ChallengeError } from '../../errors';
+} from '../../types.js';
+import { Token, AuthenticationBaseEntity } from '../entities/index.js';
+import { AuthTokenProvider } from '../token/index.js';
+import { checkAuthentication } from '../../helper-functions.js';
+import { ChallengeError } from '../../errors.js';
 import { BackendProvider, ResolverOptions, graphweaverMetadata } from '@exogee/graphweaver';
-import { BaseAuthMethod } from './base-auth-method';
-import { handleLogOnDidResolveOperation } from './utils';
+import { BaseAuthMethod } from './base-auth-method.js';
+import { handleLogOnDidResolveOperation } from './utils.js';
 
 export type WalletAddress = {
 	address: string;

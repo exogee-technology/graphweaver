@@ -1,9 +1,9 @@
 import { GraphQLResolveInfo } from 'graphql';
 
-import { HookRegister, hookManagerMap } from '../hook-manager';
-import { EntityMetadata, graphweaverMetadata } from '../metadata';
-import { BaseContext, CreateOrUpdateHookParams } from '../types';
-import { generateOperationBatches, runBatchedWrites } from './batched-writes';
+import { HookRegister, hookManagerMap } from '../hook-manager.js';
+import { EntityMetadata, graphweaverMetadata } from '../metadata.js';
+import { BaseContext, CreateOrUpdateHookParams } from '../types.js';
+import { generateOperationBatches, runBatchedWrites } from './batched-writes.js';
 
 export const isCreateOrUpdate = async () => {};
 

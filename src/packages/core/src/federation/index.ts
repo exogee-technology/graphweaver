@@ -1,10 +1,10 @@
-import { graphweaverMetadata } from '..';
-import { addDirectives } from './directives';
-import { addEntitiesQuery } from './entities';
-import { addEnums } from './enums';
-import { addServiceQuery } from './service';
+import { graphweaverMetadata } from '../index.js';
+import { addDirectives } from './directives.js';
+import { addEntitiesQuery } from './entities.js';
+import { addEnums } from './enums.js';
+import { addServiceQuery } from './service.js';
 
-export { buildFederationSchema } from './utils';
+export { buildFederationSchema } from './utils.js';
 
 export const enableFederation = ({
 	schemaDirectives,

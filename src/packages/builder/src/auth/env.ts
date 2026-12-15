@@ -1,5 +1,5 @@
 import crypto from 'crypto';
-import { AuthMethod } from './index';
+import { AuthMethod } from './index.js';
 
 export const generateKeyPair = async () => {
 	const { privateKey, publicKey } = crypto.generateKeyPairSync('ec', {

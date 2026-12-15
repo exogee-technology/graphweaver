@@ -6,3 +6,49 @@ packages:
   - '!examples/federation/integration'
   - '!packages/end-to-end/app'
   - '!packages/end-to-end/local_modules/**'
+
+overrides:
+  d3-color: '3.1.1'
+  '@babel/traverse': '7.29.18'
+  '@mikro-orm/core': '7.2.14'
+  '@mikro-orm/decorators': '7.2.14'
+  '@mikro-orm/sql': '7.2.14'
+  '@mikro-orm/mssql': '7.2.14'
+  '@mikro-orm/postgresql': '7.2.14'
+  '@mikro-orm/mysql': '7.2.14'
+  '@mikro-orm/sqlite': '7.2.14'
+  graphql: '17.1.0'
+  'bn.js@4': '4.12.5'
+  'bn.js@5': '5.2.5'
+  'pbkdf2@3': '3.1.7'
+  'markdown-it@14': '14.3.3'
+  'linkify-it@5': '5.0.3'
+  'lodash@4': '4.18.1'
+  'lodash-es@4': '4.18.1'
+  'js-yaml@4': '4.3.3'
+  'ws@8': '8.23.2'
+  '@bessonovs/set-project-references>glob': '14.0.9'
+  'minimatch@10': '11.0.13'
+  # serverless-offline declares the Serverless Framework as a peer, but we only use it to emulate
+  # Lambda and never run serverless itself, so don't let pnpm install it.
+  'serverless-offline>serverless:peer': '-'
+
+peerDependencyRules:
+  allowedVersions:
+    '@as-integrations/aws-lambda>@apollo/server': '6'
+    '@as-integrations/azure-functions>@apollo/server': '6'
+    '@as-integrations/fastify>@apollo/server': '6'
+    '@escape.tech/graphql-armor>@apollo/server': '6'
+
+# Dependencies whose install scripts may run. pnpm fails the install on any that isn't listed.
+allowBuilds:
+  esbuild: true
+  # Pick a prebuilt native module, falling back to JavaScript.
+  keccak: true
+  secp256k1: true
+  # Only print notices or check versions.
+  '@apollo/protobufjs': false
+  browser-tabs-lock: false
+  es5-ext: false
+  protobufjs: false
+  better-sqlite3: false

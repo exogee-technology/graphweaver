@@ -6,7 +6,7 @@ import {
 	loggableConnectionParams,
 	mergeConnectionOptions,
 	redactClientUrl,
-} from './connection-options';
+} from './connection-options.js';
 
 const defaults = { host: 'localhost', port: 5432, dbName: 'graphweaver' };
 

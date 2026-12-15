@@ -1,5 +1,5 @@
-import { graphweaverMetadata } from '../metadata';
-import { AdminUIFilterType, Complexity, GetTypeFunction } from '../types';
+import { graphweaverMetadata } from '../metadata.js';
+import { AdminUIFilterType, Complexity, GetTypeFunction } from '../types.js';
 
 export enum DetailPanelInputComponentOption {
 	TEXT = 'TEXT',

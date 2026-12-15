@@ -1,7 +1,7 @@
 import { logger } from '@exogee/logger';
-import type { TypeValue, TraceOptions, Filter, PaginationOptions } from './types';
-import { EntityMetadata, graphweaverMetadata } from './metadata';
-import { TraceMethod } from './open-telemetry';
+import type { TypeValue, TraceOptions, Filter, PaginationOptions } from './types.js';
+import { EntityMetadata, graphweaverMetadata } from './metadata.js';
+import { TraceMethod } from './open-telemetry/index.js';
 
 const operators = ['gt', 'gte', 'lt', 'lte', 'ne', 'in', 'nin', 'notnull', 'null', 'like', 'ilike'];
 

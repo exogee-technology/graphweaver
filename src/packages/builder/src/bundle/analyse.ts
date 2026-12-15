@@ -1,11 +1,12 @@
 import path from 'path';
+import { createRequire } from 'node:module';
 import type { PluginOption } from 'vite';
-import { viteConfig } from '../vite-config';
+import { viteConfig } from '../vite-config.js';
+
+const require = createRequire(import.meta.url);
 
 export const analyseBundle = async () => {
-	// We're using async imports here because we're in CJS: vite's CJS entry point is
-	// deprecated and rollup-plugin-visualizer is ESM-only. Once we move to ESM, we can
-	// import these statically.
+	// Loaded lazily so commands that never touch the Admin UI don't pay for loading Vite.
 	const { build } = await import('vite');
 	const { visualizer } = await import('rollup-plugin-visualizer');
 

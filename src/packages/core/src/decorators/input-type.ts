@@ -1,4 +1,4 @@
-import { InputTypeMetadata, graphweaverMetadata } from '../metadata';
+import { InputTypeMetadata, graphweaverMetadata } from '../metadata.js';
 
 export type InputTypeOptions = Omit<InputTypeMetadata<any, any>, 'type' | 'fields' | 'target'>;
 

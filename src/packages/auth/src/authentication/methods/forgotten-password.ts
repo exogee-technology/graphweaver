@@ -1,19 +1,19 @@
 import ms, { StringValue } from 'ms';
-import { AuthenticationError } from '../../graphql-errors';
+import { AuthenticationError } from '../../graphql-errors.js';
 import { logger } from '@exogee/logger';
 import { randomUUID } from 'node:crypto';
 import { BackendProvider, ResolverOptions, graphweaverMetadata } from '@exogee/graphweaver';
 
-import { AuthorizationContext, AuthenticationType } from '../../types';
-import { UserProfile } from '../../user-profile';
-import { requireEnvironmentVariable } from '../../helper-functions';
-import { AuthenticationBaseEntity, Credential, CredentialStorage } from '../entities';
+import { AuthorizationContext, AuthenticationType } from '../../types.js';
+import { UserProfile } from '../../user-profile.js';
+import { requireEnvironmentVariable } from '../../helper-functions.js';
+import { AuthenticationBaseEntity, Credential, CredentialStorage } from '../entities/index.js';
 import {
 	defaultPasswordStrength,
 	handleLogOnDidResolveOperation,
 	updatePasswordCredential,
-} from './utils';
-import { BaseAuthMethod } from './base-auth-method';
+} from './utils.js';
+import { BaseAuthMethod } from './base-auth-method.js';
 
 const config = {
 	rate: {

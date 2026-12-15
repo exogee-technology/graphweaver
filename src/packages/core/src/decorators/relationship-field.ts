@@ -1,5 +1,5 @@
-import { GetTypeFunction } from '../types';
-import { graphweaverMetadata } from '../metadata';
+import { GetTypeFunction } from '../types.js';
+import { graphweaverMetadata } from '../metadata.js';
 
 type RelationshipFieldOptions<D> = {
 	relatedField?: keyof D & string;

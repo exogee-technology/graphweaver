@@ -1,4 +1,4 @@
-import { Filter } from '../types';
+import { Filter } from '../types.js';
 
 export const cleanFilter = <G>(filter: Filter<G> | undefined): Filter<G> | undefined => {
 	if (filter == null) return undefined;

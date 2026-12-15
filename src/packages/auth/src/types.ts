@@ -1,5 +1,5 @@
 import { BaseContext, Filter } from '@exogee/graphweaver';
-import { UserProfile } from './user-profile';
+import { UserProfile } from './user-profile.js';
 
 export enum AuthenticationMethod {
 	PASSWORD = 'pwd',
@@ -65,30 +65,23 @@ export type SomeAccessControlValue<G, TContext extends AuthorizationContext> = {
 };
 
 export type DefaultAccessControlValue<G, TContext extends AuthorizationContext> =
-	| true
-	| AccessControlFilterFunction<G, TContext>;
+	true | AccessControlFilterFunction<G, TContext>;
 
 export type AccessControlColumnValue<G, TContext extends AuthorizationContext> =
-	| (keyof G)[]
-	| ((context: TContext) => (keyof G)[]);
+	(keyof G)[] | ((context: TContext) => (keyof G)[]);
 
 export type AccessControlValue<G, TContext extends AuthorizationContext> =
-	| DefaultAccessControlValue<G, TContext>
-	| SomeAccessControlValue<G, TContext>;
+	DefaultAccessControlValue<G, TContext> | SomeAccessControlValue<G, TContext>;
 
 export type AccessControlFilterFunctionResult<G> =
-	| Filter<G>
-	| Promise<Filter<G>>
-	| boolean
-	| Promise<boolean>;
+	Filter<G> | Promise<Filter<G>> | boolean | Promise<boolean>;
 
 export type AccessControlFilterFunction<G, TContext extends AuthorizationContext> = (
 	context: TContext
 ) => AccessControlFilterFunctionResult<G>;
 
 export type ConsolidatedAccessControlValue<G, TContext extends AuthorizationContext> =
-	| true
-	| AccessControlFilterFunction<G, TContext>[];
+	true | AccessControlFilterFunction<G, TContext>[];
 
 export type MultiFactorAuthentication = {
 	[K in string]?: MultiFactorAuthenticationOperation;

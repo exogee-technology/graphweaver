@@ -1,5 +1,6 @@
 import path from 'path';
 import fs from 'fs';
+import { fileURLToPath } from 'url';
 import * as cdk from 'aws-cdk-lib';
 import { Construct } from 'constructs';
 import { InstanceClass, InstanceSize, InstanceType, SubnetType } from 'aws-cdk-lib/aws-ec2';
@@ -9,8 +10,8 @@ import { Certificate } from 'aws-cdk-lib/aws-certificatemanager';
 import { DockerImageAsset } from 'aws-cdk-lib/aws-ecr-assets';
 import { ApplicationProtocol } from 'aws-cdk-lib/aws-elasticloadbalancingv2';
 
-import { GraphweaverAppConfig } from './types';
-import { DatabaseStack } from './database';
+import { GraphweaverAppConfig } from './types.js';
+import { DatabaseStack } from './database.js';
 import { PolicyStatement } from 'aws-cdk-lib/aws-iam';
 import { HostedZone } from 'aws-cdk-lib/aws-route53';
 
@@ -39,6 +40,7 @@ export class EcsStack extends cdk.NestedStack {
 		const vpc = config.network.vpc;
 
 		// Copy the docker file to the build directory
+		const __dirname = path.dirname(fileURLToPath(import.meta.url));
 		const dockerfilePath = path.resolve(__dirname, '../docker/Dockerfile');
 		fs.copyFileSync(
 			dockerfilePath,

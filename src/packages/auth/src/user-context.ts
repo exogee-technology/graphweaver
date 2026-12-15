@@ -1,5 +1,5 @@
-import { JwtPayload } from './types';
-import { UserProfile } from './user-profile';
+import { JwtPayload } from './types.js';
+import { UserProfile } from './user-profile.js';
 
 type AddUserToContext<R> = (userId: string, token: JwtPayload) => Promise<UserProfile<R>>;
 

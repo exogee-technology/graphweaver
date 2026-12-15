@@ -1,8 +1,7 @@
 #!/usr/bin/env node
-/* eslint-disable @typescript-eslint/no-require-imports */
-const builder = require('@exogee/graphweaver-builder');
-const { config } = require('@exogee/graphweaver-config');
-const path = require('path');
+import * as builder from '@exogee/graphweaver-builder';
+import { config } from '@exogee/graphweaver-config';
+import path from 'node:path';
 
 const generateTrustedDocuments = async () => {
 	// Check this before importing anything: getting the schema means importing the built backend,

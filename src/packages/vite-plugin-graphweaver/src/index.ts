@@ -1,3 +1,4 @@
+import { createRequire } from 'node:module';
 import type { Plugin } from 'vite';
 import {
 	loadCustomPages,
@@ -5,7 +6,9 @@ import {
 	loadAuth,
 	loadCsvExportOverrides,
 	loadTrustedDocuments,
-} from './loaders';
+} from './loaders/index.js';
+
+const require = createRequire(import.meta.url);
 
 const resolved = (virtualModuleId: string) => `\0${virtualModuleId}`;
 

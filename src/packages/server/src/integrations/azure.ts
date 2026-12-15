@@ -4,7 +4,7 @@ import { GraphweaverPlugin } from '@exogee/graphweaver';
 import { logger } from '@exogee/logger';
 import type { ApolloServer } from '@apollo/server';
 
-import { onRequestWrapper } from './utils';
+import { onRequestWrapper } from './utils.js';
 
 /**
  * Return type of the Azure v4 HTTP handler (HttpResponse or HttpResponseInit).

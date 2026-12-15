@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import jwt from 'jsonwebtoken';
 
-import { generateAuthEnv, generateKeyPair } from './env';
+import { generateAuthEnv, generateKeyPair } from './env.js';
 
 describe('generateAuthEnv', () => {
 	it('should throw an error for an invalid method', async () => {

@@ -5,8 +5,8 @@ import {
 	MultiFactorAuthentication,
 	MultiFactorAuthenticationOperationType,
 	MultiFactorAuthenticationRule,
-} from '../types'; // Update with the correct path
-import { getRulesForRoles } from './get-rules-for-roles'; // Update with the correct path
+} from '../types.js'; // Update with the correct path
+import { getRulesForRoles } from './get-rules-for-roles.js'; // Update with the correct path
 
 describe('getRulesForRoles', () => {
 	it('should return empty array for no matching rules', () => {

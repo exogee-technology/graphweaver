@@ -7,12 +7,13 @@ import {
 	makePackageJson,
 	makeDirectories,
 	makeIndex,
+	makePnpmWorkspace,
 	makeSchemaIndex,
 	makeTsConfig,
 	makeReadme,
 	makeDatabase,
 	makeGitIgnore,
-} from './template';
+} from './template.js';
 
 export enum Backend {
 	Postgres = 'Postgres',
@@ -39,6 +40,7 @@ export const initGraphweaver = (projectName: string, backends: Backend[], versio
 	if (needsDatabaseConnection(backends)) makeDatabase(projectName, backends);
 	makeSchemaIndex(projectName);
 	makeGitIgnore(projectName);
+	makePnpmWorkspace(projectName);
 };
 
 type InitOptions = {

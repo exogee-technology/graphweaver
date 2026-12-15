@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { EntityMetadata, graphweaverMetadata } from '.';
+import { EntityMetadata, graphweaverMetadata } from './index.js';
 
 class TestEntity {}
 

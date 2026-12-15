@@ -1,5 +1,5 @@
 import { Field, ID, Entity } from '@exogee/graphweaver';
-import { ApplyAccessControlList } from '../../decorators';
+import { ApplyAccessControlList } from '../../decorators/index.js';
 
 export interface CredentialStorage {
 	id: string;

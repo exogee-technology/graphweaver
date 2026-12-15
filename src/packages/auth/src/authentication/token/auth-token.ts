@@ -3,10 +3,10 @@ import { logger, safeErrorLog } from '@exogee/logger';
 import jwksClient from 'jwks-rsa';
 import ms, { StringValue } from 'ms';
 
-import { BaseAuthTokenProvider } from '../token/base-auth-token-provider';
-import { AuthToken } from '../entities/token';
-import { UserProfile } from '../../user-profile';
-import { AuthenticationMethod, JwtPayload } from '../../types';
+import { BaseAuthTokenProvider } from '../token/base-auth-token-provider.js';
+import { AuthToken } from '../entities/token.js';
+import { UserProfile } from '../../user-profile.js';
+import { AuthenticationMethod, JwtPayload } from '../../types.js';
 
 const expiresIn = process.env.AUTH_JWT_EXPIRES_IN ?? '8h';
 const mfaExpiresIn = process.env.AUTH_JWT_CHALLENGE_EXPIRES_IN ?? '30m';

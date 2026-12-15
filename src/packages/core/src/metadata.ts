@@ -1,10 +1,12 @@
 import { logger } from '@exogee/logger';
 import { DirectiveLocation, OperationDefinitionNode } from 'graphql';
-import { version } from '../package.json';
+import packageJson from '../package.json' with { type: 'json' };
 
-import { FieldOptions } from './decorators';
-import { HookRegister } from './hook-manager';
-import { allOperations } from './operations';
+import { FieldOptions } from './decorators/index.js';
+import { HookRegister } from './hook-manager.js';
+
+const { version } = packageJson;
+import { allOperations } from './operations.js';
 import {
 	AdminUIFilterType,
 	BackendProvider,
@@ -17,7 +19,7 @@ import {
 	ReadHookParams,
 	Resolver,
 	Sort,
-} from './types';
+} from './types.js';
 
 /**
  * A hook given to the `@Entity` decorator. What it returns is merged into its params, and the

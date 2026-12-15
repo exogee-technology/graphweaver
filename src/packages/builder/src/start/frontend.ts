@@ -1,12 +1,15 @@
 import path from 'path';
+import { createRequire } from 'node:module';
 import type { ViteDevServer } from 'vite';
-import { viteConfig } from '../vite-config';
+import { viteConfig } from '../vite-config.js';
 import { config } from '@exogee/graphweaver-config';
 
 export interface StartOptions {
 	host?: string /** Host to listen on e.g. 0.0.0.0 */;
 	port?: number /** Port to listen on, default is 9000  */;
 }
+
+const require = createRequire(import.meta.url);
 
 let server: ViteDevServer | undefined = undefined;
 
@@ -26,8 +29,7 @@ export const startFrontend = async ({ host, port }: StartOptions) => {
 		const backendUrl = new URL('/', 'http://localhost');
 		backendUrl.port = String((port || 9000) + 1);
 
-		// We're using the async import here because we're in CJS and vite's CJS entry point is
-		// deprecated. Once we move to ESM, we can use the ESM entry point directly above.
+		// Loaded lazily so commands that never touch the Admin UI don't pay for loading Vite.
 		const { createServer } = await import('vite');
 		server = await createServer(
 			await onResolveViteConfiguration(

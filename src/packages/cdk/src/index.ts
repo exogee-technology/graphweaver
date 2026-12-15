@@ -1,9 +1,9 @@
 import { Construct } from 'constructs';
-import { GraphweaverAppConfig } from './app/types';
-import { WebsiteStack } from './app/website';
-import { DatabaseStack } from './app/database';
-import { LambdaStack } from './app/lambda';
-import { EcsStack } from './app/ecs';
+import { GraphweaverAppConfig } from './app/types.js';
+import { WebsiteStack } from './app/website.js';
+import { DatabaseStack } from './app/database.js';
+import { LambdaStack } from './app/lambda.js';
+import { EcsStack } from './app/ecs.js';
 
 const env = {
 	account: process.env.AWS_ACCOUNT,

@@ -1,10 +1,10 @@
-import { graphweaverMetadata } from '../metadata';
-import { GraphQLResolveInfo, ResolveTree, ResolverOptions } from '../types';
-import { AnyGraphQLType } from './scalars';
-import { getOne } from '../resolvers';
-import { graphQLTypeForEntity } from '../schema-builder';
+import { graphweaverMetadata } from '../metadata.js';
+import { GraphQLResolveInfo, ResolveTree, ResolverOptions } from '../types.js';
+import { AnyGraphQLType } from './scalars.js';
+import { getOne } from '../resolvers.js';
+import { graphQLTypeForEntity } from '../schema-builder.js';
 import { Source } from 'graphql';
-import { EXCLUDED_FROM_FEDERATION_ENTITY_FILTER } from './utils';
+import { EXCLUDED_FROM_FEDERATION_ENTITY_FILTER } from './utils.js';
 
 export const addEntitiesQuery = () => {
 	const EntitiesUnion = graphweaverMetadata.collectUnionTypeInformation({

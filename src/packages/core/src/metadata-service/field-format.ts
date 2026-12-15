@@ -1,5 +1,5 @@
-import { Entity, Field } from '../decorators';
-import type { DateTimeFormat } from '../decorators';
+import { Entity, Field } from '../decorators/index.js';
+import type { DateTimeFormat } from '../decorators/index.js';
 
 @Entity('AdminUiFieldFormatMetadata', {
 	apiOptions: { excludeFromBuiltInOperations: true, excludeFromFederation: true },

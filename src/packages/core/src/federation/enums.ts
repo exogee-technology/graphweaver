@@ -1,4 +1,4 @@
-import { graphweaverMetadata } from '../metadata';
+import { graphweaverMetadata } from '../metadata.js';
 
 export enum LinkPurpose {
 	SECURITY = 'SECURITY',

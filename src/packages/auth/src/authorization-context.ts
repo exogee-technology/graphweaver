@@ -1,4 +1,4 @@
-import { AuthorizationContext } from './types';
+import { AuthorizationContext } from './types.js';
 import { AsyncLocalStorage } from 'async_hooks';
 import { logger } from '@exogee/logger';
 

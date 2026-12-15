@@ -10,7 +10,7 @@ import {
 import { describe, expect, test } from 'vitest';
 import type { ArgumentSource } from '@exogee/graphweaver';
 
-import { unknownInputFieldError } from './unknown-input-field';
+import { unknownInputFieldError } from './unknown-input-field.js';
 
 const typeDefinitions = (albumFilterFields: string) => `
 	input AlbumsListFilter { ${albumFilterFields} artist: ArtistsListFilter }

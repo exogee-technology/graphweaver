@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { ForbiddenError } from './graphql-errors';
-import { requiredPermissionsForAction } from './auth-utils';
-import { AccessType } from './types';
+import { ForbiddenError } from './graphql-errors.js';
+import { requiredPermissionsForAction } from './auth-utils.js';
+import { AccessType } from './types.js';
 
 describe('requiredPermissionsForAction', () => {
 	it('treats a single default id primary key as Read', () => {

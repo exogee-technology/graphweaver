@@ -39,8 +39,8 @@ import {
 	devOutputPathFor,
 	checkPackageForNativeModules,
 	getExternalModules,
-} from '../util';
-import { generateStaticTrustedDocuments } from '../trusted-documents';
+} from '../util.js';
+import { generateStaticTrustedDocuments } from '../trusted-documents/index.js';
 
 import { config } from '@exogee/graphweaver-config';
 
@@ -217,7 +217,7 @@ export const startBackend = async (
 	// So we're going to just reach past serverless itself, and tell Serverless
 	// offline to run all by its lonesome, passing in just the config it needs.
 
-	// We also can't import this at the top because of a CJS / ESM mismatch.
+	// Loaded lazily because only the local Lambda emulation needs it.
 
 	// We don't have types for serverless offline and that's ok.
 	// eslint-disable-next-line @typescript-eslint/ban-ts-comment

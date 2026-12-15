@@ -8,8 +8,8 @@ import {
 } from '@mikro-orm/core';
 import pluralize from 'pluralize';
 
-import { ConnectionManager, ConnectionOptions, DatabaseType } from '../database';
-import { driverForDatabaseType } from '../driver-for-database-type';
+import { ConnectionManager, ConnectionOptions, DatabaseType } from '../database.js';
+import { driverForDatabaseType } from '../driver-for-database-type.js';
 import {
 	DataEntityFile,
 	DataEntityIndexFile,
@@ -17,8 +17,8 @@ import {
 	SchemaEntityFile,
 	SchemaIndexFile,
 	DatabaseFile,
-} from './files';
-import { pascalToCamelCaseString } from './utils';
+} from './files/index.js';
+import { pascalToCamelCaseString } from './utils.js';
 
 const CONNECTION_MANAGER_ID = 'generate';
 
@@ -185,7 +185,7 @@ const convertSchemaToMetadata = async (
 const openConnection = async (type: DatabaseType, options: ConnectionOptions) => {
 	await ConnectionManager.connect(CONNECTION_MANAGER_ID, {
 		mikroOrmConfig: {
-			driver: driverForDatabaseType(type),
+			driver: await driverForDatabaseType(type),
 			// The files we generate declare TypeScript enums for enum columns. MikroORM 7 defaults to
 			// 'dictionary', which names enum property types differently, so ask for the v6 behaviour.
 			entityGenerator: { enumMode: 'ts-enum' },

@@ -9,8 +9,8 @@ import type {
 	BackendProviderConfig,
 } from '@exogee/graphweaver';
 import { logger } from '@exogee/logger';
-import got, { Options as GotOptions, Method } from 'got-cjs';
-import { inMemoryFilterFor } from './utils';
+import got, { type Options as GotOptions, type Method } from 'got';
+import { inMemoryFilterFor, joinUrl } from './utils.js';
 
 export type AccessorParams = {
 	filter?: Record<string, any>;
@@ -80,7 +80,7 @@ export class RestBackendProvider<D = unknown> implements BackendProvider<D> {
 		if (!entityMetadata) throw new Error('Entity metadata is required for REST provider.');
 
 		const method = this.config.endpointOverrides?.list?.method ?? 'get';
-		const url = path.posix.join(
+		const url = joinUrl(
 			this.config.baseUrl,
 			this.config.endpointOverrides?.list?.path ?? this.config.defaultPath ?? ''
 		);
@@ -161,7 +161,7 @@ export class RestBackendProvider<D = unknown> implements BackendProvider<D> {
 
 			// Ok, let's get it.
 			const method = this.config.endpointOverrides?.getOne?.method ?? 'get';
-			const url = path.posix.join(
+			const url = joinUrl(
 				this.config.baseUrl,
 				this.config.endpointOverrides?.getOne?.path ?? this.config.defaultPath ?? '',
 				String(id)

@@ -1,10 +1,10 @@
-import { hookManagerMap, HookRegister } from '../hook-manager';
-import { graphweaverMetadata } from '../metadata';
-import { getFieldTypeWithMetadata } from '../schema-builder';
-import { AdminUIFilterType, BaseContext, RelationshipType, ResolverOptions } from '../types';
-import { AdminUiEntityMetadata } from './entity';
-import { AdminUiEntityAttributeMetadata } from './entity-attribute';
-import { AdminUiFieldMetadata } from './field';
+import { hookManagerMap, HookRegister } from '../hook-manager.js';
+import { graphweaverMetadata } from '../metadata.js';
+import { getFieldTypeWithMetadata } from '../schema-builder.js';
+import { AdminUIFilterType, BaseContext, RelationshipType, ResolverOptions } from '../types.js';
+import { AdminUiEntityMetadata } from './entity.js';
+import { AdminUiEntityAttributeMetadata } from './entity-attribute.js';
+import { AdminUiFieldMetadata } from './field.js';
 
 const mapFilterType = (field: AdminUiFieldMetadata): AdminUIFilterType => {
 	// Check if we have a relationship

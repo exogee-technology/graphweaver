@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'fs';
 import { join } from 'path';
 import { afterAll, afterEach, describe, expect, test, vi } from 'vitest';
 
-import { config, ConfigOptions, defaultConfig } from './config';
+import { config, ConfigOptions, defaultConfig } from './config.js';
 
 // Fixtures live under the package root rather than the OS temp directory so that node_modules
 // resolution from inside a fixture walks up and finds ours, the same way it would in a real
@@ -16,6 +16,11 @@ const dataOnly = (options: ConfigOptions) => JSON.parse(JSON.stringify(options))
 
 const project = (files: Record<string, string>) => {
 	const root = mkdtempSync(join(FIXTURE_ROOT, 'project-'));
+
+	// A project has its own package.json, and without one Node would treat the fixture's `.js`
+	// files as ES modules because this package is. Tests can pass their own to change that.
+	writeFileSync(join(root, 'package.json'), '{}');
+
 	for (const [name, contents] of Object.entries(files)) {
 		writeFileSync(join(root, name), contents);
 	}

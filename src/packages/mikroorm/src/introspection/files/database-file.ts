@@ -1,5 +1,5 @@
 import { Options } from '@mikro-orm/core';
-import { ConnectionOptions, DatabaseType } from '../../database';
+import { ConnectionOptions, DatabaseType } from '../../database.js';
 
 const pad = '\t';
 

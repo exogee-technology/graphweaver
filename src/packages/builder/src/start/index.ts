@@ -1,2 +1,2 @@
-export * from './backend';
-export * from './frontend';
+export * from './backend.js';
+export * from './frontend.js';

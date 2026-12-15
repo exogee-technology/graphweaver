@@ -1,7 +1,7 @@
 import { BigIntType } from '@mikro-orm/core';
 import { Entity, Index, ManyToOne, PrimaryKey, Property } from '@mikro-orm/decorators/legacy';
 import type { Ref } from '@mikro-orm/core';
-import { AuditChange } from './audit-change';
+import { AuditChange } from './audit-change.js';
 @Entity()
 @Index({ properties: ['relatedEntityType', 'relatedEntityId'] })
 export class AuditRelatedEntityChange {

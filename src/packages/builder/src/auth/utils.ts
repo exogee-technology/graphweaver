@@ -22,13 +22,13 @@ export const argon2IdOptions = {
 	iterations: 3,
 	memorySize: 65536,
 	hashLength: 32,
-	outputType: 'encoded',
+	outputType: 'encoded' as const,
 };
 
 export const openConnection = async (type: DatabaseType, options: ConnectionOptions) => {
 	await ConnectionManager.connect('default', {
 		mikroOrmConfig: {
-			driver: driverForDatabaseType(type),
+			driver: await driverForDatabaseType(type),
 			...options.mikroOrmConfig,
 		},
 	});

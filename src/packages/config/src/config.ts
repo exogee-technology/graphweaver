@@ -1,8 +1,9 @@
 import { existsSync } from 'fs';
-import { Module } from 'module';
+import { Module, createRequire } from 'module';
 import { dirname, join } from 'path';
 import { buildSync } from 'esbuild';
-import { merge } from 'lodash';
+// lodash is CommonJS in a way Node can't find named exports in, so use its default export.
+import lodash from 'lodash';
 import type { InlineConfig } from 'vite';
 import type { BuildOptions as ESBuildOptions } from 'esbuild';
 
@@ -277,12 +278,11 @@ export const config = (
 
 		const customConfig = typeScriptConfigPath
 			? loadTypeScriptConfig(typeScriptConfigPath)
-			: // eslint-disable-next-line @typescript-eslint/no-require-imports
-				require(join(configRoot, configFileName));
+			: createRequire(import.meta.url)(join(configRoot, configFileName));
 
 		if (!customConfig) throw new Error();
 
-		return merge(defaultConfig(), customConfig);
+		return lodash.merge(defaultConfig(), customConfig);
 	} catch (error: any) {
 		if (
 			// It's expected that we'll get a module not found if there is no custom config, but for other

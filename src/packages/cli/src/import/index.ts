@@ -1,10 +1,10 @@
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { Source, startIntrospection } from '@exogee/graphweaver-builder';
 import ora from 'ora-classic';
 
-import { GRAPHWEAVER_TARGET_VERSION, MIKRO_ORM_TARGET_VERSION } from '../init/constants';
-import { promptForDatabaseOptions } from '../database';
+import { GRAPHWEAVER_TARGET_VERSION, MIKRO_ORM_TARGET_VERSION } from '../init/constants.js';
+import { promptForDatabaseOptions } from '../database.js';
 
 const createDirectories = (dirPath: string) => {
 	const directories = dirPath.split(path.sep);
@@ -31,8 +31,7 @@ export const isIntrospectionError = (
 
 const checkForMissingDependencies = (source: Source) => {
 	// We want to read the package.json of gw app so we can ignore this error
-	// eslint-disable-next-line @typescript-eslint/no-require-imports
-	const packageJson = require(path.join(process.cwd(), 'package.json'));
+	const packageJson = JSON.parse(readFileSync(path.join(process.cwd(), 'package.json'), 'utf8'));
 	const dependencies = Object.keys(packageJson.dependencies ?? {});
 
 	// These dependencies are required to run the introspection.

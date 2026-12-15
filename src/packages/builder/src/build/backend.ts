@@ -9,13 +9,14 @@ import {
 	baseEsbuildConfig,
 	buildOutputPathFor,
 	checkPackageForNativeModules,
+	copyWasmFilesNextToBundle,
 	checkTypescriptTypes,
 	getBackendEntryMode,
 	getExternalModules,
 	inputPathFor,
 	makeAllPackagesExternalPlugin,
-} from '../util';
-import { generateStaticTrustedDocuments } from '../trusted-documents';
+} from '../util.js';
+import { generateStaticTrustedDocuments } from '../trusted-documents/index.js';
 
 export type BuildBackendOptions = {
 	/**
@@ -99,6 +100,9 @@ export const buildBackend = async ({ onDevBundleReady }: BuildBackendOptions = {
 					plugins: [
 						// Native modules are not yet supported.
 						checkPackageForNativeModules(),
+
+						// WebAssembly files that bundled packages load from beside themselves.
+						copyWasmFilesNextToBundle(),
 
 						// In non-lambda mode, the built output needs to actually start the server instead of just defining a function.
 						// We don't do this in the .graphweaver build above because we don't want to start the server in our .graphweaver

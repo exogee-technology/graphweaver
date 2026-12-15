@@ -2,15 +2,15 @@ import { BackendProvider, ResolverOptions, graphweaverMetadata } from '@exogee/g
 import otpGenerator from 'otp-generator';
 import ms, { StringValue } from 'ms';
 import { logger, safeErrorLog } from '@exogee/logger';
-import { AuthenticationError, ForbiddenError } from '../../graphql-errors';
+import { AuthenticationError, ForbiddenError } from '../../graphql-errors.js';
 
-import { AuthenticationMethod, AuthenticationType, AuthorizationContext } from '../../types';
-import { AuthenticationBaseEntity } from '../entities';
-import { Token } from '../entities/token';
-import { AuthTokenProvider } from '../token';
-import { ChallengeError } from '../../errors';
-import { BaseAuthMethod } from './base-auth-method';
-import { handleLogOnDidResolveOperation } from './utils';
+import { AuthenticationMethod, AuthenticationType, AuthorizationContext } from '../../types.js';
+import { AuthenticationBaseEntity } from '../entities/index.js';
+import { Token } from '../entities/token.js';
+import { AuthTokenProvider } from '../token/index.js';
+import { ChallengeError } from '../../errors.js';
+import { BaseAuthMethod } from './base-auth-method.js';
+import { handleLogOnDidResolveOperation } from './utils.js';
 
 export interface OneTimePasswordData {
 	code: string;

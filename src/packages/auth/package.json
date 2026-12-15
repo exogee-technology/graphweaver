@@ -1,6 +1,7 @@
 {
 	"name": "@exogee/graphweaver-auth",
 	"version": "3.0.0",
+	"type": "module",
 	"description": "Row-Level Security support for @exogee/graphweaver",
 	"license": "Apache-2.0",
 	"repository": {

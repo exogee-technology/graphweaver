@@ -1,6 +1,7 @@
 {
 	"name": "@exogee/graphweaver-storage-provider",
 	"version": "3.0.0",
+	"type": "module",
 	"description": "Graphweaver Storage Provider Package",
 	"license": "Apache-2.0",
 	"repository": {

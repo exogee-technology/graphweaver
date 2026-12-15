@@ -2,6 +2,8 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { exec } from 'promisify-child-process';
 
+import { writePnpmWorkspace } from './pnpm-workspace';
+
 async function removeDirectory(directoryPath: string) {
 	if (fs.existsSync(directoryPath)) {
 		await fs.promises.rm(directoryPath, { recursive: true });
@@ -26,6 +28,7 @@ async function main() {
 
 		// Copy the auth example over for testing
 		await execAsync('cp -r ../../examples/auth-zero ./app');
+		await writePnpmWorkspace('./app');
 
 		// Update to use the local dependencies
 		process.chdir('./app');
@@ -55,7 +58,7 @@ async function main() {
 		await fs.promises.writeFile(packageJsonPath, JSON.stringify(packageJson, null, 2));
 
 		await execAsync('pwd');
-		await execAsync('pnpm i --ignore-workspace --no-lockfile');
+		await execAsync('pnpm i --no-lockfile');
 
 		const tsJson = JSON.parse(await fs.promises.readFile('tsconfig.json', 'utf-8'));
 		delete tsJson.references;

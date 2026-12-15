@@ -1,7 +1,7 @@
 import { RelationshipType } from '@exogee/graphweaver';
 
-import { BaseEntity } from '../entities/base-entity';
-import { EntityConstructor } from '../entity-manager';
+import { BaseEntity } from '../entities/base-entity.js';
+import { EntityConstructor } from '../entity-manager.js';
 
 interface FieldOptions {
 	aliasName?: string;

@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll } from 'vitest';
-import { extractInitialQuerySegment, getDidResolveOperationItemsToLog } from './utils';
+import { extractInitialQuerySegment, getDidResolveOperationItemsToLog } from './utils.js';
 import { Kind, parse, print, Token } from 'graphql';
 import { graphweaverMetadata } from '@exogee/graphweaver';
 

@@ -12,13 +12,13 @@ import {
 	isPrimaryKeyOnly,
 	isSerializableGraphQLEntityClass,
 	isTransformableGraphQLEntityClass,
-} from '..';
-import { HookManager, hookManagerMap, HookRegister } from '../hook-manager';
-import { EntityMetadata, graphweaverMetadata, isEntityMetadata } from '../metadata';
-import { getFieldTypeWithMetadata } from '../schema-builder';
-import { BaseContext, CreateOrUpdateHookParams, Filter, GraphQLResolveInfo } from '../types';
+} from '../index.js';
+import { HookManager, hookManagerMap, HookRegister } from '../hook-manager.js';
+import { EntityMetadata, graphweaverMetadata, isEntityMetadata } from '../metadata.js';
+import { getFieldTypeWithMetadata } from '../schema-builder.js';
+import { BaseContext, CreateOrUpdateHookParams, Filter, GraphQLResolveInfo } from '../types.js';
 
-import { getGraphweaverMutationType } from './resolver.utils';
+import { getGraphweaverMutationType } from './resolver.utils.js';
 
 /**
  * Checks if a value is an object (and not null)
@@ -224,8 +224,7 @@ export const generateOperationBatches = async <G = unknown, D = unknown>(
 				if (isEntityMetadata(relatedEntityMetadata)) {
 					if (isSerializableGraphQLEntityClass(fieldType)) {
 						node[key as keyof typeof node] = fieldType.serialize({ value: childNode }) as
-							| G[keyof G]
-							| undefined;
+							G[keyof G] | undefined;
 					} else if (childNode === null) {
 						// Handle a many to one relationship being unlinked. We are clearing the foreign key, so nothing to do here
 					} else if (isLinking(relatedEntityMetadata, childNode)) {

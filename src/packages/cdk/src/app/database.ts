@@ -3,7 +3,7 @@ import * as rds from 'aws-cdk-lib/aws-rds';
 import * as ec2 from 'aws-cdk-lib/aws-ec2';
 import { Construct } from 'constructs';
 
-import { GraphweaverAppConfig } from './types';
+import { GraphweaverAppConfig } from './types.js';
 
 export class DatabaseStack extends cdk.NestedStack {
 	public readonly dbInstance: rds.DatabaseInstance;

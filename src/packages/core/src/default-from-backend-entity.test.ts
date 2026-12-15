@@ -1,11 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { BackendProvider, EntityMetadata } from '.';
+import { BackendProvider, EntityMetadata } from './index.js';
 import {
 	dataEntityForGraphQLEntity,
 	fromBackendEntity,
 	fromBackendEntityIfNeeded,
-} from './default-from-backend-entity';
+} from './default-from-backend-entity.js';
 
 class OrmTask {
 	id!: string;

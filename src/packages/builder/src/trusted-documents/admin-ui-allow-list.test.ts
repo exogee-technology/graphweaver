@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { buildSchema } from 'graphql';
 
-import { ADMIN_UI_ALLOW_LIST, generateTrustedDocuments, servesAdminUi } from './index';
+import { ADMIN_UI_ALLOW_LIST, generateTrustedDocuments, servesAdminUi } from './index.js';
 
 /**
  * The generator reaches for the project's `graphweaver-config`, for the developer's own

@@ -13,7 +13,7 @@ import {
 	AuthorizationContext,
 	MultiFactorAuthentication,
 	checkAuthentication,
-} from '..';
+} from '../index.js';
 
 const beforeRead = <G>(
 	mfa?: (params?: ReadHookParams<G, AuthorizationContext>) => MultiFactorAuthentication

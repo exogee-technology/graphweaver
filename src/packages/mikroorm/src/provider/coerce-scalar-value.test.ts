@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { coerceScalarValue } from './coerce-scalar-value';
+import { coerceScalarValue } from './coerce-scalar-value.js';
 
 const number = { runtimeType: 'number' } as const;
 const date = { runtimeType: 'Date' } as const;

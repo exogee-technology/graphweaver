@@ -1,5 +1,3 @@
-import './utils/change-tracker';
-
 import { AsyncLocalStorage } from 'node:async_hooks';
 import {
 	AnyEntity,
@@ -12,7 +10,7 @@ import {
 import { ReflectMetadataProvider } from '@mikro-orm/decorators/legacy';
 import { logger, safeErrorLog } from '@exogee/logger';
 
-import { loggableConnectionParams, mergeConnectionOptions } from './utils/connection-options';
+import { loggableConnectionParams, mergeConnectionOptions } from './utils/connection-options.js';
 
 import type { EntityManager as PgEntityManager, PostgreSqlDriver } from '@mikro-orm/postgresql';
 import type { EntityManager as MyEntityManager, MySqlDriver } from '@mikro-orm/mysql';

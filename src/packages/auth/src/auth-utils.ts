@@ -6,17 +6,20 @@ import {
 	isEntityMetadata,
 } from '@exogee/graphweaver';
 import { logger, safeErrorLog } from '@exogee/logger';
-import { ForbiddenError } from './graphql-errors';
+import { ForbiddenError } from './graphql-errors.js';
 
-import { getAuthorizationContext, getRolesFromAuthorizationContext } from './authorization-context';
-import { FieldLocation, RestrictedFieldError } from './errors';
+import {
+	getAuthorizationContext,
+	getRolesFromAuthorizationContext,
+} from './authorization-context.js';
+import { FieldLocation, RestrictedFieldError } from './errors.js';
 import {
 	AclMap,
 	buildAccessControlEntryForUser,
 	buildFieldAccessControlEntryForUser,
 	accessFilterHasUnsetValues,
 	evaluateAccessControlValue,
-} from './helper-functions';
+} from './helper-functions.js';
 import {
 	AccessControlList,
 	AccessType,
@@ -24,7 +27,7 @@ import {
 	BASE_ROLE_EVERYONE,
 	ConsolidatedAccessControlEntry,
 	ConsolidatedAccessControlValue,
-} from './types';
+} from './types.js';
 
 export const GENERIC_AUTH_ERROR_MESSAGE = 'Forbidden';
 

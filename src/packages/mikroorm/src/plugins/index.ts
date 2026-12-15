@@ -1,1 +1,1 @@
-export { connectToDatabase } from './connect-to-database';
+export { connectToDatabase } from './connect-to-database.js';

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { Filter } from './types';
+import { Filter } from './types.js';
 
 type TestEntity = {
 	name: string;

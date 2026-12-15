@@ -7,7 +7,7 @@ import {
 import { GraphQLArmorConfig } from '@escape.tech/graphql-armor-types';
 import { BackendProvider, GraphweaverPlugin, Instrumentation } from '@exogee/graphweaver';
 
-import { CorsPluginOptions } from './apollo-plugins';
+import { CorsPluginOptions } from './apollo-plugins/index.js';
 import type {
 	FastifyHttp2Options,
 	FastifyHttp2SecureOptions,
@@ -84,8 +84,7 @@ export type TrustedDocumentAllowListFunction<TContext extends BaseContext> = (
 ) => TrustedDocumentAllowListValue | Promise<TrustedDocumentAllowListValue>;
 
 export type TrustedDocumentAllowList<TContext extends BaseContext> =
-	| TrustedDocumentAllowListValue
-	| TrustedDocumentAllowListFunction<TContext>;
+	TrustedDocumentAllowListValue | TrustedDocumentAllowListFunction<TContext>;
 
 export interface TrustedDocumentOptions<TContext extends BaseContext> {
 	/**

@@ -1,5 +1,5 @@
-import { Backend } from '.';
-import { MIKRO_ORM_TARGET_VERSION, graphweaverVersion } from './constants';
+import { Backend } from './index.js';
+import { MIKRO_ORM_TARGET_VERSION, graphweaverVersion } from './constants.js';
 
 export const packagesForBackend = (backend: Backend, version?: string): Record<string, string> => {
 	switch (backend) {

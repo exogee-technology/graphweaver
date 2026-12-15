@@ -12,14 +12,14 @@ import {
 	runWritableBeforeHooks,
 } from '@exogee/graphweaver';
 import { logger, safeErrorLog } from '@exogee/logger';
-import { AuthenticationError, ForbiddenError, ValidationError } from '../../graphql-errors';
+import { AuthenticationError, ForbiddenError, ValidationError } from '../../graphql-errors.js';
 
-import { AccessControlList, AuthorizationContext } from '../../types';
-import { ApiKeyEntity } from '../entities';
-import { hashPassword } from '../../utils/argon2id';
-import { AclMap } from '../../helper-functions';
-import { BaseAuthMethod } from './base-auth-method';
-import { handleLogOnDidResolveOperation } from './utils';
+import { AccessControlList, AuthorizationContext } from '../../types.js';
+import { ApiKeyEntity } from '../entities/index.js';
+import { hashPassword } from '../../utils/argon2id.js';
+import { AclMap } from '../../helper-functions.js';
+import { BaseAuthMethod } from './base-auth-method.js';
+import { handleLogOnDidResolveOperation } from './utils.js';
 
 @InputType(`ApiKeyInsertInput`)
 export class ApiKeyInputArgs<R> {

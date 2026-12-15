@@ -13,7 +13,7 @@ import {
 	TrustedDocumentManifest,
 	TrustedDocumentManifestEntry,
 	TrustedDocumentOptions,
-} from '../config';
+} from '../config.js';
 
 /**
  * The error code we reject with. Deliberately not `FORBIDDEN`: the auth plugin's

@@ -1,4 +1,4 @@
-import { Entity, Field } from '../decorators';
+import { Entity, Field } from '../decorators/index.js';
 
 @Entity('AdminUiFieldExtensionsMetadata', {
 	apiOptions: { excludeFromBuiltInOperations: true, excludeFromFederation: true },

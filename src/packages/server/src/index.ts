@@ -1,6 +1,6 @@
 export * from '@apollo/server';
-export * from './plugin-manager';
-export * from './apollo-plugins/apollo-plugin-manager';
-export * from './config';
+export * from './plugin-manager.js';
+export * from './apollo-plugins/apollo-plugin-manager.js';
+export * from './config.js';
 
-export { default } from './server';
+export { default } from './server.js';

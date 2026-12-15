@@ -8,7 +8,7 @@ import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import { graphweaverMetadata, ResolverOptions } from '@exogee/graphweaver';
 import { GraphQLJSON } from '@exogee/graphweaver-scalars';
 import { randomUUID } from 'crypto';
-import { MediaType } from './decorators/media-field';
+import { MediaType } from './decorators/media-field.js';
 
 export enum StorageType {
 	S3 = 's3',

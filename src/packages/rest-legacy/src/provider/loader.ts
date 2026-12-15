@@ -1,8 +1,8 @@
 import { RelationshipType } from '@exogee/graphweaver';
-import { BaseEntity, Relationship } from '../entities';
+import { BaseEntity, Relationship } from '../entities/index.js';
 import { logger } from '@exogee/logger';
 import DataLoader from 'dataloader';
-import { EntityConstructor, EntityManager } from '../entity-manager';
+import { EntityConstructor, EntityManager } from '../entity-manager.js';
 
 let loadOneLoaderMap: { [key: string]: DataLoader<string, any> } = {};
 

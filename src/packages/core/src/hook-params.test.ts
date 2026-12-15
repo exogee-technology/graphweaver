@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, test } from 'vitest';
 
-import { Entity } from './decorators/entity';
-import { HookRegister, hookManagerMap } from './hook-manager';
-import { HookRegistration } from './metadata';
-import { CreateOrUpdateHookParams, ReadHookParams } from './types';
+import { Entity } from './decorators/entity.js';
+import { HookRegister, hookManagerMap } from './hook-manager.js';
+import { HookRegistration } from './metadata.js';
+import { CreateOrUpdateHookParams, ReadHookParams } from './types.js';
 
 // These tests are mostly about types: `tsc` checks the @ts-expect-error lines.
 

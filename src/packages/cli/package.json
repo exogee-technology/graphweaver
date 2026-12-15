@@ -1,6 +1,7 @@
 {
 	"name": "graphweaver",
 	"version": "3.0.0",
+	"type": "module",
 	"description": "A tool for managing, running, debugging and building Graphweaver projects",
 	"license": "Apache-2.0",
 	"repository": {
