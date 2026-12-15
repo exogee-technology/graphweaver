@@ -34,7 +34,7 @@
 	},
 	"devDependencies": {
 		"@types/node": "26.6.12",
-		"@types/react": "19.3.3",
+		"@types/react": "19.3.4",
 		"@types/react-dom": "19.3.0",
 		"graphweaver": "workspace:*",
 		"typescript": "7.0.2"

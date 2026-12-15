@@ -61,7 +61,7 @@
 		"@mantine/hooks": "9.9.1",
 		"@mantine/notifications": "9.9.1",
 		"@okta/okta-auth-js": "8.0.1",
-		"@types/react": "19.3.3",
+		"@types/react": "19.3.4",
 		"@types/react-dom": "19.3.0",
 		"dayjs": "1.11.23",
 		"esbuild": "0.28.2",

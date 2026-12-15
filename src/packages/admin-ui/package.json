@@ -45,7 +45,7 @@
 		"wouter": "3.13.0"
 	},
 	"devDependencies": {
-		"@types/react": "19.3.3",
+		"@types/react": "19.3.4",
 		"@types/react-dom": "19.3.0",
 		"esbuild": "0.28.2",
 		"esbuild-plugin-copy": "2.1.1",
