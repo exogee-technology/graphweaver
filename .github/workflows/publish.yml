@@ -28,7 +28,7 @@ jobs:
           node-version: "26"
           registry-url: "https://registry.npmjs.org"
 
-      - uses: pnpm/setup@v3
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
           # Installs pnpm from src/package.json and runs pnpm install. Node.js comes from the
           # step above, which also sets up the registry for publishing.
