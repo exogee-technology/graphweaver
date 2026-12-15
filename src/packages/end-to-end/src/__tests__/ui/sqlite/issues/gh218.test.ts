@@ -23,6 +23,7 @@ test('Ensure filtering by multiple items works', async ({ page }) => {
 		'A Copland Celebration, Vol. I'
 	);
 
-	// And there should be exactly 5 rows in the table: one header, one footer, and 3 data rows.
-	await expect(page.getByTestId('table').getByRole('row')).toHaveCount(5);
+	// And there should be exactly 4 rows in the table: one header and 3 data rows. The table only
+	// has a footer row while it's loading.
+	await expect(page.getByTestId('table').getByRole('row')).toHaveCount(4);
 });
