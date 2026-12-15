@@ -1498,6 +1498,8 @@ export type Mutation = {
   deleteTrack?: Maybe<Scalars['Boolean']['output']>;
   /** Delete many Tracks with a filter. */
   deleteTracks?: Maybe<Scalars['Boolean']['output']>;
+  /** Sets the price of every track on an album, and returns the tracks. */
+  setAlbumPrice?: Maybe<Array<Maybe<Track>>>;
   /** Update a single Album. */
   updateAlbum?: Maybe<Album>;
   /** Update many Albums. */
@@ -1791,6 +1793,12 @@ export type MutationDeleteTracksArgs = {
 };
 
 
+export type MutationSetAlbumPriceArgs = {
+  albumId: Scalars['ID']['input'];
+  unitPrice: Scalars['Float']['input'];
+};
+
+
 export type MutationUpdateAlbumArgs = {
   input: AlbumUpdateInput;
 };
@@ -2032,6 +2040,8 @@ export type Query = {
   playlists?: Maybe<Array<Maybe<Playlist>>>;
   /** Get aggregated data for Playlists. */
   playlists_aggregate?: Maybe<AggregationResult>;
+  /** The tracks that have sold the most copies, best sellers first. */
+  topSellingTracks?: Maybe<Array<Maybe<Track>>>;
   /** Get a single TotalInvoicesByCustomer. */
   totalInvoicesByCustomer?: Maybe<TotalInvoicesByCustomer>;
   /** Get multiple TotalInvoicesByCustomers. */
@@ -2194,6 +2204,11 @@ export type QueryPlaylistsArgs = {
 
 export type QueryPlaylists_AggregateArgs = {
   filter?: InputMaybe<PlaylistsListFilter>;
+};
+
+
+export type QueryTopSellingTracksArgs = {
+  limit?: InputMaybe<Scalars['Float']['input']>;
 };
 
 
