@@ -2,6 +2,7 @@ import Graphweaver from '@exogee/graphweaver-server';
 import { MikroBackendProvider } from '@exogee/graphweaver-mikroorm';
 
 import './schema';
+import './custom-operations';
 
 import { traceConnection } from './database';
 import { Trace } from './entities';

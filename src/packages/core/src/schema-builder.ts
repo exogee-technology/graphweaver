@@ -61,8 +61,7 @@ import { GraphQLByte, ISODateStringScalar } from '@exogee/graphweaver-scalars';
 
 export type GraphweaverSchemaExtension = Readonly<GraphQLObjectTypeExtensions<any, any>> & {
 	graphweaverSchemaInfo:
-		| GraphweaverSchemaInfoExtensionWithSourceEntity
-		| GraphweaverOtherSchemaInfoExtension;
+		GraphweaverSchemaInfoExtensionWithSourceEntity | GraphweaverOtherSchemaInfoExtension;
 };
 
 export type GraphweaverOtherSchemaInfoExtension = {
@@ -936,7 +935,8 @@ class SchemaBuilderImplementation {
 					) as GraphQLInputType;
 				}
 
-				if (isArgMetadata(details) && !details.nullable) {
+				// Arguments are required unless they're marked nullable, which only the { type } form can do.
+				if (!isArgMetadata(details) || !details.nullable) {
 					inputType = nonNullInputType(inputType);
 				}
 
@@ -1051,7 +1051,7 @@ class SchemaBuilderImplementation {
 								...customQuery,
 								args: customArgs,
 								type: isList ? new GraphQLList(graphQLType) : graphQLType,
-								resolve: trace(resolvers.baseResolver(customQuery.resolver)),
+								resolve: trace(resolvers.customEntityResolver(customQuery.resolver, metadata)),
 								extensions: {
 									directives: customQuery.directives ?? {},
 								},
@@ -1261,7 +1261,7 @@ class SchemaBuilderImplementation {
 							...customMutation,
 							args: customArgs,
 							type: isList ? new GraphQLList(graphQLType) : graphQLType,
-							resolve: trace(resolvers.baseResolver(customMutation.resolver)),
+							resolve: trace(resolvers.customEntityResolver(customMutation.resolver, metadata)),
 							extensions: {
 								directives: customMutation.directives ?? {},
 							},

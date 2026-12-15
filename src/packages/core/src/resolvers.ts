@@ -28,7 +28,11 @@ import {
 import { traceSync, trace } from './open-telemetry';
 import { QueryManager } from './query-manager';
 import { applyDefaultValues, cleanFilter, hasId, isDefined, withTransaction } from './utils';
-import { dataEntityForGraphQLEntity, fromBackendEntity } from './default-from-backend-entity';
+import {
+	dataEntityForGraphQLEntity,
+	fromBackendEntity,
+	fromBackendEntityIfNeeded,
+} from './default-from-backend-entity';
 import {
 	getGraphweaverMutationType,
 	constructFilterForRelatedEntity,
@@ -54,6 +58,26 @@ export const baseResolver = (resolver: Resolver) => {
 			info,
 			source,
 		});
+	};
+};
+
+// Wraps a custom query or mutation that returns an entity type. Relationship fields on the result can
+// only be resolved if each entity has its data entity attached, so convert results that haven't been.
+export const customEntityResolver = (resolver: Resolver, entityMetadata: EntityMetadata) => {
+	const resolve = baseResolver(resolver);
+
+	return async (
+		source: Source,
+		args: any,
+		context: BaseContext,
+		info: GraphQLResolveInfo,
+		trace?: TraceOptions
+	) => {
+		const result = await resolve(source, args, context, info, trace);
+
+		return Array.isArray(result)
+			? result.map((entity) => fromBackendEntityIfNeeded(entityMetadata, entity))
+			: fromBackendEntityIfNeeded(entityMetadata, result);
 	};
 };
 

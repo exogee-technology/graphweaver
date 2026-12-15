@@ -327,17 +327,17 @@ export type Mutation = {
 
 
 export type MutationChallengePasswordArgs = {
-  password?: InputMaybe<Scalars['String']['input']>;
+  password: Scalars['String']['input'];
 };
 
 
 export type MutationCreateApiKeyArgs = {
-  input?: InputMaybe<ApiKeyInsertInput>;
+  input: ApiKeyInsertInput;
 };
 
 
 export type MutationCreateCredentialArgs = {
-  input?: InputMaybe<CredentialInsertInput>;
+  input: CredentialInsertInput;
 };
 
 
@@ -392,49 +392,49 @@ export type MutationDeleteTasksArgs = {
 
 
 export type MutationEnrolWalletArgs = {
-  token?: InputMaybe<Scalars['String']['input']>;
+  token: Scalars['String']['input'];
 };
 
 
 export type MutationLoginPasswordArgs = {
-  password?: InputMaybe<Scalars['String']['input']>;
-  username?: InputMaybe<Scalars['String']['input']>;
+  password: Scalars['String']['input'];
+  username: Scalars['String']['input'];
 };
 
 
 export type MutationPasskeyVerifyAuthenticationResponseArgs = {
-  authenticationResponse?: InputMaybe<PasskeyAuthenticationResponse>;
+  authenticationResponse: PasskeyAuthenticationResponse;
 };
 
 
 export type MutationPasskeyVerifyRegistrationResponseArgs = {
-  registrationResponse?: InputMaybe<PasskeyRegistrationResponse>;
+  registrationResponse: PasskeyRegistrationResponse;
 };
 
 
 export type MutationResetPasswordArgs = {
-  password?: InputMaybe<Scalars['String']['input']>;
-  token?: InputMaybe<Scalars['String']['input']>;
+  password: Scalars['String']['input'];
+  token: Scalars['String']['input'];
 };
 
 
 export type MutationSendLoginMagicLinkArgs = {
-  username?: InputMaybe<Scalars['String']['input']>;
+  username: Scalars['String']['input'];
 };
 
 
 export type MutationSendResetPasswordLinkArgs = {
-  username?: InputMaybe<Scalars['String']['input']>;
+  username: Scalars['String']['input'];
 };
 
 
 export type MutationUpdateApiKeyArgs = {
-  input?: InputMaybe<ApiKeyUpdateInput>;
+  input: ApiKeyUpdateInput;
 };
 
 
 export type MutationUpdateCredentialArgs = {
-  input?: InputMaybe<CredentialUpdateInput>;
+  input: CredentialUpdateInput;
 };
 
 
@@ -459,23 +459,23 @@ export type MutationUpdateTasksArgs = {
 
 
 export type MutationVerifyChallengeMagicLinkArgs = {
-  token?: InputMaybe<Scalars['String']['input']>;
+  token: Scalars['String']['input'];
 };
 
 
 export type MutationVerifyLoginMagicLinkArgs = {
-  token?: InputMaybe<Scalars['String']['input']>;
-  username?: InputMaybe<Scalars['String']['input']>;
+  token: Scalars['String']['input'];
+  username: Scalars['String']['input'];
 };
 
 
 export type MutationVerifyOtpChallengeArgs = {
-  code?: InputMaybe<Scalars['String']['input']>;
+  code: Scalars['String']['input'];
 };
 
 
 export type MutationVerifyWeb3ChallengeArgs = {
-  token?: InputMaybe<Scalars['String']['input']>;
+  token: Scalars['String']['input'];
 };
 
 export type PasskeyAuthenticationResponse = {
