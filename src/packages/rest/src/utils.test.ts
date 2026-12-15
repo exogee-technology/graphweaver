@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 
-import { inMemoryFilterFor } from './utils.js';
+import { inMemoryFilterFor, joinUrl } from './utils.js';
 import { EntityMetadata, GRAPHQL_MAX_INT } from '@exogee/graphweaver';
 
 class FakeUser {
@@ -377,5 +377,27 @@ describe('inMemoryFilterFor', () => {
 		expect(filter({ age: 5 })).toBe(false);
 		expect(filter({ bankBalance: 5n })).toBe(false);
 		expect(filter({})).toBe(false);
+	});
+});
+
+describe('joinUrl', () => {
+	it('keeps the // after the scheme', () => {
+		expect(joinUrl('https://swapi.info/api', 'people')).toBe('https://swapi.info/api/people');
+	});
+
+	it('joins several segments and tidies slashes between them', () => {
+		expect(joinUrl('https://example.com/api/', '/people/', '1')).toBe(
+			'https://example.com/api/people/1'
+		);
+	});
+
+	it('keeps the query string on the URL', () => {
+		expect(joinUrl('https://example.com/api?key=abc', 'people')).toBe(
+			'https://example.com/api/people?key=abc'
+		);
+	});
+
+	it('returns the base URL when there is no path to add', () => {
+		expect(joinUrl('https://example.com/api', '')).toBe('https://example.com/api');
 	});
 });
