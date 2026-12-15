@@ -6,7 +6,7 @@ import {
 	type Platform,
 	ReferenceKind,
 } from '@mikro-orm/core';
-import { SchemaEntityFile } from './files/schema-entity-file';
+import { SchemaEntityFile } from './files/schema-entity-file.js';
 
 const mockPlatform = {
 	getMappedType: () => ({

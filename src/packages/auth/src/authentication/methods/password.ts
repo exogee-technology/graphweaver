@@ -8,23 +8,23 @@ import {
 	graphweaverMetadata,
 	runWritableBeforeHooks,
 } from '@exogee/graphweaver';
-import { AuthenticationError, ForbiddenError, ValidationError } from '../../graphql-errors';
+import { AuthenticationError, ForbiddenError, ValidationError } from '../../graphql-errors.js';
 import { logger, safeErrorLog } from '@exogee/logger';
 
-import { UserProfile } from '../../user-profile';
-import { AccessControlList, AuthenticationMethod, AuthorizationContext } from '../../types';
-import { Credential, CredentialStorage, Token } from '../entities';
+import { UserProfile } from '../../user-profile.js';
+import { AccessControlList, AuthenticationMethod, AuthorizationContext } from '../../types.js';
+import { Credential, CredentialStorage, Token } from '../entities/index.js';
 import {
 	PasswordStrengthError,
 	defaultPasswordStrength,
 	handleLogOnDidResolveOperation,
 	runAfterHooks,
 	updatePasswordCredential,
-} from './utils';
-import { hashPassword, verifyPassword } from '../../utils/argon2id';
-import { AuthTokenProvider } from '../token';
-import { AclMap } from '../../helper-functions';
-import { BaseAuthMethod } from './base-auth-method';
+} from './utils.js';
+import { hashPassword, verifyPassword } from '../../utils/argon2id.js';
+import { AuthTokenProvider } from '../token/index.js';
+import { AclMap } from '../../helper-functions.js';
+import { BaseAuthMethod } from './base-auth-method.js';
 
 export enum PasswordOperation {
 	LOGIN = 'login',

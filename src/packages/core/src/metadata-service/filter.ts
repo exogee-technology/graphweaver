@@ -1,7 +1,7 @@
 import { GraphQLJSON } from '@exogee/graphweaver-scalars';
-import { Entity, Field } from '../decorators';
-import { graphweaverMetadata } from '../metadata';
-import { AdminUIFilterType } from '../types';
+import { Entity, Field } from '../decorators/index.js';
+import { graphweaverMetadata } from '../metadata.js';
+import { AdminUIFilterType } from '../types.js';
 
 graphweaverMetadata.collectEnumInformation({
 	name: 'AdminUiFilterType',

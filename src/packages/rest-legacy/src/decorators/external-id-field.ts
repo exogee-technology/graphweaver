@@ -10,8 +10,8 @@
 // This allows us to treat them consistently from an API standpoint
 // but actually store the values where they need to go.
 
-import { BaseEntity } from '../entities/base-entity';
-import { EntityConstructor } from '../entity-manager';
+import { BaseEntity } from '../entities/base-entity.js';
+import { EntityConstructor } from '../entity-manager.js';
 
 interface FieldOptions {
 	from?: string;

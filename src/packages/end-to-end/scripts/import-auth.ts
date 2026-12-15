@@ -2,6 +2,8 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { exec } from 'promisify-child-process';
 
+import { writePnpmWorkspace } from './pnpm-workspace';
+
 async function removeDirectory(directoryPath: string) {
 	if (fs.existsSync(directoryPath)) {
 		await fs.promises.rm(directoryPath, { recursive: true });
@@ -21,7 +23,7 @@ async function execAsync(command: string) {
 
 const getDependencyVersion = async (dependency: string) => {
 	const packageJson = JSON.parse(
-		await fs.promises.readFile(path.join(__dirname, '..', 'package.json'), 'utf-8')
+		await fs.promises.readFile(path.join(import.meta.dirname, '..', 'package.json'), 'utf-8')
 	);
 
 	if (!packageJson.dependencies?.[dependency]) {
@@ -38,6 +40,7 @@ async function main() {
 
 		// Copy the auth example over for testing
 		await execAsync('cp -r ../../examples/rest-with-auth ./app');
+		await writePnpmWorkspace('./app');
 
 		// Update to use the local dependencies
 		process.chdir('./app');
@@ -71,7 +74,7 @@ async function main() {
 		);
 		fs.mkdirSync('./databases');
 		await execAsync('pwd');
-		await execAsync('pnpm i --ignore-workspace --no-lockfile');
+		await execAsync('pnpm i --no-lockfile');
 
 		// On Windows, add a small delay to allow filesystem operations to complete
 		// This prevents race conditions with pnpm symlink creation

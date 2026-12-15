@@ -1,1 +1,1 @@
-export * from './analyse';
+export * from './analyse.js';

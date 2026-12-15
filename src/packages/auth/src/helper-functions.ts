@@ -1,6 +1,6 @@
 import { logger } from '@exogee/logger';
 import { Filter } from '@exogee/graphweaver';
-import { ForbiddenError } from './graphql-errors';
+import { ForbiddenError } from './graphql-errors.js';
 
 import {
 	AccessControlList,
@@ -17,11 +17,14 @@ import {
 	ListInputFilterArgs,
 	AccessControlEntry,
 	ConsolidatedFieldAccessControlEntry,
-} from './types';
-import { GENERIC_AUTH_ERROR_MESSAGE } from './auth-utils';
-import { ChallengeError } from './errors';
-import { getRulesForRoles } from './utils/get-rules-for-roles';
-import { getAuthorizationContext, getRolesFromAuthorizationContext } from './authorization-context';
+} from './types.js';
+import { GENERIC_AUTH_ERROR_MESSAGE } from './auth-utils.js';
+import { ChallengeError } from './errors.js';
+import { getRulesForRoles } from './utils/get-rules-for-roles.js';
+import {
+	getAuthorizationContext,
+	getRolesFromAuthorizationContext,
+} from './authorization-context.js';
 
 const DEFAULT_ADMIN_ROLE_NAME = 'ADMINISTRATOR';
 let administratorRoleName = DEFAULT_ADMIN_ROLE_NAME;

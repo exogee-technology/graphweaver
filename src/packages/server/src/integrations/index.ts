@@ -1,3 +1,3 @@
-export * from './azure';
-export * from './fastify';
-export * from './lambda';
+export * from './azure.js';
+export * from './fastify.js';
+export * from './lambda.js';

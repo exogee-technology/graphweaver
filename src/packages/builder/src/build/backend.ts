@@ -14,8 +14,8 @@ import {
 	getExternalModules,
 	inputPathFor,
 	makeAllPackagesExternalPlugin,
-} from '../util';
-import { generateStaticTrustedDocuments } from '../trusted-documents';
+} from '../util.js';
+import { generateStaticTrustedDocuments } from '../trusted-documents/index.js';
 
 export type BuildBackendOptions = {
 	/**

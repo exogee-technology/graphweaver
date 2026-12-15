@@ -1,2 +1,2 @@
-export * from './apollo-plugins';
-export * from './provider';
+export * from './apollo-plugins/index.js';
+export * from './provider/index.js';

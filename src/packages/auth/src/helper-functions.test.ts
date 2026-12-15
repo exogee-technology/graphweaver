@@ -4,8 +4,13 @@ import {
 	buildAccessControlEntryForUser,
 	buildFieldAccessControlEntryForUser,
 	getAdministratorRoleName,
-} from './helper-functions';
-import { AccessControlList, AccessType, AuthorizationContext, BASE_ROLE_EVERYONE } from './types';
+} from './helper-functions.js';
+import {
+	AccessControlList,
+	AccessType,
+	AuthorizationContext,
+	BASE_ROLE_EVERYONE,
+} from './types.js';
 
 describe('buildAccessControlEntryForUser', () => {
 	it('should return a simple read consolidated acl', () => {

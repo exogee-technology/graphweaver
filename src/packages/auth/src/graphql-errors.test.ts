@@ -1,9 +1,9 @@
 import { GraphQLError } from 'graphql';
 import { describe, expect, test } from 'vitest';
 
-import { ChallengeError, ErrorCodes, RestrictedFieldError, FieldLocation } from './errors';
-import { AuthenticationError, ForbiddenError, ValidationError } from './graphql-errors';
-import { AuthenticationMethod } from './types';
+import { ChallengeError, ErrorCodes, RestrictedFieldError, FieldLocation } from './errors.js';
+import { AuthenticationError, ForbiddenError, ValidationError } from './graphql-errors.js';
+import { AuthenticationMethod } from './types.js';
 
 describe('auth errors', () => {
 	test.each([

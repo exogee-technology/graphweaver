@@ -7,10 +7,14 @@ import type {
 } from '@mikro-orm/core';
 import { ReferenceKind, Utils } from '@mikro-orm/core';
 import pluralize from 'pluralize';
-import { identifierForEnumValue, pascalToCamelCaseString, pascalToKebabCaseString } from '../utils';
-import { BaseFile } from './base-file';
-import { DatabaseType } from '../../database';
-import { isEntityWithSinglePrimaryKey } from '../generate';
+import {
+	identifierForEnumValue,
+	pascalToCamelCaseString,
+	pascalToKebabCaseString,
+} from '../utils.js';
+import { BaseFile } from './base-file.js';
+import { DatabaseType } from '../../database.js';
+import { isEntityWithSinglePrimaryKey } from '../generate.js';
 
 const friendlyNameForDatabaseType = (type: DatabaseType) => {
 	if (type === 'mssql') return 'SQL Server';

@@ -1,6 +1,6 @@
-import { Entity, Field } from '../decorators';
-import { AdminUiEntityMetadata } from './entity';
-import { AdminUiEnumMetadata } from './enum';
+import { Entity, Field } from '../decorators/index.js';
+import { AdminUiEntityMetadata } from './entity.js';
+import { AdminUiEnumMetadata } from './enum.js';
 
 @Entity('AdminUiMetadata', {
 	apiOptions: { excludeFromBuiltInOperations: true, excludeFromFederation: true },

@@ -1,6 +1,7 @@
 {
 	"name": "@exogee/graphweaver-mikroorm",
 	"version": "3.0.0",
+	"type": "module",
 	"description": "MikroORM backend for @exogee/graphweaver",
 	"license": "Apache-2.0",
 	"repository": {
@@ -12,11 +13,10 @@
 		"build": "npm run build:js && npm run build:types",
 		"build:js": "node build.js",
 		"build:types": "tsc --emitDeclarationOnly",
-		"generate:schema": "tsx ./src/utils/generate-db-schema.ts",
 		"package:pack": "pnpm pack",
 		"prettier": "prettier --write src/**/*.ts",
-		"test": "tsx scripts/check-mikro-overrides-match-installed-versions.ts && pnpm run:unit:tests",
-		"test-introspection": "tsx scripts/test-introspection.ts",
+		"test": "node scripts/check-mikro-overrides-match-installed-versions.ts && pnpm run:unit:tests",
+		"test-introspection": "node --import ../../scripts/esbuild-register.mjs scripts/test-introspection.ts",
 		"run:unit:tests": "vitest",
 		"version": "npm version --no-git-tag-version"
 	},
@@ -85,7 +85,6 @@
 		"glob": "15.0.3",
 		"graphql": "17.1.0",
 		"mikro-orm-sqlite-wasm": "workspace:*",
-		"tsx": "4.23.16",
 		"typescript": "7.0.2",
 		"vitest": "5.1.2"
 	},

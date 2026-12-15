@@ -41,10 +41,10 @@ import {
 	ConnectionOptions,
 	connectToDatabase,
 	DatabaseType,
-} from '..';
+} from '../index.js';
 
-import { OptimisticLockError, sanitiseFilterForLogging } from '../utils';
-import { assign } from './assign';
+import { OptimisticLockError, sanitiseFilterForLogging } from '../utils/index.js';
+import { assign } from './assign.js';
 
 type PostgresError = {
 	code: string;

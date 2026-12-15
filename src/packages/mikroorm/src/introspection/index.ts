@@ -1,5 +1,5 @@
-import { ConnectionOptions, DatabaseType } from '../database';
-import { generate, APIOptions } from './generate';
+import { ConnectionOptions, DatabaseType } from '../database.js';
+import { generate, APIOptions } from './generate.js';
 
 export const introspection = async (
 	databaseType: DatabaseType,

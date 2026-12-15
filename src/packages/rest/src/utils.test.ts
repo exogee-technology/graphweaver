@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 
-import { inMemoryFilterFor } from './utils';
+import { inMemoryFilterFor } from './utils.js';
 import { EntityMetadata, GRAPHQL_MAX_INT } from '@exogee/graphweaver';
 
 class FakeUser {

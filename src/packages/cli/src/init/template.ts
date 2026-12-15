@@ -1,12 +1,12 @@
 import { writeFileSync, mkdirSync } from 'fs';
-import { packagesForBackend } from './backend';
+import { packagesForBackend } from './backend.js';
 import {
 	graphweaverVersion,
 	GRAPHQL_TARGET_VERSION,
 	NODE_TYPES_TARGET_VERSION,
 	TYPESCRIPT_TARGET_VERSION,
-} from './constants';
-import { Backend } from '.';
+} from './constants.js';
+import { Backend } from './index.js';
 
 export const makePackageJson = (projectName: string, backends: Backend[], version?: string) => {
 	const backendPackages = Object.assign(
@@ -158,6 +158,25 @@ export const makeTsConfig = (projectName: string) => {
 export const makeReadme = (projectName: string) => {
 	const readme = `# ${projectName} Graphweaver Project`;
 	writeFileSync(`${projectName}/README.md`, readme);
+};
+
+// pnpm 11 and later fail an install when a dependency has an install script nobody has approved.
+// These are the ones Graphweaver's packages bring in, auth included. esbuild installs its binary,
+// and keccak and secp256k1 pick a prebuilt native module. The rest only print notices, check
+// versions or download what they'd download on first use anyway, so they stay off. npm and Yarn
+// ignore this file.
+export const makePnpmWorkspace = (projectName: string) => {
+	const pnpmWorkspace = `allowBuilds:
+  esbuild: true
+  keccak: true
+  secp256k1: true
+  '@apollo/protobufjs': false
+  browser-tabs-lock: false
+  es5-ext: false
+  protobufjs: false
+  serverless: false
+`;
+	writeFileSync(`${projectName}/pnpm-workspace.yaml`, pnpmWorkspace);
 };
 
 export const makeGitIgnore = (projectName: string) => {

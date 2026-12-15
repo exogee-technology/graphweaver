@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { createRequire } from 'node:module';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { GraphQLSchema } from 'graphql';
 import { loadDocuments } from '@graphql-tools/load';
 import { CodeFileLoader } from '@graphql-tools/code-file-loader';
@@ -15,10 +16,10 @@ import {
 	ExtractedDocument,
 	TrustedDocument,
 	TrustedDocumentError,
-} from './extract';
+} from './extract.js';
 
-export { TrustedDocumentError, buildTrustedDocuments, hashDocument } from './extract';
-export type { TrustedDocument } from './extract';
+export { TrustedDocumentError, buildTrustedDocuments, hashDocument } from './extract.js';
+export type { TrustedDocument } from './extract.js';
 
 /** The reserved list holding everything the Admin UI can send. */
 export const ADMIN_UI_ALLOW_LIST = 'admin-ui';
@@ -169,7 +170,7 @@ export const ADMIN_UI_PACKAGES = [
  * asking Node: Node also looks in `NODE_PATH`, which pnpm points at every package in its store.
  */
 export const findPackageDirectory = (name: string): string | undefined => {
-	for (const from of [process.cwd(), __dirname]) {
+	for (const from of [process.cwd(), path.dirname(fileURLToPath(import.meta.url))]) {
 		for (let directory = from; ; directory = path.dirname(directory)) {
 			const candidate = path.join(directory, 'node_modules', name);
 
@@ -215,8 +216,9 @@ export const loadPackageDocuments = async (name: string): Promise<ExtractedDocum
  */
 export const readAdminUiMetadata = async () => {
 	try {
-		// eslint-disable-next-line @typescript-eslint/no-require-imports
-		const corePath = require.resolve('@exogee/graphweaver', { paths: [process.cwd()] });
+		const corePath = createRequire(import.meta.url).resolve('@exogee/graphweaver', {
+			paths: [process.cwd()],
+		});
 		const { resolveAdminUiMetadata, hookManagerMap } = await import(pathToFileURL(corePath).href);
 
 		// If the project uses `@exogee/graphweaver-auth`, it will have registered an access control

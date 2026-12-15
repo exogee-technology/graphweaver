@@ -1,5 +1,5 @@
-import type { HookParams, TraceOptions } from './types';
-import { TraceMethod } from './open-telemetry';
+import type { HookParams, TraceOptions } from './types.js';
+import { TraceMethod } from './open-telemetry/index.js';
 
 export enum HookRegister {
 	BEFORE_CREATE = 'BEFORE_CREATE',

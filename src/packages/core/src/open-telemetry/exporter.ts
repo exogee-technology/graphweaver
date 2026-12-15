@@ -12,7 +12,7 @@ import {
 	suppressTracing,
 } from '@opentelemetry/core';
 
-import { BackendProvider } from '../types';
+import { BackendProvider } from '../types.js';
 
 export class JsonSpanExporter implements SpanExporter {
 	/**

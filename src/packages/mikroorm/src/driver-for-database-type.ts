@@ -1,6 +1,7 @@
+import { createRequire } from 'node:module';
 import type { Constructor, IDatabaseDriver } from '@mikro-orm/core';
 
-import type { DatabaseType } from './database';
+import type { DatabaseType } from './database.js';
 
 // The packages are optional peer dependencies, so they are only loaded for the database in use.
 // SQLite uses the WebAssembly driver, as Graphweaver apps do, so nothing needs a native module.
@@ -13,6 +14,5 @@ const driverPackages: Record<DatabaseType, { packageName: string; exportName: st
 
 export const driverForDatabaseType = (type: DatabaseType): Constructor<IDatabaseDriver> => {
 	const { packageName, exportName } = driverPackages[type];
-	// eslint-disable-next-line @typescript-eslint/no-require-imports
-	return require(packageName)[exportName];
+	return createRequire(import.meta.url)(packageName)[exportName];
 };

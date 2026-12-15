@@ -1,2 +1,2 @@
-export * from './storageProvider';
-export * from './decorators/media-field';
+export * from './storageProvider.js';
+export * from './decorators/media-field.js';

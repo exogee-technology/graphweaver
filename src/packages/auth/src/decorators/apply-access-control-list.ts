@@ -6,9 +6,14 @@ import {
 	ReadHookParams,
 	hookManagerMap,
 } from '@exogee/graphweaver';
-import { AccessType, AccessControlList, AuthorizationContext } from '../types';
-import { AclMap } from '../helper-functions';
-import { afterCreateOrUpdate, beforeDelete, beforeRead, beforeCreateOrUpdate } from './hooks/acl';
+import { AccessType, AccessControlList, AuthorizationContext } from '../types.js';
+import { AclMap } from '../helper-functions.js';
+import {
+	afterCreateOrUpdate,
+	beforeDelete,
+	beforeRead,
+	beforeCreateOrUpdate,
+} from './hooks/acl.js';
 import { apolloPluginManager, pluginManager } from '@exogee/graphweaver-server';
 
 interface AclRegistrationOptions {

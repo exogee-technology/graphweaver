@@ -9,10 +9,10 @@ import { logger, safeErrorLog } from '@exogee/logger';
 
 import type { Instrumentation } from '@opentelemetry/instrumentation';
 
-import { JsonSpanProcessor } from './exporter';
-import { BackendProvider, TraceOptions } from '../types';
-import { graphweaverMetadata } from '../metadata';
-import { Trace, addTraceEntityToSchema } from './entity';
+import { JsonSpanProcessor } from './exporter.js';
+import { BackendProvider, TraceOptions } from '../types.js';
+import { graphweaverMetadata } from '../metadata.js';
+import { Trace, addTraceEntityToSchema } from './entity.js';
 
 export interface TraceData {
 	id: string;

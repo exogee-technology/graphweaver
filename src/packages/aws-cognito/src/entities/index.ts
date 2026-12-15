@@ -1,2 +1,2 @@
-export * from './backend-entity';
-export * from './graphql-entity';
+export * from './backend-entity.js';
+export * from './graphql-entity.js';

@@ -12,9 +12,9 @@ import {
 import { logger } from '@exogee/logger';
 import { graphweaverMetadata } from '@exogee/graphweaver';
 
-import { ConnectionManager } from '../database';
-import { isEntityWithSinglePrimaryKey } from '../introspection/generate';
-import { coerceScalarValue } from './coerce-scalar-value';
+import { ConnectionManager } from '../database.js';
+import { isEntityWithSinglePrimaryKey } from '../introspection/generate.js';
+import { coerceScalarValue } from './coerce-scalar-value.js';
 
 interface AssignOptions {
 	// Whether this assign should be allowed to create new entities.

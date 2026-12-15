@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
+import { createRequire } from 'node:module';
 import { BuildOptions, PluginBuild, OnResolveArgs, OnLoadArgs } from 'esbuild';
 
 export interface AdditionalFunctionConfig {
@@ -90,8 +91,9 @@ export const getExternalModules = (): string[] => {
 
 	// The end user might explicitly require these, so we'll exclude them from the list of external modules.
 	const requiredModules = new Set([
-		// eslint-disable-next-line @typescript-eslint/no-require-imports
-		...Object.keys(require(path.join(process.cwd(), './package.json')).dependencies),
+		...Object.keys(
+			JSON.parse(fs.readFileSync(path.join(process.cwd(), './package.json'), 'utf8')).dependencies
+		),
 	]);
 
 	for (const value of requiredModules) {
@@ -175,14 +177,19 @@ export const addStartFunctionIfNeeded = () => ({
 		build.onLoad({ filter: /src\/backend\/index\.ts$/ }, async (args: OnLoadArgs) => {
 			const input = await fs.promises.readFile(args.path, 'utf8');
 
+			// Returning contents from onLoad makes esbuild read them as JavaScript unless we say
+			// otherwise, and type syntax such as `new Graphweaver<Context>()` is valid JavaScript
+			// that means something else entirely.
+			const loader = 'ts' as const;
+
 			// If the graphweaver app is a lambda or Azure function then there is nothing to change
 			if (input.includes('graphweaver.handler')) {
 				console.log('Lambda handler detected. No changes needed.');
-				return { contents: input };
+				return { contents: input, loader };
 			}
 			if (input.includes('graphweaver.azureHandler')) {
 				console.log('Azure handler detected. No changes needed.');
-				return { contents: input };
+				return { contents: input, loader };
 			}
 
 			// Otherwise this is a standalone instance so we need to start the server
@@ -195,15 +202,14 @@ export const addStartFunctionIfNeeded = () => ({
 					path: process.env.GRAPHWEAVER_API_PATH ?? '/',
 				});`;
 
-			return { contents: `${input}${startCommand}` };
+			return { contents: `${input}${startCommand}`, loader };
 		});
 	},
 });
 
 export const requireSilent = (module: string) => {
 	try {
-		// eslint-disable-next-line @typescript-eslint/no-require-imports
-		return require(module);
+		return createRequire(import.meta.url)(module);
 	} catch {
 		// If we are here we might not have the package installed so we'll just return an empty object.
 		return { browser: {}, peerDependencies: {}, dependencies: {} };

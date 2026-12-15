@@ -8,8 +8,8 @@ import {
 } from '@mikro-orm/core';
 import pluralize from 'pluralize';
 
-import { ConnectionManager, ConnectionOptions, DatabaseType } from '../database';
-import { driverForDatabaseType } from '../driver-for-database-type';
+import { ConnectionManager, ConnectionOptions, DatabaseType } from '../database.js';
+import { driverForDatabaseType } from '../driver-for-database-type.js';
 import {
 	DataEntityFile,
 	DataEntityIndexFile,
@@ -17,8 +17,8 @@ import {
 	SchemaEntityFile,
 	SchemaIndexFile,
 	DatabaseFile,
-} from './files';
-import { pascalToCamelCaseString } from './utils';
+} from './files/index.js';
+import { pascalToCamelCaseString } from './utils.js';
 
 const CONNECTION_MANAGER_ID = 'generate';
 

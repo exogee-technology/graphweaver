@@ -1,7 +1,7 @@
 import { buildSchema, graphql } from 'graphql';
 import { describe, expect, test } from 'vitest';
 
-import { ResolveTree, parseResolveInfo } from './parse-resolve-info';
+import { ResolveTree, parseResolveInfo } from './parse-resolve-info.js';
 
 const schema = buildSchema(`
 	interface Named { name: String }

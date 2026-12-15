@@ -10,7 +10,7 @@ import type {
 } from '@exogee/graphweaver';
 import { logger } from '@exogee/logger';
 import got, { Options as GotOptions, Method } from 'got-cjs';
-import { inMemoryFilterFor } from './utils';
+import { inMemoryFilterFor } from './utils.js';
 
 export type AccessorParams = {
 	filter?: Record<string, any>;

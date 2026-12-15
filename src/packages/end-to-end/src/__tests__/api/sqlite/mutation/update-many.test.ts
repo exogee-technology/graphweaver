@@ -1,5 +1,5 @@
 import { beforeEach, describe, test } from 'node:test';
-import request from 'supertest-graphql';
+import { request } from '../../../../request';
 import { config } from '../../../../config';
 import { resetDatabase } from '../../../../utils';
 import { Artist, UPDATE_MANY_ARTISTS } from '../../shared';

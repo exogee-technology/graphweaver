@@ -6,7 +6,7 @@ import * as s3 from 'aws-cdk-lib/aws-s3';
 import * as s3deploy from 'aws-cdk-lib/aws-s3-deployment';
 import { Construct } from 'constructs';
 
-import { GraphweaverAppConfig } from './types';
+import { GraphweaverAppConfig } from './types.js';
 
 export class WebsiteStack extends cdk.Stack {
 	public readonly distribution: cloudfront.Distribution;

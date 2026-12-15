@@ -1,3 +1,4 @@
+import { createRequire } from 'node:module';
 import * as cdk from 'aws-cdk-lib';
 import { AccessLogFormat, LambdaRestApi, LogGroupLogDestination } from 'aws-cdk-lib/aws-apigateway';
 import { Certificate } from 'aws-cdk-lib/aws-certificatemanager';
@@ -7,8 +8,8 @@ import { NodejsFunction } from 'aws-cdk-lib/aws-lambda-nodejs';
 import { LogGroup } from 'aws-cdk-lib/aws-logs';
 import { Construct } from 'constructs';
 
-import { DatabaseStack } from './database';
-import { GraphweaverAppConfig } from './types';
+import { DatabaseStack } from './database.js';
+import { GraphweaverAppConfig } from './types.js';
 
 export class LambdaStack extends cdk.NestedStack {
 	public readonly lambda: lambda.Function;
@@ -46,7 +47,7 @@ export class LambdaStack extends cdk.NestedStack {
 			runtime: config.lambda.runtime ?? lambda.Runtime.NODEJS_26_X,
 			handler: config.lambda.handler ?? 'index.handler',
 			entry: config.lambda.packageName
-				? require.resolve(config.lambda.packageName)
+				? createRequire(import.meta.url).resolve(config.lambda.packageName)
 				: config.lambda.buildPath,
 			bundling: {
 				externalModules: [

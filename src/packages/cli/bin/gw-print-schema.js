@@ -1,8 +1,7 @@
 #!/usr/bin/env node
-/* eslint-disable @typescript-eslint/no-require-imports */
-const utils = require('@graphql-tools/utils');
-const { writeFileSync } = require('fs');
-const path = require('path');
+import * as utils from '@graphql-tools/utils';
+import { writeFileSync } from 'node:fs';
+import path from 'node:path';
 
 const printSchema = async () => {
 	const buildDir = path.join('file://', process.cwd(), `./.graphweaver/backend/index.js`);

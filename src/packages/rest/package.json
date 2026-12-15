@@ -1,6 +1,7 @@
 {
 	"name": "@exogee/graphweaver-rest",
 	"version": "3.0.0",
+	"type": "module",
 	"description": "RESTful backend adapter for @exogee/graphweaver",
 	"license": "Apache-2.0",
 	"repository": {

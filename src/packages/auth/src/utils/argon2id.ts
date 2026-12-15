@@ -1,6 +1,12 @@
 // @ts-expect-error This file is the only one we need for the bundle
-import { argon2id, argon2Verify } from 'hash-wasm/dist/argon2.umd.min.js';
+import hashWasmArgon2 from 'hash-wasm/dist/argon2.umd.min.js';
 import crypto from 'crypto';
+
+// It's a UMD build, which Node loads as CommonJS, so the functions hang off the default export.
+const { argon2id, argon2Verify } = hashWasmArgon2 as Pick<
+	typeof import('hash-wasm'),
+	'argon2id' | 'argon2Verify'
+>;
 
 export const generateSalt = (): Uint8Array => {
 	const salt = new Uint8Array(16);
@@ -24,7 +30,7 @@ export const argon2IdOptions = {
 	iterations: 3,
 	memorySize: 65536,
 	hashLength: 32,
-	outputType: 'encoded',
+	outputType: 'encoded' as const,
 };
 
 // The defaults below are taken from the argon2 package

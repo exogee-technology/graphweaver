@@ -1,8 +1,8 @@
 export { GraphQLBigInt, GraphQLJSON, GraphQLJSONObject, GraphQLByte } from 'graphql-scalars';
 
-export * from './date';
-export * from './decimal';
-export * from './time';
-export * from './iso-string';
-export * from './nano-duration';
-export * from './nano-timestamp';
+export * from './date.js';
+export * from './decimal.js';
+export * from './time.js';
+export * from './iso-string.js';
+export * from './nano-duration.js';
+export * from './nano-timestamp.js';

@@ -10,7 +10,8 @@ import {
 	validate,
 	visit,
 } from 'graphql';
-import { addTypenameToDocument } from '@apollo/client/utilities';
+// Apollo Client 3 has no exports map, so Node needs the full path to the ES module.
+import { addTypenameToDocument } from '@apollo/client/utilities/index.js';
 import { normaliseDocument } from '@exogee/graphweaver-apollo-client/normalise';
 
 export type TrustedDocumentVariant = {

@@ -1,18 +1,18 @@
 import { BaseContext as ApolloBaseContext, ApolloServerPlugin } from '@apollo/server';
 import { Span, Tracer } from '@opentelemetry/api';
 import { GraphQLID, GraphQLResolveInfo, GraphQLScalarType, Source } from 'graphql';
-import { ResolveTree } from './utils/parse-resolve-info';
+import { ResolveTree } from './utils/parse-resolve-info.js';
 import { ComplexityEstimator } from 'graphql-query-complexity';
 import {
 	CellFormatOptions,
 	DetailPanelInputComponent,
 	DetailPanelInputComponentOption,
-} from './decorators';
-import { EntityMetadata } from './metadata';
+} from './decorators/index.js';
+import { EntityMetadata } from './metadata.js';
 
 export type { Instrumentation } from '@opentelemetry/instrumentation';
 export type { GraphQLResolveInfo } from 'graphql';
-export type { ArgumentSource, FieldsByTypeName, ResolveTree } from './utils/parse-resolve-info';
+export type { ArgumentSource, FieldsByTypeName, ResolveTree } from './utils/parse-resolve-info.js';
 
 export type BaseContext = object;
 
@@ -48,11 +48,13 @@ export type NumericOperator = 'gt' | 'gte' | 'lt' | 'lte';
 //   Else if the value in the field is a number, bigint or Date then apply the Numeric Operators from above.
 //   Else apply only the Base Operators and Array Operators from above
 export type FilterWithOperators<G> = {
-	[K in keyof G as G[K] extends string
-		? `${K & string}_${BaseOperator | ArrayOperator | StringOperator}`
-		: G[K] extends number | bigint | Date
-			? `${K & string}_${BaseOperator | ArrayOperator | NumericOperator}`
-			: `${K & string}_${BaseOperator | ArrayOperator}`]?: FilterValue<G[K]>;
+	[
+		K in keyof G as G[K] extends string
+			? `${K & string}_${BaseOperator | ArrayOperator | StringOperator}`
+			: G[K] extends number | bigint | Date
+				? `${K & string}_${BaseOperator | ArrayOperator | NumericOperator}`
+				: `${K & string}_${BaseOperator | ArrayOperator}`
+	]?: FilterValue<G[K]>;
 };
 
 export type FilterValue<T> = T | T[];
@@ -186,8 +188,10 @@ type CreateOrUpdateInputValue<T> =
  */
 export type CreateOrUpdateInput<G> = { [K in keyof G]?: CreateOrUpdateInputValue<G[K]> };
 
-export interface CreateOrUpdateHookParams<G, TContext = BaseContext>
-	extends HookParams<G, TContext> {
+export interface CreateOrUpdateHookParams<G, TContext = BaseContext> extends HookParams<
+	G,
+	TContext
+> {
 	args: { items: CreateOrUpdateInput<G>[] };
 }
 

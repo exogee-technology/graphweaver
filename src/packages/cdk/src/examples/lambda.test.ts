@@ -1,6 +1,6 @@
 import { describe, test } from 'vitest';
 import { Template } from 'aws-cdk-lib/assertions';
-import { graphweaverApp } from './lambda';
+import { graphweaverApp } from './lambda.js';
 import { Stack } from 'aws-cdk-lib';
 
 const websiteTemplate = Template.fromStack(graphweaverApp.website);

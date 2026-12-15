@@ -33,7 +33,7 @@ import { ObjMap } from 'graphql/jsutils/ObjMap';
 import { logger, safeErrorLog } from '@exogee/logger';
 import { printSchemaWithDirectives } from '@graphql-tools/utils';
 
-import { FieldMetadata, GetTypeFunction, ID, TypeValue } from './types';
+import { FieldMetadata, GetTypeFunction, ID, TypeValue } from './types.js';
 import {
 	ArgsMetadata,
 	EntityMetadata,
@@ -47,16 +47,16 @@ import {
 	isUnionMetadata,
 	MetadataType,
 	UnionMetadata,
-} from './metadata';
-import { trace } from './open-telemetry';
-import * as resolvers from './resolvers';
+} from './metadata.js';
+import { trace } from './open-telemetry/index.js';
+import * as resolvers from './resolvers.js';
 import {
 	allOperations,
 	arrayOperations,
 	basicOperations,
 	likeOperations,
 	mathOperations,
-} from './operations';
+} from './operations.js';
 import { GraphQLByte, ISODateStringScalar } from '@exogee/graphweaver-scalars';
 
 export type GraphweaverSchemaExtension = Readonly<GraphQLObjectTypeExtensions<any, any>> & {

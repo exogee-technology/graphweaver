@@ -1,7 +1,7 @@
 import { ApolloServer } from '@apollo/server';
 import { handlers, startServerAndCreateLambdaHandler } from '@as-integrations/aws-lambda';
 import { GraphweaverPlugin } from '@exogee/graphweaver';
-import { onRequestWrapper } from './utils';
+import { onRequestWrapper } from './utils.js';
 import { logger } from '@exogee/logger';
 
 export const startServerless = ({

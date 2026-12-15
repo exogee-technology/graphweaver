@@ -1,6 +1,7 @@
 {
 	"name": "@exogee/graphweaver-builder",
 	"version": "3.0.0",
+	"type": "module",
 	"description": "A tool for building and running Graphweaver projects",
 	"license": "Apache-2.0",
 	"repository": {
@@ -14,7 +15,7 @@
 		"build:types": "tsc --emitDeclarationOnly",
 		"package:pack": "pnpm pack",
 		"prettier": "prettier --write .",
-		"postinstall": "node build.js",
+		"prepare": "node build.js",
 		"version": "npm version --no-git-tag-version",
 		"test": "vitest"
 	},

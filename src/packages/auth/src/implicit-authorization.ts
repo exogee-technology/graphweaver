@@ -1,6 +1,6 @@
 import { graphweaverMetadata } from '@exogee/graphweaver';
-import { registerAccessControlListHook } from './decorators';
-import { AclMap } from './helper-functions';
+import { registerAccessControlListHook } from './decorators/index.js';
+import { AclMap } from './helper-functions.js';
 
 let implicitAllow = false;
 

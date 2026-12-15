@@ -22,10 +22,10 @@ import {
 	getACL,
 	getAccessFilter,
 	isPopulatedFilter,
-} from '../../auth-utils';
-import { FieldLocation } from '../../errors';
-import { andFilters } from '../../helper-functions';
-import { AccessType, AuthorizationContext } from '../../types';
+} from '../../auth-utils.js';
+import { FieldLocation } from '../../errors.js';
+import { andFilters } from '../../helper-functions.js';
+import { AccessType, AuthorizationContext } from '../../types.js';
 
 const aggregatePattern = /_aggregate$/;
 

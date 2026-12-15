@@ -1,2 +1,2 @@
-export * from './provider';
-export * from './loader';
+export * from './provider.js';
+export * from './loader.js';

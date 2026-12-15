@@ -1,5 +1,5 @@
 import { config } from '@exogee/graphweaver-config';
-import { tryToResolvePath } from './util';
+import { tryToResolvePath } from './util.js';
 
 export const loadCsvExportOverrides = async (projectRoot: string) => {
 	try {

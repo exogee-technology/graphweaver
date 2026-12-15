@@ -1,9 +1,9 @@
 import { DirectiveLocation } from 'graphql';
 
-import { graphweaverMetadata } from '../metadata';
-import { LinkPurpose } from './enums';
-import { FieldSetGraphQLType, LinkImportGraphQLType } from './scalars';
-import { EXCLUDED_FROM_FEDERATION_ENTITY_FILTER } from './utils';
+import { graphweaverMetadata } from '../metadata.js';
+import { LinkPurpose } from './enums.js';
+import { FieldSetGraphQLType, LinkImportGraphQLType } from './scalars.js';
+import { EXCLUDED_FROM_FEDERATION_ENTITY_FILTER } from './utils.js';
 
 const addKeyDirective = () => {
 	// directive @key(fields: FieldSet!, resolvable: Boolean = true) repeatable on OBJECT | INTERFACE

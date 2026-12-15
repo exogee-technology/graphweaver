@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { mergeConnectionOptions, redactClientUrl } from './connection-options';
+import { mergeConnectionOptions, redactClientUrl } from './connection-options.js';
 
 const defaults = { host: 'localhost', port: 5432, dbName: 'graphweaver' };
 

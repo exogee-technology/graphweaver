@@ -1,11 +1,14 @@
 // @ts-expect-error This file is the only one we need for the bundle
-import { argon2id } from 'hash-wasm/dist/argon2.umd.min.js';
+import hashWasmArgon2 from 'hash-wasm/dist/argon2.umd.min.js';
 import { ConnectionManager } from '@exogee/graphweaver-mikroorm';
 import type { Kysely } from 'kysely';
 import crypto from 'crypto';
 
-import { DatabaseOptions } from './index';
-import { argon2IdOptions, closeConnection, openConnection } from './utils';
+import { DatabaseOptions } from './index.js';
+import { argon2IdOptions, closeConnection, openConnection } from './utils.js';
+
+// It's a UMD build, which Node loads as CommonJS, so the functions hang off the default export.
+const { argon2id } = hashWasmArgon2 as Pick<typeof import('hash-wasm'), 'argon2id'>;
 
 interface GenerateApiKeyOptions extends DatabaseOptions {
 	tableName: string;
@@ -20,6 +23,9 @@ const generateKeyAndSecret = async () => {
 	const { k: secretValue } = await crypto.subtle.exportKey('jwk', secretKey);
 
 	const generatedKey = crypto.randomUUID();
+
+	// An exported AES key always has `k`, but the JWK type has every member optional.
+	if (!secretValue) throw new Error('Unable to export the generated API key secret.');
 
 	return { key: generatedKey, secret: secretValue };
 };

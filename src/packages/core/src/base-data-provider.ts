@@ -1,5 +1,5 @@
-import { EntityMetadata } from './metadata';
-import { BackendProvider, BackendProviderConfig, Filter, PaginationOptions } from './types';
+import { EntityMetadata } from './metadata.js';
+import { BackendProvider, BackendProviderConfig, Filter, PaginationOptions } from './types.js';
 
 // ESLint, I know we have a lot of unused variables here, it's ok, they're just for reference.
 /* eslint-disable @typescript-eslint/no-unused-vars */

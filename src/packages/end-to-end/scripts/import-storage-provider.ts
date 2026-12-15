@@ -2,6 +2,8 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { exec } from 'promisify-child-process';
 
+import { writePnpmWorkspace } from './pnpm-workspace';
+
 async function removeDirectory(directoryPath: string) {
 	if (fs.existsSync(directoryPath)) {
 		await fs.promises.rm(directoryPath, { recursive: true });
@@ -26,6 +28,7 @@ async function main() {
 
 		// Copy the storage example over for testing
 		await execAsync('cp -r ../../examples/s3-storage ./app');
+		await writePnpmWorkspace('./app');
 
 		// Update to use the local dependencies
 		process.chdir('./app');
@@ -53,7 +56,7 @@ async function main() {
 		await fs.promises.writeFile(packageJsonPath, JSON.stringify(packageJson, null, 2));
 
 		await execAsync('pwd');
-		await execAsync('pnpm i --ignore-workspace --no-lockfile');
+		await execAsync('pnpm i --no-lockfile');
 
 		// On Windows, add a small delay to allow filesystem operations to complete
 		// This prevents race conditions with pnpm symlink creation

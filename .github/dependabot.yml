@@ -16,6 +16,10 @@ updates:
       time: "03:00"
       timezone: Australia/Sydney
     open-pull-requests-limit: 10
+    # pnpm won't install a version until it's been published for a day (its minimumReleaseAge),
+    # so there's no point proposing one sooner.
+    cooldown:
+      default-days: 1
     ignore:
       # We're staying on Apollo Client v3 for now; still take minor and patch updates.
       - dependency-name: "@apollo/client"

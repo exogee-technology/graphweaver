@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { cleanFilter } from './clean-filter';
+import { cleanFilter } from './clean-filter.js';
 
 describe('cleanFilter', () => {
 	it('should remove undefined values', () => {

@@ -1,6 +1,6 @@
 import { introspection } from '@exogee/graphweaver-mikroorm';
 
-import { DatabaseOptions } from '../auth';
+import { DatabaseOptions } from '../auth/index.js';
 
 export interface APIOptions {
 	clientGeneratedPrimaryKeys?: boolean;

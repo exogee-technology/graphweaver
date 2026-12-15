@@ -1,4 +1,4 @@
-import { DatabaseType } from '../../database';
+import { DatabaseType } from '../../database.js';
 
 export class DataSourceIndexFile {
 	constructor(protected readonly databaseType: DatabaseType) {}

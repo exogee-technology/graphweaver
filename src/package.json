@@ -3,14 +3,14 @@
 	"description": "Graphweaver: Quickly build a GraphQL server which connects to all your datasources",
 	"private": true,
 	"license": "Apache-2.0",
-	"packageManager": "pnpm@9.11.0",
+	"packageManager": "pnpm@12.29.0",
 	"repository": {
 		"type": "git",
 		"url": "https://github.com/exogee-technology/graphweaver.git"
 	},
 	"engines": {
 		"node": ">=26",
-		"pnpm": ">=9"
+		"pnpm": ">=12"
 	},
 	"scripts": {
 		"build": "concurrently \"pnpm build:types\" \"pnpm build:js\" && pnpm build:examples",
@@ -38,38 +38,11 @@
 		"@bessonovs/set-project-references": "0.0.12",
 		"@types/node": "26.6.12",
 		"concurrently": "10.1.0",
+		"esbuild": "0.28.2",
 		"oxlint": "1.97.0",
 		"oxlint-tsgolint": "7.0.2009",
 		"prettier": "3.10.2",
 		"turbo": "2.11.14",
 		"typescript": "7.0.2"
-	},
-	"pnpm": {
-		"overrides": {
-			"d3-color": "3.1.1",
-			"@babel/traverse": "7.29.18",
-			"@mikro-orm/core": "7.2.14",
-			"@mikro-orm/decorators": "7.2.14",
-			"@mikro-orm/sql": "7.2.14",
-			"@mikro-orm/mssql": "7.2.14",
-			"@mikro-orm/postgresql": "7.2.14",
-			"@mikro-orm/mysql": "7.2.14",
-			"@mikro-orm/sqlite": "7.2.14",
-			"graphql": "17.1.0"
-		},
-		"peerDependencyRules": {
-			"allowedVersions": {
-				"@as-integrations/aws-lambda>@apollo/server": "6",
-				"@as-integrations/azure-functions>@apollo/server": "6",
-				"@as-integrations/fastify>@apollo/server": "6",
-				"@escape.tech/graphql-armor>@apollo/server": "6"
-			},
-			"ignoreMissing": [
-				"serverless"
-			]
-		},
-		"neverBuiltDependencies": [
-			"better-sqlite3"
-		]
 	}
 }

@@ -29,7 +29,7 @@ const loadProvider = async (env: Record<string, string | undefined>) => {
 	vi.stubEnv('AUTH_JWKS_URI', 'https://issuer.example/.well-known/jwks.json');
 	vi.stubEnv('AUTH_JWT_ALGORITHM', 'RS256');
 	for (const [key, value] of Object.entries(env)) vi.stubEnv(key, value ?? '');
-	const { AuthTokenProvider } = await import('./auth-token');
+	const { AuthTokenProvider } = await import('./auth-token.js');
 	return new AuthTokenProvider();
 };
 

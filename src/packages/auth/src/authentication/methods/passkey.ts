@@ -5,7 +5,7 @@ import {
 	verifyAuthenticationResponse,
 } from '@simplewebauthn/server';
 import { isoBase64URL } from '@simplewebauthn/server/helpers';
-import { AuthenticationError, ForbiddenError } from '../../graphql-errors';
+import { AuthenticationError, ForbiddenError } from '../../graphql-errors.js';
 import { GraphQLJSON } from '@exogee/graphweaver-scalars';
 import type {
 	AuthenticationExtensionsClientOutputs,
@@ -21,10 +21,10 @@ import type {
 } from '@simplewebauthn/server';
 import { logger } from '@exogee/logger';
 
-import { AuthenticationMethod, AuthenticationType, AuthorizationContext } from '../../types';
-import { AuthenticationBaseEntity, Token } from '../entities';
-import { AuthTokenProvider } from '../token';
-import { ChallengeError } from '../../errors';
+import { AuthenticationMethod, AuthenticationType, AuthorizationContext } from '../../types.js';
+import { AuthenticationBaseEntity, Token } from '../entities/index.js';
+import { AuthTokenProvider } from '../token/index.js';
+import { ChallengeError } from '../../errors.js';
 import {
 	BackendProvider,
 	Field,
@@ -34,7 +34,7 @@ import {
 	Sort,
 	graphweaverMetadata,
 } from '@exogee/graphweaver';
-import { BaseAuthMethod } from './base-auth-method';
+import { BaseAuthMethod } from './base-auth-method.js';
 
 // Kept as it was in @simplewebauthn/types, which SimpleWebAuthn 14 no longer publishes.
 export type PasskeyAuthenticatorTransportFuture =

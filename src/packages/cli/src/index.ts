@@ -9,11 +9,11 @@ import {
 	startBackend,
 	startFrontend,
 } from '@exogee/graphweaver-builder';
-import { Backend, init } from './init';
-import { initAuth, AuthMethod, authMethods } from './auth';
-import { importDataSource } from './import';
+import { Backend, init } from './init/index.js';
+import { initAuth, AuthMethod, authMethods } from './auth/index.js';
+import { importDataSource } from './import/index.js';
 import { version } from '../package.json';
-import { generateTypes, generateTypesAndTrustedDocuments, printSchema } from './tasks';
+import { generateTypes, generateTypesAndTrustedDocuments, printSchema } from './tasks.js';
 import * as path from 'path';
 import { config } from '@exogee/graphweaver-config';
 

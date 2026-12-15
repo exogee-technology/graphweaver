@@ -4,7 +4,7 @@ import fs from 'fs';
 import gql from 'graphql-tag';
 import { Jimp } from 'jimp';
 import path from 'path';
-import request from 'supertest-graphql';
+import { request } from '../../../../request';
 import { config } from '../../../../config';
 
 type Media = {
@@ -31,7 +31,7 @@ describe('Nested entities in custom operations', () => {
 				getUploadUrl( key: "${filename}" ) 
 			}
 		`);
-		const file = fs.readFileSync(path.join(__dirname, '../fixtures/pickle.png'));
+		const file = fs.readFileSync(path.join(import.meta.dirname, '../fixtures/pickle.png'));
 		const uploadUrl = newUpload.data?.getUploadUrl.url;
 		const uploadedFilename = newUpload.data?.getUploadUrl.filename;
 		if (!uploadUrl) {

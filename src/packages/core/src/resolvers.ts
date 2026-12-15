@@ -1,8 +1,8 @@
 import { GraphQLResolveInfo, Source, isListType, isObjectType } from 'graphql';
 import { logger } from '@exogee/logger';
 
-import { BaseContext, TraceOptions } from './types';
-import { ResolveTree, parseResolveInfo } from './utils/parse-resolve-info';
+import { BaseContext, TraceOptions } from './types.js';
+import { ResolveTree, parseResolveInfo } from './utils/parse-resolve-info.js';
 import {
 	AggregationResult,
 	AggregationType,
@@ -24,15 +24,21 @@ import {
 	isEntityMetadata,
 	isSerializableGraphQLEntityClass,
 	isTransformableGraphQLEntityClass,
-} from '.';
-import { traceSync, trace } from './open-telemetry';
-import { QueryManager } from './query-manager';
-import { applyDefaultValues, cleanFilter, hasId, isDefined, withTransaction } from './utils';
+} from './index.js';
+import { traceSync, trace } from './open-telemetry/index.js';
+import { QueryManager } from './query-manager.js';
+import {
+	applyDefaultValues,
+	cleanFilter,
+	hasId,
+	isDefined,
+	withTransaction,
+} from './utils/index.js';
 import {
 	dataEntityForGraphQLEntity,
 	fromBackendEntity,
 	fromBackendEntityIfNeeded,
-} from './default-from-backend-entity';
+} from './default-from-backend-entity.js';
 import {
 	getGraphweaverMutationType,
 	constructFilterForRelatedEntity,
@@ -40,7 +46,7 @@ import {
 	getIdValue,
 	getLoaderFilter,
 	ID,
-} from './utils/resolver.utils';
+} from './utils/resolver.utils.js';
 
 export const baseResolver = (resolver: Resolver) => {
 	return async (

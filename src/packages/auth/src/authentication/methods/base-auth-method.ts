@@ -10,13 +10,13 @@ import {
 import { logger } from '@exogee/logger';
 import { pluginManager, apolloPluginManager } from '@exogee/graphweaver-server';
 
-import { getRolesFromAuthorizationContext, RequestContext } from '../../authorization-context';
-import { authApolloPlugin } from '../apollo';
-import { getImplicitAllow } from '../../implicit-authorization';
-import { ApplyAccessControlList } from '../../decorators/apply-access-control-list';
-import { AclMap, buildFieldAccessControlEntryForUser } from '../../helper-functions';
-import { AccessType, AuthorizationContext, BASE_ROLE_EVERYONE } from '../../types';
-import { getACL } from '../../auth-utils';
+import { getRolesFromAuthorizationContext, RequestContext } from '../../authorization-context.js';
+import { authApolloPlugin } from '../apollo/index.js';
+import { getImplicitAllow } from '../../implicit-authorization.js';
+import { ApplyAccessControlList } from '../../decorators/apply-access-control-list.js';
+import { AclMap, buildFieldAccessControlEntryForUser } from '../../helper-functions.js';
+import { AccessType, AuthorizationContext, BASE_ROLE_EVERYONE } from '../../types.js';
+import { getACL } from '../../auth-utils.js';
 
 export class BaseAuthMethod {
 	constructor() {

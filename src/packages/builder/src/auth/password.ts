@@ -1,11 +1,14 @@
 // @ts-expect-error This file is the only one we need for the bundle
-import { argon2id } from 'hash-wasm/dist/argon2.umd.min.js';
+import hashWasmArgon2 from 'hash-wasm/dist/argon2.umd.min.js';
 import { ConnectionManager } from '@exogee/graphweaver-mikroorm';
 import type { Kysely } from 'kysely';
 import generatePassword from 'omgopass';
 
-import { DatabaseOptions } from './index';
-import { argon2IdOptions, closeConnection, openConnection } from './utils';
+import { DatabaseOptions } from './index.js';
+import { argon2IdOptions, closeConnection, openConnection } from './utils.js';
+
+// It's a UMD build, which Node loads as CommonJS, so the functions hang off the default export.
+const { argon2id } = hashWasmArgon2 as Pick<typeof import('hash-wasm'), 'argon2id'>;
 
 interface GenerateAdminPasswordOptions extends DatabaseOptions {
 	tableName: string;

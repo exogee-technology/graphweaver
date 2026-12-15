@@ -1,10 +1,10 @@
 import { GraphQLJSON } from '@exogee/graphweaver-scalars';
-import { DetailPanelInputComponentOption, Entity, Field } from '../decorators';
-import { graphweaverMetadata } from '../metadata';
-import { AdminUiFieldAttributeMetadata } from './field-attribute';
-import { AdminUiFieldExtensionsMetadata } from './field-extensions';
-import { AdminUiFieldFormatMetadata } from './field-format';
-import { AdminUiFilterMetadata } from './filter';
+import { DetailPanelInputComponentOption, Entity, Field } from '../decorators/index.js';
+import { graphweaverMetadata } from '../metadata.js';
+import { AdminUiFieldAttributeMetadata } from './field-attribute.js';
+import { AdminUiFieldExtensionsMetadata } from './field-extensions.js';
+import { AdminUiFieldFormatMetadata } from './field-format.js';
+import { AdminUiFilterMetadata } from './filter.js';
 
 graphweaverMetadata.collectEnumInformation({
 	name: 'DetailPanelInputComponentOption',

@@ -6,3 +6,38 @@ packages:
   - '!examples/federation/integration'
   - '!packages/end-to-end/app'
   - '!packages/end-to-end/local_modules/**'
+
+overrides:
+  d3-color: '3.1.1'
+  '@babel/traverse': '7.29.18'
+  '@mikro-orm/core': '7.2.14'
+  '@mikro-orm/decorators': '7.2.14'
+  '@mikro-orm/sql': '7.2.14'
+  '@mikro-orm/mssql': '7.2.14'
+  '@mikro-orm/postgresql': '7.2.14'
+  '@mikro-orm/mysql': '7.2.14'
+  '@mikro-orm/sqlite': '7.2.14'
+  graphql: '17.1.0'
+  # serverless-offline declares the Serverless Framework as a peer, but we only use it to emulate
+  # Lambda and never run serverless itself, so don't let pnpm install it.
+  'serverless-offline>serverless:peer': '-'
+
+peerDependencyRules:
+  allowedVersions:
+    '@as-integrations/aws-lambda>@apollo/server': '6'
+    '@as-integrations/azure-functions>@apollo/server': '6'
+    '@as-integrations/fastify>@apollo/server': '6'
+    '@escape.tech/graphql-armor>@apollo/server': '6'
+
+# Dependencies whose install scripts may run. pnpm fails the install on any that isn't listed.
+allowBuilds:
+  esbuild: true
+  # Pick a prebuilt native module, falling back to JavaScript.
+  keccak: true
+  secp256k1: true
+  # Only print notices or check versions.
+  '@apollo/protobufjs': false
+  browser-tabs-lock: false
+  es5-ext: false
+  protobufjs: false
+  better-sqlite3: false

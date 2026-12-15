@@ -1,2 +1,2 @@
-export * from './apply-access-control-list';
-export * from './apply-multi-factor-authentication';
+export * from './apply-access-control-list.js';
+export * from './apply-multi-factor-authentication.js';

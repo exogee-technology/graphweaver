@@ -1,11 +1,11 @@
 import { graphweaverMetadata } from '@exogee/graphweaver';
 
-import { ApolloError } from './graphql-errors';
-import { AuthenticationMethod } from './types';
-import { FieldDetails } from './auth-utils';
-import { unknownInputFieldError } from './unknown-input-field';
+import { ApolloError } from './graphql-errors.js';
+import { AuthenticationMethod } from './types.js';
+import { FieldDetails } from './auth-utils.js';
+import { unknownInputFieldError } from './unknown-input-field.js';
 
-export { AuthenticationError, ForbiddenError, ValidationError } from './graphql-errors';
+export { AuthenticationError, ForbiddenError, ValidationError } from './graphql-errors.js';
 
 export enum ErrorCodes {
 	CHALLENGE = 'CHALLENGE',

@@ -1,5 +1,5 @@
 import { Source } from 'graphql';
-import { EntityMetadata, FieldMetadata, Filter } from '.';
+import { EntityMetadata, FieldMetadata, Filter } from './index.js';
 
 // These are static methods you can implement on the entity class itself to nest objects.
 export interface SerializableGraphQLEntityClass<G = unknown, D = unknown> {

@@ -6,11 +6,11 @@ import {
 	hookManagerMap,
 } from '@exogee/graphweaver';
 import { logger, safeErrorLog } from '@exogee/logger';
-import { ApolloError, AuthenticationError } from '../../graphql-errors';
+import { ApolloError, AuthenticationError } from '../../graphql-errors.js';
 
-import { hashPassword } from '../../utils/argon2id';
-import { CredentialUpdateInput, CredentialInsertInput } from './password';
-import { CredentialStorage } from '../entities';
+import { hashPassword } from '../../utils/argon2id.js';
+import { CredentialUpdateInput, CredentialInsertInput } from './password.js';
+import { CredentialStorage } from '../entities/index.js';
 import { Kind, OperationDefinitionNode, print, stripIgnoredCharacters, visit } from 'graphql';
 
 // Define VariableValues type based on Apollo Server's definition since we can't import it from

@@ -1,5 +1,5 @@
 import { RelationshipType } from '@exogee/graphweaver';
-import { BaseEntity, RelationshipMap, Relationship } from './entities';
+import { BaseEntity, RelationshipMap, Relationship } from './entities/index.js';
 
 export interface EntityConstructor<T extends BaseEntity> {
 	new (_entity: any): T;

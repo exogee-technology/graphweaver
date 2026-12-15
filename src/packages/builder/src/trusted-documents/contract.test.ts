@@ -7,7 +7,7 @@ import { normaliseDocument } from '@exogee/graphweaver-apollo-client/normalise';
 
 import { enumerateAdminUiDocuments } from '@exogee/graphweaver-admin-ui-components/documents';
 
-import { buildTrustedDocuments, TrustedDocumentError } from './extract';
+import { buildTrustedDocuments, TrustedDocumentError } from './extract.js';
 
 /** The id a client works out for an operation it is about to send, as written. */
 const clientIdFor = (document: string) =>

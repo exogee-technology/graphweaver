@@ -5,9 +5,10 @@ import { build } from 'esbuild';
 import dotenv from 'dotenv';
 import os from 'os';
 
+// @serverless/utils has no exports map, so Node needs the file extension.
 // @ts-expect-error There are no types for this module, but we're not calling anything on it directly
 // so we don't actually care.
-import serverlessLogger from '@serverless/utils/log';
+import serverlessLogger from '@serverless/utils/log.js';
 // @ts-expect-error There are no types for this module either, but we're not calling anything on it directly
 // so we don't actually care.
 import logNode from 'log-node';
@@ -20,8 +21,8 @@ import {
 	devOutputPathFor,
 	checkPackageForNativeModules,
 	getExternalModules,
-} from '../util';
-import { generateStaticTrustedDocuments } from '../trusted-documents';
+} from '../util.js';
+import { generateStaticTrustedDocuments } from '../trusted-documents/index.js';
 
 import { config } from '@exogee/graphweaver-config';
 
@@ -198,7 +199,7 @@ export const startBackend = async (
 	// So we're going to just reach past serverless itself, and tell Serverless
 	// offline to run all by its lonesome, passing in just the config it needs.
 
-	// We also can't import this at the top because of a CJS / ESM mismatch.
+	// Loaded lazily because only the local Lambda emulation needs it.
 
 	// We don't have types for serverless offline and that's ok.
 	// eslint-disable-next-line @typescript-eslint/ban-ts-comment

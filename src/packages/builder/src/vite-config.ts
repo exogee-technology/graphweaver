@@ -2,6 +2,7 @@ import graphweaver from 'vite-plugin-graphweaver';
 import { config as getGraphweaverConfig } from '@exogee/graphweaver-config';
 
 import type { InlineConfig } from 'vite';
+import fs from 'fs';
 import path from 'path';
 
 export interface ViteConfigOptions {
@@ -19,8 +20,7 @@ export const viteConfig = async ({
 	backendUrl,
 	base = '/',
 }: ViteConfigOptions): Promise<InlineConfig> => {
-	// This needs to be ESM imported regardless of whether we're in CJS or ESM because the
-	// CJS entrypoint for vite has been deprecated.
+	// Loaded lazily so commands that never touch the Admin UI don't pay for loading Vite's plugins.
 	const { default: react } = await import('@vitejs/plugin-react');
 
 	// if config includes auth options then check that the auth package is installed
@@ -29,8 +29,9 @@ export const viteConfig = async ({
 	// Auth is optional, so we only need to check if it's enabled.
 	// If it is, we need to make sure the package is installed.
 	if (config.adminUI.auth?.primaryMethods) {
-		// eslint-disable-next-line @typescript-eslint/no-require-imports
-		const { dependencies } = require(path.join(process.cwd(), './package.json'));
+		const { dependencies } = JSON.parse(
+			fs.readFileSync(path.join(process.cwd(), './package.json'), 'utf8')
+		);
 		const packages = Object.keys(dependencies);
 		if (!packages.includes('@exogee/graphweaver-auth-ui-components')) {
 			throw new Error(

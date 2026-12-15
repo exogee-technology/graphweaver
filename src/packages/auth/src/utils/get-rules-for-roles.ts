@@ -4,7 +4,7 @@ import {
 	MultiFactorAuthentication,
 	MultiFactorAuthenticationOperationType,
 	MultiFactorAuthenticationRule,
-} from '../types';
+} from '../types.js';
 
 const writeOperations = new Set([
 	MultiFactorAuthenticationOperationType.CREATE,

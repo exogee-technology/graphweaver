@@ -1,7 +1,7 @@
 import { EntityMetadata } from '@mikro-orm/core';
-import { DatabaseType } from '../../database';
-import { isEntityWithSinglePrimaryKey } from '../generate';
-import { pascalToKebabCaseString } from '../utils';
+import { DatabaseType } from '../../database.js';
+import { isEntityWithSinglePrimaryKey } from '../generate.js';
+import { pascalToKebabCaseString } from '../utils.js';
 
 export class DataEntityIndexFile {
 	constructor(

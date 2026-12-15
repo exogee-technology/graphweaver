@@ -32,10 +32,10 @@ import type {
 	Platform,
 } from '@mikro-orm/core';
 import { BigIntType, ReferenceKind, UnknownType, Utils } from '@mikro-orm/core';
-import { DatabaseType } from '../../database';
-import { identifierForEnumValue, pascalToKebabCaseString } from '../utils';
-import { BaseFile } from './base-file';
-import { isEntityWithSinglePrimaryKey } from '../generate';
+import { DatabaseType } from '../../database.js';
+import { identifierForEnumValue, pascalToKebabCaseString } from '../utils.js';
+import { BaseFile } from './base-file.js';
+import { isEntityWithSinglePrimaryKey } from '../generate.js';
 
 export class DataEntityFile extends BaseFile {
 	protected readonly coreImports = new Set<string>();

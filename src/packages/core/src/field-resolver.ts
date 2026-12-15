@@ -1,6 +1,6 @@
 import { GraphQLArgument, GraphQLResolveInfo, Source } from 'graphql';
-import { BaseContext, TraceOptions } from './types';
-import { trace } from './open-telemetry';
+import { BaseContext, TraceOptions } from './types.js';
+import { trace } from './open-telemetry/index.js';
 
 const isObject = (value: unknown): value is Record<string, unknown> => {
 	return typeof value == 'object' && value !== null;

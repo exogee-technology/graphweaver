@@ -1,1 +1,1 @@
-export * from './memory-filter';
+export * from './memory-filter.js';

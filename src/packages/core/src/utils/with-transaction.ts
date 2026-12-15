@@ -1,4 +1,4 @@
-import { BackendProvider } from '../types';
+import { BackendProvider } from '../types.js';
 
 export const withTransaction = async <G>(
 	provider: BackendProvider<unknown>,

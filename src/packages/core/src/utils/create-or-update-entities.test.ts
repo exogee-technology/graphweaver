@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, test } from 'vitest';
 
-import { HookManager, HookRegister, hookManagerMap } from '../hook-manager';
-import { CreateOrUpdateHookParams } from '../types';
-import { runWritableBeforeHooks } from './create-or-update-entities';
+import { HookManager, HookRegister, hookManagerMap } from '../hook-manager.js';
+import { CreateOrUpdateHookParams } from '../types.js';
+import { runWritableBeforeHooks } from './create-or-update-entities.js';
 
 type Thing = { id?: string; name?: string };
 

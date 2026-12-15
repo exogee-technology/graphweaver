@@ -1,6 +1,6 @@
-import { HookFunction, hookManagerMap } from '../hook-manager';
-import { HookParams, BaseContext } from '../types';
-import { HookManager, HookRegister } from '../hook-manager';
+import { HookFunction, hookManagerMap } from '../hook-manager.js';
+import { HookParams, BaseContext } from '../types.js';
+import { HookManager, HookRegister } from '../hook-manager.js';
 
 export function Hook<G, P extends HookParams<G, BaseContext>>(
 	hookType: HookRegister,

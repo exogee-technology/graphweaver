@@ -1,5 +1,5 @@
 import { EntityMetadata } from '@mikro-orm/core';
-import { isEntityWithSinglePrimaryKey } from '../generate';
+import { isEntityWithSinglePrimaryKey } from '../generate.js';
 
 export class SchemaIndexFile {
 	constructor(protected readonly metadata: EntityMetadata<any>[]) {}

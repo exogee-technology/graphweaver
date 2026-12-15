@@ -1,18 +1,18 @@
 import ms, { StringValue } from 'ms';
-import { AuthenticationError } from '../../graphql-errors';
+import { AuthenticationError } from '../../graphql-errors.js';
 import { logger, safeErrorLog } from '@exogee/logger';
 import { randomUUID } from 'node:crypto';
 
-import { AuthenticationMethod, AuthorizationContext, JwtPayload } from '../../types';
-import { Token } from '../entities/token';
-import { UserProfile } from '../../user-profile';
-import { AuthTokenProvider } from '../token';
-import { requireEnvironmentVariable } from '../../helper-functions';
+import { AuthenticationMethod, AuthorizationContext, JwtPayload } from '../../types.js';
+import { Token } from '../entities/token.js';
+import { UserProfile } from '../../user-profile.js';
+import { AuthTokenProvider } from '../token/index.js';
+import { requireEnvironmentVariable } from '../../helper-functions.js';
 import { BackendProvider, ResolverOptions, graphweaverMetadata } from '@exogee/graphweaver';
-import { AuthenticationType } from '../../types';
-import { AuthenticationBaseEntity } from '../entities';
-import { BaseAuthMethod } from './base-auth-method';
-import { handleLogOnDidResolveOperation } from './utils';
+import { AuthenticationType } from '../../types.js';
+import { AuthenticationBaseEntity } from '../entities/index.js';
+import { BaseAuthMethod } from './base-auth-method.js';
+import { handleLogOnDidResolveOperation } from './utils.js';
 
 const config = {
 	rate: {

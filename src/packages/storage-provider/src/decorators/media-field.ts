@@ -6,7 +6,7 @@ import {
 	graphweaverMetadata,
 	Source,
 } from '@exogee/graphweaver';
-import { S3StorageProvider } from '../storageProvider';
+import { S3StorageProvider } from '../storageProvider.js';
 
 export interface MediaData {
 	filename: string;

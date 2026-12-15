@@ -2,8 +2,8 @@ import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { buildSchema, Kind, OperationDefinitionNode } from 'graphql';
 
-import { buildTrustedDocuments, ExtractedDocument } from './extract';
-import { ADMIN_UI_PACKAGES, findPackageDirectory, loadPackageDocuments } from './index';
+import { buildTrustedDocuments, ExtractedDocument } from './extract.js';
+import { ADMIN_UI_PACKAGES, findPackageDirectory, loadPackageDocuments } from './index.js';
 
 /**
  * These scan the Admin UI's packages as they're built in this repository, so they need a build
