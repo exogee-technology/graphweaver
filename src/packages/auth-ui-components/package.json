@@ -46,7 +46,7 @@
 		"@mantine/dates": "^9.7.0",
 		"@mantine/hooks": "^9.7.0",
 		"@mantine/notifications": "^9.7.0",
-		"@okta/okta-auth-js": "^7.9.0",
+		"@okta/okta-auth-js": "^7.9.0 || ^8.0.0",
 		"dayjs": "^1.11.0",
 		"formik": "^2.2.9",
 		"graphql": "^17.1.0",
