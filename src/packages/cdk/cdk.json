@@ -1,4 +1,4 @@
 {
-	"app": "esrun src/examples/ecs.ts",
+	"app": "node build.js && node lib/examples/ecs.js",
 	"requireApproval": "never"
 }

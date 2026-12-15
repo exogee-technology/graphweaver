@@ -5,14 +5,32 @@ import { build } from 'esbuild';
 import dotenv from 'dotenv';
 import os from 'os';
 
-// @serverless/utils has no exports map, so Node needs the file extension.
+import log from 'log';
 // @ts-expect-error There are no types for this module, but we're not calling anything on it directly
-// so we don't actually care.
-import serverlessLogger from '@serverless/utils/log.js';
-// @ts-expect-error There are no types for this module either, but we're not calling anything on it directly
 // so we don't actually care.
 import logNode from 'log-node';
 logNode();
+
+// Serverless offline logs through the utilities Serverless hands its plugins. We don't run
+// Serverless, so we give it loggers in the namespace Serverless uses, which log-node prints.
+// It only reports progress when running Lambdas in Docker, which we never do.
+const serverlessLog = log.get('serverless');
+const noop = () => {};
+const serverlessOfflineUtils = {
+	log: {
+		debug: serverlessLog.debug,
+		info: serverlessLog.info,
+		notice: serverlessLog.notice,
+		verbose: serverlessLog.info,
+		warning: serverlessLog.warning,
+		error: serverlessLog.error,
+	},
+	progress: {
+		get: () => ({ info: noop, notice: noop, update: noop, remove: noop }),
+		notice: noop,
+		remove: noop,
+	},
+};
 
 import {
 	baseEsbuildConfig,
@@ -246,7 +264,7 @@ export const startBackend = async (
 			printOutput: true,
 			reloadHandler: true,
 		},
-		serverlessLogger
+		serverlessOfflineUtils
 	);
 
 	console.log(`Backend Log Level: ${logLevel}`);
