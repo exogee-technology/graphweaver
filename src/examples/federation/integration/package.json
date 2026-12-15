@@ -10,6 +10,6 @@
 		"test:integration": "node integration-test.js"
 	},
 	"dependencies": {
-		"@apollo/federation-subgraph-compatibility": "2.2.2"
+		"@apollo/federation-subgraph-compatibility": "3.0.1"
 	}
 }
