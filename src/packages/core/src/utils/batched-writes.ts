@@ -407,7 +407,7 @@ const runNestedBeforeHooks = async <G = unknown, D = unknown>(
 
 	// Copy each item, as the write merges its result into the node, and the after hooks should
 	// see the items as they were written, the same as they do for the root entity.
-	operations.forEach(({ nodeId }, index) => nodes.set(nodeId, { ...items[index] }));
+	operations.forEach(({ nodeId }, index) => nodes.set(nodeId, { ...items[index] } as Partial<G>));
 
 	return {
 		hookManager,

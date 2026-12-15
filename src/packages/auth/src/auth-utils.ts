@@ -1,5 +1,6 @@
 import {
 	ArgumentSource,
+	CreateOrUpdateInput,
 	Filter,
 	graphweaverMetadata,
 	isEntityMetadata,
@@ -284,7 +285,7 @@ export async function checkEntityPermission<G = unknown, D = unknown>(
 export async function checkAuthorization<G = unknown>(
 	entityName: string,
 	id: string | number,
-	requestInput: Partial<G>,
+	requestInput: CreateOrUpdateInput<G>,
 	requiredPermission: AccessType,
 	transactional: boolean
 ) {

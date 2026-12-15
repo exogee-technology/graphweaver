@@ -178,7 +178,7 @@ export class ApiKey<R extends string> extends BaseAuthMethod {
 					key: item.key,
 					secret: secretHash,
 					...(Object.hasOwn(Object(item), 'revoked') ? { revoked: item.revoked } : {}),
-					...(Object.hasOwn(Object(item), 'roles') ? { roles: item.roles } : {}),
+					...(Object.hasOwn(Object(item), 'roles') ? { roles: item.roles as R[] } : {}),
 				});
 
 				const entities = await this.runAfterHooks(HookRegister.AFTER_CREATE, params, [newApiKey]);
@@ -235,7 +235,7 @@ export class ApiKey<R extends string> extends BaseAuthMethod {
 					...(item.key ? { key: item.key } : {}),
 					...(secretHash ? { secret: secretHash } : {}),
 					...(Object.hasOwn(Object(item), 'revoked') ? { revoked: item.revoked } : {}),
-					...(Object.hasOwn(Object(item), 'roles') ? { roles: item.roles } : {}),
+					...(Object.hasOwn(Object(item), 'roles') ? { roles: item.roles as R[] } : {}),
 				});
 
 				const [entity] = await this.runAfterHooks(HookRegister.AFTER_UPDATE, params, [newApiKey]);
