@@ -416,7 +416,15 @@ const DetailForm = ({
 	);
 };
 
+// The route only changes its params when another row is chosen, so the panel would stay mounted
+// with its open state and saved session state from the previous record. If a row is clicked while
+// the drawer is sliding out, that leaves the new record's drawer closed. Remount for each record.
 export const DetailPanel = () => {
+	const { id, entity } = useParams();
+	return <DetailPanelForRecord key={`${entity}/${id}`} />;
+};
+
+const DetailPanelForRecord = () => {
 	const [open, setOpen] = useState(false);
 	const [search, setSearchParams] = useSearchParams();
 
