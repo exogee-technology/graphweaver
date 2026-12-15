@@ -1,4 +1,3 @@
-import { createRequire } from 'node:module';
 import type { Constructor, IDatabaseDriver } from '@mikro-orm/core';
 
 import type { DatabaseType } from './database.js';
@@ -12,7 +11,12 @@ const driverPackages: Record<DatabaseType, { packageName: string; exportName: st
 	sqlite: { packageName: 'mikro-orm-sqlite-wasm', exportName: 'SqliteDriver' },
 };
 
-export const driverForDatabaseType = (type: DatabaseType): Constructor<IDatabaseDriver> => {
+// A dynamic import rather than createRequire(import.meta.url): Graphweaver apps bundle this package
+// into CommonJS, where import.meta is empty, and import() works in both.
+export const driverForDatabaseType = async (
+	type: DatabaseType
+): Promise<Constructor<IDatabaseDriver>> => {
 	const { packageName, exportName } = driverPackages[type];
-	return createRequire(import.meta.url)(packageName)[exportName];
+	const driverPackage = await import(packageName);
+	return driverPackage[exportName];
 };

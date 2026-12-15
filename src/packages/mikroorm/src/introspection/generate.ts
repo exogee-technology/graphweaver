@@ -185,7 +185,7 @@ const convertSchemaToMetadata = async (
 const openConnection = async (type: DatabaseType, options: ConnectionOptions) => {
 	await ConnectionManager.connect(CONNECTION_MANAGER_ID, {
 		mikroOrmConfig: {
-			driver: driverForDatabaseType(type),
+			driver: await driverForDatabaseType(type),
 			// The files we generate declare TypeScript enums for enum columns. MikroORM 7 defaults to
 			// 'dictionary', which names enum property types differently, so ask for the v6 behaviour.
 			entityGenerator: { enumMode: 'ts-enum' },

@@ -28,7 +28,7 @@ export const argon2IdOptions = {
 export const openConnection = async (type: DatabaseType, options: ConnectionOptions) => {
 	await ConnectionManager.connect('default', {
 		mikroOrmConfig: {
-			driver: driverForDatabaseType(type),
+			driver: await driverForDatabaseType(type),
 			...options.mikroOrmConfig,
 		},
 	});

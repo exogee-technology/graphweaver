@@ -54,6 +54,18 @@ export const baseEsbuildConfig: BuildOptions = {
 	target: ['node26'],
 	format: 'cjs',
 	keepNames: true,
+
+	// The bundle is CommonJS, where esbuild leaves import.meta empty, but much of what goes into it
+	// is ES modules that read it: Graphweaver's own packages, and OpenTelemetry's exporters, which
+	// call createRequire(import.meta.url) as they load. Point it at the bundle, as __filename does.
+	define: {
+		'import.meta.url': '__graphweaverImportMetaUrl',
+		'import.meta.dirname': '__dirname',
+		'import.meta.filename': '__filename',
+	},
+	banner: {
+		js: "var __graphweaverImportMetaUrl = require('node:url').pathToFileURL(__filename).href;",
+	},
 };
 
 export const getExternalModules = (): string[] => {

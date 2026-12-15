@@ -1,10 +1,11 @@
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { build } from 'esbuild';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
-import { addStartFunctionIfNeeded } from './util.js';
+import { addStartFunctionIfNeeded, baseEsbuildConfig } from './util.js';
 
 describe('addStartFunctionIfNeeded', () => {
 	let root: string;
@@ -64,5 +65,43 @@ describe('addStartFunctionIfNeeded', () => {
 
 		expect(output).toContain('new Graphweaver()');
 		expect(output).not.toContain('graphweaver.start(');
+	});
+});
+
+describe('baseEsbuildConfig', () => {
+	let root: string;
+
+	beforeEach(() => {
+		// Node reports __filename by its real path, and the temp directory is a symlink on macOS.
+		root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'graphweaver-builder-')));
+	});
+
+	afterEach(() => {
+		fs.rmSync(root, { recursive: true, force: true });
+	});
+
+	// OpenTelemetry's exporters do this as they load, and the bundle is CommonJS, where esbuild
+	// would otherwise leave import.meta empty and createRequire would throw.
+	test('gives ES modules a working import.meta in the CommonJS bundle', async () => {
+		fs.writeFileSync(
+			path.join(root, 'index.mjs'),
+			[
+				"import { createRequire } from 'node:module';",
+				'const require = createRequire(import.meta.url);',
+				"console.log(JSON.stringify({ path: typeof require('node:path').join, dirname: import.meta.dirname, filename: import.meta.filename }));",
+			].join('\n')
+		);
+
+		const outfile = path.join(root, 'bundle.js');
+		await build({
+			...baseEsbuildConfig,
+			sourcemap: false,
+			logLevel: 'silent',
+			entryPoints: [path.join(root, 'index.mjs')],
+			outfile,
+		});
+
+		const output = JSON.parse(execFileSync(process.execPath, [outfile], { encoding: 'utf8' }));
+		expect(output).toEqual({ path: 'function', dirname: root, filename: outfile });
 	});
 });
