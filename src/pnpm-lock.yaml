@@ -249,8 +249,8 @@ importers:
         specifier: 17.1.0
         version: 17.1.0
       graphql-scalars:
-        specifier: 1.26.0
-        version: 1.26.0(graphql@17.1.0)
+        specifier: 2.0.1
+        version: 2.0.1(graphql@17.1.0)
       graphweaver:
         specifier: workspace:*
         version: link:../../packages/cli
@@ -1880,8 +1880,8 @@ importers:
   packages/scalars:
     dependencies:
       graphql-scalars:
-        specifier: 1.26.0
-        version: 1.26.0(graphql@17.1.0)
+        specifier: 2.0.1
+        version: 2.0.1(graphql@17.1.0)
       luxon:
         specifier: 3.7.2
         version: 3.7.2
@@ -7342,8 +7342,8 @@ packages:
     peerDependencies:
       graphql: 17.1.0
 
-  graphql-scalars@1.26.0:
-    resolution: {integrity: sha512-o7BnU5yxAFUWTMKpC5yshB12DjzzoxLgEBO9OpOAcxodWrL3sPldD/fqVQoIfcqPH8OclyQilLtg3/7ZRqQUVQ==}
+  graphql-scalars@2.0.1:
+    resolution: {integrity: sha512-/BkY0J5/1L9e+mTfCTzmpV78mNh95ZpiJWfAkaIYHE5B7hrvgRpB5//rXVTFD1aaKGcRUCHj/vpNcgtrenwZNA==}
     engines: {node: '>=10'}
     peerDependencies:
       graphql: 17.1.0
@@ -16080,7 +16080,7 @@ snapshots:
       graphql: 17.1.0
       lodash.get: 4.4.2
 
-  graphql-scalars@1.26.0(graphql@17.1.0):
+  graphql-scalars@2.0.1(graphql@17.1.0):
     dependencies:
       graphql: 17.1.0
       tslib: 2.9.1
