@@ -16,9 +16,13 @@ import '@mantine/code-highlight/styles.layer.css';
 import '@mantine/notifications/styles.layer.css';
 import '@exogee/graphweaver-ui/styles.css';
 
+// main.css sets the root font size to 14px, but Mantine sizes its components in rem assuming 16px.
+// Scaling them back up keeps Mantine components at their intended size.
+const theme = { scale: 16 / 14 };
+
 createRoot(document.getElementById('root') as HTMLElement).render(
 	<React.StrictMode>
-		<GraphweaverUIProvider linkComponent={Link}>
+		<GraphweaverUIProvider linkComponent={Link} theme={theme}>
 			<ApolloProvider client={apolloClient}>
 				<Router />
 			</ApolloProvider>

@@ -1611,16 +1611,6 @@ export const trustedDocuments = {
 				"body": "query salesPerEmployee {\n  employees {\n    employeeId\n    firstName\n    lastName\n    customers {\n      customerId\n      invoices {\n        invoiceId\n        invoiceDate\n        total\n        __typename\n      }\n      __typename\n    }\n    __typename\n  }\n}",
 				"operationName": "salesPerEmployee",
 				"operationType": "query"
-			},
-			"7cc7bb46042dbcf1fe94ac27f60a5dfc3e90c8df2fe1da6c4ebe3959f820326f": {
-				"body": "query TraceViewerSpans($id: String!) {\n  traces(filter: { traceId: $id }, pagination: { orderBy: { timestamp: ASC } }) {\n    id\n    spanId\n    traceId\n    parentId\n    name\n    timestamp\n    duration\n    attributes\n  }\n}",
-				"operationName": "TraceViewerSpans",
-				"operationType": "query"
-			},
-			"39a8b7b008164c23d473da35fa96e8f42448022629c5fbe1f208d9eba1c0f7f3": {
-				"body": "query TraceViewerSpans($id: String!) {\n  traces(filter: { traceId: $id }, pagination: { orderBy: { timestamp: ASC } }) {\n    id\n    spanId\n    traceId\n    parentId\n    name\n    timestamp\n    duration\n    attributes\n    __typename\n  }\n}",
-				"operationName": "TraceViewerSpans",
-				"operationType": "query"
 			}
 		}
 	}

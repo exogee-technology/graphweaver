@@ -613,6 +613,8 @@ const DetailPanelForRecord = () => {
 				onExitTransitionEnd={onClose}
 				position="right"
 				size="min(500px, 100vw)"
+				padding={30}
+				classNames={{ title: styles.drawerTitle, body: styles.drawerBody }}
 				title={selectedEntity.name}
 			>
 				{loading ? (

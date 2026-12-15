@@ -83,3 +83,13 @@
 .relationshipLink:hover {
 	text-decoration: underline;
 }
+
+.drawerTitle {
+	font-size: 18px;
+	font-weight: 600;
+}
+
+/* Match the Mantine inputs (e.g. relationship pickers) to the 40px text inputs above. */
+.drawerBody :global(.mantine-Input-wrapper) {
+	--input-height-sm: 40px;
+}

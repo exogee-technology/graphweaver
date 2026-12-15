@@ -2,9 +2,33 @@
 	.container {
 		height: 100%;
 		overflow: auto;
-		border: 1px solid var(--gw-border-color);
-		border-radius: var(--mantine-radius-lg);
-		background-color: var(--gw-surface-color);
+		border: 1px solid var(--gw-table-border-color);
+		border-radius: 12px;
+		background-color: var(--gw-table-bg-color);
+	}
+
+	.table {
+		--table-striped-color: var(--gw-table-striped-color);
+		--table-highlight-on-hover-color: var(--gw-table-hover-color);
+		background-color: var(--gw-table-bg-color);
+	}
+
+	.table thead {
+		background-color: var(--gw-table-header-bg-color);
+	}
+
+	.table th {
+		height: 40px;
+		padding: 0 10px;
+		border-bottom: 1px solid var(--gw-table-border-color);
+		color: var(--gw-table-header-color);
+		font-weight: 500;
+		vertical-align: middle;
+	}
+
+	.table td {
+		padding: 0 10px;
+		vertical-align: middle;
 	}
 
 	.header {
@@ -40,7 +64,9 @@
 		white-space: nowrap;
 	}
 
-	.footer {
+	/* As specific as the th rule above, so the footer doesn't get its border. */
+	.table .footer {
 		height: 40px;
+		border-bottom: none;
 	}
 }
