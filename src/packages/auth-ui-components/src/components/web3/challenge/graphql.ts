@@ -15,7 +15,7 @@ export const ENROL_WALLET_MUTATION: DocumentNode = gql`
 `;
 
 export const CAN_ENROL_WALLET_QUERY: DocumentNode = gql`
-	query {
+	query canEnrolWallet {
 		canEnrolWallet
 	}
 `;

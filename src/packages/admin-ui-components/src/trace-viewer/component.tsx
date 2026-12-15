@@ -10,6 +10,22 @@ import type { Span } from '../utils';
 
 import styles from './styles.module.css';
 
+type RecordedRequest = { query?: string; variables?: string | Record<string, unknown> };
+
+/**
+ * The GraphQL request the trace's root span recorded, if it recorded one. Traces from requests
+ * the server couldn't read an operation out of have none.
+ */
+const recordedRequest = (body: unknown): RecordedRequest | undefined => {
+	if (typeof body !== 'string') return undefined;
+
+	try {
+		return JSON.parse(body) as RecordedRequest;
+	} catch {
+		return undefined;
+	}
+};
+
 export const TraceViewer = ({ traces }: { traces?: Span[] }) => {
 	const spans = traces || [];
 	const root = createTreeFromTrace(spans);
@@ -19,21 +35,27 @@ export const TraceViewer = ({ traces }: { traces?: Span[] }) => {
 	const minTimestamp = UnixNanoTimestamp.fromString(spans[0].timestamp);
 	const maxTimestamp = UnixNanoTimestamp.fromString(max.toString());
 
-	const graphql = JSON.parse(String(root.attributes.body)) as { query: string; variables: string };
+	const graphql = recordedRequest(root.attributes.body);
+
+	const spanList = (
+		<div className={styles.scrollContainer}>
+			<div className={styles.spanListContainer}>
+				<SpanView
+					key={root.spanId}
+					span={root}
+					minTimestamp={minTimestamp}
+					maxTimestamp={maxTimestamp}
+				/>
+			</div>
+		</div>
+	);
+
+	if (!graphql?.query) return spanList;
 
 	return (
 		<Splitter orientation="vertical" lineSize={20} className={styles.splitter}>
 			<Splitter.Pane defaultSize={60} max={80}>
-				<div className={styles.scrollContainer}>
-					<div className={styles.spanListContainer}>
-						<SpanView
-							key={root.spanId}
-							span={root}
-							minTimestamp={minTimestamp}
-							maxTimestamp={maxTimestamp}
-						/>
-					</div>
-				</div>
+				{spanList}
 			</Splitter.Pane>
 			<Splitter.Pane defaultSize={40} max={80}>
 				<Splitter lineSize={20} className={styles.splitter}>
@@ -41,7 +63,7 @@ export const TraceViewer = ({ traces }: { traces?: Span[] }) => {
 						<GraphQlViewer graphql={graphql.query} />
 					</Splitter.Pane>
 					<Splitter.Pane defaultSize={40} max={80}>
-						<JsonViewer text={graphql.variables} />
+						<JsonViewer text={graphql.variables ?? {}} />
 					</Splitter.Pane>
 				</Splitter>
 			</Splitter.Pane>

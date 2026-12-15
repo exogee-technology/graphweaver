@@ -56,16 +56,19 @@ const additionalDocumentsPathFor = (allowList: TrustedDocumentAllowList) =>
 	Array.isArray(allowList) ? undefined : allowList.additionalDocumentsPath;
 
 /** Scan a list's globs for `.graphql` files and `gql` tags in source files. */
-const loadFromPaths = async (paths: string[]): Promise<ExtractedDocument[]> => {
+const loadFromPaths = async (
+	paths: string[],
+	{ cwd = process.cwd(), ignore = [] as string[] } = {}
+): Promise<ExtractedDocument[]> => {
 	if (!paths.length) return [];
 
 	let sources;
 
 	try {
 		sources = await loadDocuments(paths, {
-			cwd: process.cwd(),
+			cwd,
 			loaders: [new GraphQLFileLoader(), new CodeFileLoader()],
-			ignore: ['**/node_modules/**'],
+			ignore: ['**/node_modules/**', ...ignore],
 		});
 	} catch (error: any) {
 		// Globs that match nothing throw rather than coming back empty. That's expected for the
@@ -127,7 +130,10 @@ const loadAdminUiDocuments = async (metadata: any): Promise<ExtractedDocument[]>
 		const { enumerateAdminUiDocuments } =
 			await import('@exogee/graphweaver-admin-ui-components/documents');
 
-		return enumerateAdminUiDocuments(metadata);
+		return enumerateAdminUiDocuments(metadata).map((document: ExtractedDocument) => ({
+			...document,
+			generated: true,
+		}));
 	} catch (error) {
 		console.warn(
 			'Could not enumerate the Admin UI documents, so they will not be in the trusted document manifest. The Admin UI will not work while trusted documents are enforced.',
@@ -135,6 +141,65 @@ const loadAdminUiDocuments = async (metadata: any): Promise<ExtractedDocument[]>
 		);
 		return [];
 	}
+};
+
+/**
+ * The packages the Admin UI is made of, and so every package whose code can send a document from
+ * the Admin UI.
+ *
+ * Documents written out in full in these packages - the trace viewer's query, each sign-in
+ * method's mutations - are found by scanning what the package ships, so they stay next to the
+ * code that sends them. Which of them get trusted is left to the schema, the same as for the
+ * generated documents: the trace viewer's query only validates when tracing is on, and a sign-in
+ * method's mutations only when that method is set up, so nothing is trusted that this API
+ * couldn't run anyway.
+ */
+export const ADMIN_UI_PACKAGES = [
+	'@exogee/graphweaver-admin-ui',
+	'@exogee/graphweaver-admin-ui-components',
+	'@exogee/graphweaver-auth-ui-components',
+];
+
+/**
+ * Where a package is installed: the project's own copy if it has one, otherwise the copy the
+ * builder depends on, which is the one `graphweaver build` bundles the Admin UI from. Undefined
+ * when it isn't installed at all, as the auth UI isn't in projects without auth.
+ *
+ * This looks in each `node_modules` up from those two places, the way Node does, rather than
+ * asking Node: Node also looks in `NODE_PATH`, which pnpm points at every package in its store.
+ */
+export const findPackageDirectory = (name: string): string | undefined => {
+	for (const from of [process.cwd(), __dirname]) {
+		for (let directory = from; ; directory = path.dirname(directory)) {
+			const candidate = path.join(directory, 'node_modules', name);
+
+			if (fs.existsSync(path.join(candidate, 'package.json'))) return fs.realpathSync(candidate);
+			if (path.dirname(directory) === directory) break;
+		}
+	}
+
+	return undefined;
+};
+
+/** Every document written out in the code a package publishes. */
+export const loadPackageDocuments = async (name: string): Promise<ExtractedDocument[]> => {
+	const directory = findPackageDirectory(name);
+	if (!directory) return [];
+
+	// Only what the package publishes. In this repository the package directory also holds its
+	// source and build tooling, none of which ships.
+	const { files } = JSON.parse(fs.readFileSync(path.join(directory, 'package.json'), 'utf8'));
+	const roots: string[] = Array.isArray(files) && files.length ? files : ['.'];
+
+	const documents = await loadFromPaths(
+		roots.map((root) => path.posix.join(root, '**/*.{js,mjs,cjs}')),
+		{ cwd: directory, ignore: ['**/*.test.*', '**/*.stories.*'] }
+	);
+
+	return documents.map(({ document, source }) => ({
+		document,
+		source: `${name}/${path.relative(directory, source)}`,
+	}));
 };
 
 /**
@@ -252,6 +317,14 @@ export const generateTrustedDocuments = async ({
 			.map((candidate) => path.join(candidate, '**/*.{ts,tsx,js,jsx,graphql,gql}'));
 
 		adminUiDocuments.push(...(await loadFromPaths(customPaths)));
+
+		// Only with a schema to check them against. Without one, every sign-in method's mutations
+		// would be trusted whether or not this API has that method.
+		if (schema) {
+			for (const name of ADMIN_UI_PACKAGES) {
+				adminUiDocuments.push(...(await loadPackageDocuments(name)));
+			}
+		}
 
 		if (adminUiDocuments.length) {
 			allowLists[ADMIN_UI_ALLOW_LIST] = buildTrustedDocuments(adminUiDocuments, schema, {

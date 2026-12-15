@@ -81,7 +81,7 @@ export class MagicLink extends BaseAuthMethod {
 
 		graphweaverMetadata.addMutation({
 			name: 'sendChallengeMagicLink',
-			getType: () => Token,
+			getType: () => Boolean,
 			resolver: this.sendChallengeMagicLink.bind(this),
 		});
 

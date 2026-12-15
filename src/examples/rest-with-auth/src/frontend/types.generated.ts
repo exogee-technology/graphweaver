@@ -305,7 +305,7 @@ export type Mutation = {
   passkeyVerifyAuthenticationResponse?: Maybe<Token>;
   passkeyVerifyRegistrationResponse?: Maybe<Scalars['Boolean']['output']>;
   resetPassword?: Maybe<Scalars['Boolean']['output']>;
-  sendChallengeMagicLink?: Maybe<Token>;
+  sendChallengeMagicLink?: Maybe<Scalars['Boolean']['output']>;
   sendLoginMagicLink?: Maybe<Scalars['Boolean']['output']>;
   sendOTPChallenge?: Maybe<Scalars['Boolean']['output']>;
   sendResetPasswordLink?: Maybe<Scalars['Boolean']['output']>;

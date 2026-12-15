@@ -18,7 +18,7 @@ export const graphweaver = new Graphweaver({
 	// the operation itself. The allow lists are configured in graphweaver-config.ts.
 	//
 	// With no `allowList` set, any document in the manifest is allowed, which is plain safelisting.
-	// See the rest-with-auth example for giving different clients different lists.
+	// See the microsoft-entra example for giving different clients different lists.
 	trustedDocuments: {
 		manifest: trustedDocuments,
 	},

@@ -22,9 +22,11 @@ export type EnumeratedDocument = {
  * can't be found by scanning source files. This walks the same generators the Admin UI itself
  * uses to produce the complete set, which the build then hashes into the `admin-ui` allow list.
  *
- * If you add a generator to `documents/`, add it here too - `enumerate.test.ts` fails if you
- * don't. The one deliberate omission is `fragmentForDisplayValueOfEntity`, which is only ever
- * handed to `apolloClient.readFragment` for a local cache read and never reaches the server.
+ * If you add a generator to `documents/`, add it here too - the builder's `admin-ui.test.ts`
+ * fails if you don't. Documents written out in full don't need to be here: the build finds those
+ * by scanning the Admin UI's packages. The one deliberate omission is
+ * `fragmentForDisplayValueOfEntity`, which is only ever handed to `apolloClient.readFragment` for a
+ * local cache read and never reaches the server.
  */
 export const enumerateAdminUiDocuments = (schema: Schema): EnumeratedDocument[] => {
 	const entitiesByName = new Map(schema.entities.map((entity) => [entity.name, entity]));

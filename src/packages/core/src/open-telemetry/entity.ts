@@ -40,7 +40,14 @@ export const addTraceEntityToSchema = () => {
 			fieldForDetailPanelNavigationId: 'traceId',
 			defaultFilter: {
 				parentId: null,
-				name_nin: ['GraphweaverMetadata', 'TracesList', 'trace', 'IntrospectionQuery'],
+				// The Admin UI's own trace list and trace viewer queries.
+				name_nin: [
+					'GraphweaverMetadata',
+					'TracesList',
+					'TraceViewerSpans',
+					'trace',
+					'IntrospectionQuery',
+				],
 			},
 			defaultSort: {
 				timestamp: Sort.DESC,

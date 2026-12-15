@@ -10,6 +10,7 @@ import { logger } from '@exogee/logger';
 
 import {
 	TrustedDocumentAllowListValue,
+	TrustedDocumentManifest,
 	TrustedDocumentManifestEntry,
 	TrustedDocumentOptions,
 } from '../config';
@@ -50,11 +51,22 @@ const reject = (message: string) =>
  * `operationName`, `variables` and `extensions` only, so a `documentId` sent at the top level of
  * the POST body - the graphql-over-http spelling - is dropped before any plugin sees it.
  */
-const documentIdFrom = (request: GraphQLRequest): string | undefined => {
-	const extensions = request.extensions as Record<string, any> | undefined;
+export const documentIdFromExtensions = (extensions: unknown): string | undefined => {
+	const candidate = extensions as Record<string, any> | undefined;
 
-	return extensions?.persistedQuery?.sha256Hash ?? extensions?.documentId;
+	return candidate?.persistedQuery?.sha256Hash ?? candidate?.documentId;
 };
+
+const documentIdFrom = (request: GraphQLRequest): string | undefined =>
+	documentIdFromExtensions(request.extensions);
+
+/** The body of every document in the manifest, by id, whichever list it's in. */
+export const trustedDocumentBodies = (manifest: TrustedDocumentManifest): Map<string, string> =>
+	new Map(
+		Object.values(manifest?.allowLists ?? {}).flatMap((documents) =>
+			Object.entries(documents).map(([documentId, entry]) => [documentId, entry.body])
+		)
+	);
 
 const allowListNames = (value: TrustedDocumentAllowListValue): string[] =>
 	typeof value === 'string' ? [value] : Array.isArray(value) ? value : [];

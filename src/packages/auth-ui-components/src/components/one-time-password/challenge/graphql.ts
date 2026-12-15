@@ -1,7 +1,7 @@
 import { DocumentNode, gql } from '@apollo/client';
 
 export const SEND_OTP_MUTATION: DocumentNode = gql`
-	mutation {
+	mutation sendOTPChallenge {
 		sendOTPChallenge
 	}
 `;
