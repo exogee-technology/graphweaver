@@ -35,7 +35,7 @@
 		"@mikro-orm/mysql": "7.2.14",
 		"@mikro-orm/postgresql": "7.2.14",
 		"graphql": "17.1.0",
-		"graphql-scalars": "1.26.0",
+		"graphql-scalars": "2.0.1",
 		"graphweaver": "workspace:*",
 		"json-bigint-patch": "0.0.9",
 		"mysql2": "3.26.6",
