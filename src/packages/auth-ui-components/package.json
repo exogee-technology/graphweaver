@@ -35,8 +35,7 @@
 		"@azure/msal-react": "3.0.29",
 		"@exogee/graphweaver-ui": "workspace:*",
 		"@simplewebauthn/browser": "14.2.0",
-		"@usedapp/core": "1.2.16",
-		"ethers": "5.8.0",
+		"ethers": "6.17.0",
 		"web3-token": "1.0.6",
 		"wouter": "3.13.0"
 	},
