@@ -5,7 +5,7 @@ import path from 'node:path';
 import { build } from 'esbuild';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
-import { addStartFunctionIfNeeded, baseEsbuildConfig } from './util.js';
+import { addStartFunctionIfNeeded, baseEsbuildConfig, copyWasmFilesNextToBundle } from './util.js';
 
 describe('addStartFunctionIfNeeded', () => {
 	let root: string;
@@ -103,5 +103,49 @@ describe('baseEsbuildConfig', () => {
 
 		const output = JSON.parse(execFileSync(process.execPath, [outfile], { encoding: 'utf8' }));
 		expect(output).toEqual({ path: 'function', dirname: root, filename: outfile });
+	});
+});
+
+describe('copyWasmFilesNextToBundle', () => {
+	let root: string;
+
+	beforeEach(() => {
+		root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'graphweaver-builder-')));
+	});
+
+	afterEach(() => {
+		fs.rmSync(root, { recursive: true, force: true });
+	});
+
+	// This is how Emscripten output such as node-sqlite3-wasm finds its WebAssembly. Bundled,
+	// __dirname is the bundle's folder, so the file has to be there for the app to start.
+	test('copies a .wasm file that a bundled module loads from beside itself', async () => {
+		const packageFolder = path.join(root, 'node_modules/fake-wasm/dist');
+		fs.mkdirSync(packageFolder, { recursive: true });
+		fs.writeFileSync(
+			path.join(root, 'node_modules/fake-wasm/package.json'),
+			JSON.stringify({ name: 'fake-wasm', main: 'dist/fake-wasm.js' })
+		);
+		fs.writeFileSync(
+			path.join(packageFolder, 'fake-wasm.js'),
+			"module.exports = require('fs').readFileSync(__dirname + '/' + \"fake-wasm.wasm\", 'utf8');\n"
+		);
+		fs.writeFileSync(path.join(packageFolder, 'fake-wasm.wasm'), 'the module');
+		fs.writeFileSync(path.join(packageFolder, 'unused.wasm'), 'nothing names this');
+		fs.writeFileSync(path.join(root, 'index.js'), "console.log(require('fake-wasm'));\n");
+
+		const outfile = path.join(root, 'dist/backend/index.js');
+		await build({
+			...baseEsbuildConfig,
+			sourcemap: false,
+			logLevel: 'silent',
+			absWorkingDir: root,
+			entryPoints: [path.join(root, 'index.js')],
+			outfile,
+			plugins: [copyWasmFilesNextToBundle()],
+		});
+
+		expect(execFileSync(process.execPath, [outfile], { encoding: 'utf8' })).toBe('the module\n');
+		expect(fs.readdirSync(path.dirname(outfile)).sort()).toEqual(['fake-wasm.wasm', 'index.js']);
 	});
 });

@@ -182,6 +182,63 @@ export const checkPackageForNativeModules = () => ({
 	},
 });
 
+// WebAssembly builds made with Emscripten, such as node-sqlite3-wasm, read their .wasm file from
+// __dirname. In a bundle that is the bundle's own folder, so this plugin copies every .wasm file a
+// bundled module names and ships beside itself into the folder the bundle is written to.
+export const copyWasmFilesNextToBundle = () => ({
+	name: 'copy-wasm-files-next-to-bundle',
+	setup(build: PluginBuild) {
+		build.initialOptions.metafile = true;
+
+		build.onEnd(async (result) => {
+			if (!result.metafile || result.errors.length > 0) return;
+
+			const { outfile, outdir, absWorkingDir = process.cwd() } = build.initialOptions;
+			const outputFolder = outfile ? path.dirname(outfile) : outdir;
+			if (!outputFolder) return;
+
+			// Most folders have no .wasm files, so list each folder once before reading any module.
+			const wasmFilesIn = new Map<string, string[]>();
+			const listWasmFiles = async (folder: string) => {
+				let files = wasmFilesIn.get(folder);
+				if (!files) {
+					const entries = await fs.promises.readdir(folder).catch(() => []);
+					files = entries.filter((entry) => entry.endsWith('.wasm'));
+					wasmFilesIn.set(folder, files);
+				}
+				return files;
+			};
+
+			const filesToCopy = new Map<string, string>();
+			for (const input of Object.keys(result.metafile.inputs)) {
+				if (!/\.[cm]?js$/.test(input)) continue;
+				const inputPath = path.resolve(absWorkingDir, input);
+				const wasmFiles = await listWasmFiles(path.dirname(inputPath));
+				if (wasmFiles.length === 0) continue;
+
+				const contents = await fs.promises.readFile(inputPath, 'utf8');
+				for (const wasmFile of wasmFiles) {
+					if (!contents.includes(`"${wasmFile}"`) && !contents.includes(`'${wasmFile}'`)) continue;
+
+					const source = path.join(path.dirname(inputPath), wasmFile);
+					const existing = filesToCopy.get(wasmFile);
+					if (existing && existing !== source) {
+						throw new Error(
+							`Two bundled packages need a WebAssembly file named ${wasmFile} beside the bundle: ${existing} and ${source}.`
+						);
+					}
+					filesToCopy.set(wasmFile, source);
+				}
+			}
+
+			for (const [wasmFile, source] of filesToCopy) {
+				await fs.promises.mkdir(outputFolder, { recursive: true });
+				await fs.promises.copyFile(source, path.join(outputFolder, wasmFile));
+			}
+		});
+	},
+});
+
 // This esbuild plugin will add a start function if needed to the index.ts file
 export const addStartFunctionIfNeeded = () => ({
 	name: 'addStartFunctionIfNeeded',
