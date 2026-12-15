@@ -25,5 +25,6 @@ test('should show virtual entities', async ({ page }) => {
 	);
 	expect(await page.getByRole('row').nth(2).getByRole('cell').nth(2).innerText()).toBe('2');
 
-	expect(await page.getByRole('row').count()).toBe(4);
+	// The header row and the two data rows. The table only has a footer row while it's loading.
+	await expect(page.getByRole('row')).toHaveCount(3);
 });

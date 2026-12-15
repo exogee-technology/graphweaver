@@ -10,7 +10,7 @@ import {
 import { ReflectMetadataProvider } from '@mikro-orm/decorators/legacy';
 import { logger, safeErrorLog } from '@exogee/logger';
 
-import { mergeConnectionOptions, redactClientUrl } from './utils/connection-options.js';
+import { loggableConnectionParams, mergeConnectionOptions } from './utils/connection-options.js';
 
 import type { EntityManager as PgEntityManager, PostgreSqlDriver } from '@mikro-orm/postgresql';
 import type { EntityManager as MyEntityManager, MySqlDriver } from '@mikro-orm/mysql';
@@ -256,10 +256,8 @@ class DatabaseImplementation {
 		logger.trace(`${params.entities?.length}x entities`);
 
 		// Log the params, obfuscating the password used for the connection if there is one.
-		const { password, ...rest } = params;
-		if (rest.clientUrl) rest.clientUrl = redactClientUrl(rest.clientUrl);
 		logger.info(
-			{ connectionParams: rest },
+			{ connectionParams: loggableConnectionParams(params) },
 			'Connecting to database using MikroORM. Note: connectionParams have password removed for security.'
 		);
 

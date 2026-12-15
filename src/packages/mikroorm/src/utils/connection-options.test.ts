@@ -1,6 +1,12 @@
 import { describe, expect, test } from 'vitest';
 
-import { mergeConnectionOptions, redactClientUrl } from './connection-options.js';
+import { EntitySchema } from '@mikro-orm/core';
+
+import {
+	loggableConnectionParams,
+	mergeConnectionOptions,
+	redactClientUrl,
+} from './connection-options.js';
 
 const defaults = { host: 'localhost', port: 5432, dbName: 'graphweaver' };
 
@@ -71,5 +77,46 @@ describe('redactClientUrl', () => {
 
 	test('does not echo a value it cannot parse', () => {
 		expect(redactClientUrl('not a url :secret@')).toBe('[unparseable clientUrl removed]');
+	});
+});
+
+describe('loggableConnectionParams', () => {
+	class Album {}
+	class Artist {}
+	class SqliteDriver {}
+
+	test('logs entities by name, so they do not serialise as null', () => {
+		const schema = new EntitySchema({ name: 'Track', properties: {} });
+		const params = loggableConnectionParams({
+			entities: [Album, Artist, schema, './dist/entities'],
+			entitiesTs: [Album],
+		});
+
+		expect(params.entities).toEqual(['Album', 'Artist', 'Track', './dist/entities']);
+		expect(params.entitiesTs).toEqual(['Album']);
+		expect(JSON.parse(JSON.stringify(params)).entities).toEqual(params.entities);
+	});
+
+	test('logs class-valued options such as the driver by name', () => {
+		expect(loggableConnectionParams({ driver: SqliteDriver as any }).driver).toBe('SqliteDriver');
+	});
+
+	test('removes the password and redacts it from clientUrl', () => {
+		const params = loggableConnectionParams({
+			password: 'secret',
+			clientUrl: 'postgresql://postgres:secret@127.0.0.1:5432/my_database',
+			dbName: 'my_database',
+		});
+
+		expect(params).toEqual({
+			clientUrl: 'postgresql://postgres:***@127.0.0.1:5432/my_database',
+			dbName: 'my_database',
+		});
+	});
+
+	test('does not change the params it was given', () => {
+		const original = { password: 'secret', entities: [Album] };
+		loggableConnectionParams(original);
+		expect(original).toEqual({ password: 'secret', entities: [Album] });
 	});
 });

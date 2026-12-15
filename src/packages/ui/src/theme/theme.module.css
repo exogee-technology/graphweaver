@@ -1,0 +1,52 @@
+/* Graphweaver's look on top of Mantine's components, matching the admin UI's original design. */
+@layer graphweaver {
+	.button {
+		--button-height-sm: 34px;
+		--button-padding-x-sm: 12px;
+		font-weight: 500;
+	}
+
+	.button[data-variant='filled'] {
+		box-shadow: 0 1px 3px rgba(9, 5, 16, 0.1);
+
+		@mixin dark {
+			border: 1px solid rgba(237, 232, 242, 0.2);
+		}
+	}
+
+	/* Disabled primary buttons stay purple, faded, rather than turning grey. */
+	.disabledPrimary:is(:disabled, [data-disabled]) {
+		background-color: var(--mantine-primary-color-filled);
+		color: var(--mantine-color-white);
+		opacity: 0.5;
+
+		@mixin dark {
+			border: 1px solid rgba(237, 232, 242, 0.2);
+		}
+	}
+
+	.button[data-variant='default'] {
+		@mixin dark {
+			background-color: rgba(237, 232, 242, 0.2);
+			border-color: rgba(237, 232, 242, 0.1);
+		}
+	}
+
+	.button[data-variant='default']:where(:not(:disabled, [data-disabled])):hover {
+		@mixin dark {
+			background-color: rgba(237, 232, 242, 0.5);
+		}
+	}
+
+	.input {
+		@mixin dark {
+			background-color: rgba(237, 232, 242, 0.05);
+			border-color: rgba(237, 232, 242, 0.1);
+		}
+	}
+
+	.pill {
+		background-color: var(--mantine-primary-color-filled);
+		color: var(--mantine-color-white);
+	}
+}

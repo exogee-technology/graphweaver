@@ -82,8 +82,13 @@ export class Submission {
 			We're here to help!
 		</p>
 		<Space h={30} />
-		<Button className={styles.button} href="/Submission">
-			Get started! <Arrow className={styles.arrow} />
+		<Button
+			className={styles.button}
+			href="/Submission"
+			justify="space-between"
+			rightSection={<Arrow className={styles.arrow} />}
+		>
+			Get started!
 		</Button>
 	</WelcomePageLayout>
 );
