@@ -46,7 +46,7 @@
 		"log-node": "8.0.3",
 		"omgopass": "3.2.1",
 		"rimraf": "6.1.5",
-		"rollup-plugin-visualizer": "6.0.11",
+		"rollup-plugin-visualizer": "7.3.0",
 		"serverless-offline": "14.8.5",
 		"vite": "8.4.2",
 		"vite-plugin-graphweaver": "workspace:*"
