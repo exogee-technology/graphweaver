@@ -31,8 +31,8 @@
 	],
 	"dependencies": {
 		"@apollo/client": "3.14.1",
-		"@azure/msal-browser": "4.30.0",
-		"@azure/msal-react": "3.0.29",
+		"@azure/msal-browser": "5.31.2",
+		"@azure/msal-react": "5.9.0",
 		"@exogee/graphweaver-ui": "workspace:*",
 		"@simplewebauthn/browser": "14.2.0",
 		"ethers": "6.17.0",
