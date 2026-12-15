@@ -16,6 +16,10 @@ updates:
       time: "03:00"
       timezone: Australia/Sydney
     open-pull-requests-limit: 10
+    ignore:
+      # We're staying on Apollo Client v3 for now; still take minor and patch updates.
+      - dependency-name: "@apollo/client"
+        update-types: ["version-update:semver-major"]
     groups:
       all:
         group-by: dependency-name
