@@ -1,12 +1,19 @@
-import { useCallback, useState } from 'react';
+import {
+	createContext,
+	useCallback,
+	useContext,
+	useEffect,
+	useMemo,
+	useState,
+	type ReactNode,
+} from 'react';
 import { useSearchParams, useLocation } from 'wouter';
 import { useMutation, useQuery } from '@apollo/client';
 import { Alert, Center, Loader } from '@mantine/core';
 import { Button } from '@exogee/graphweaver-ui';
 import { GraphweaverLogo, localStorageAuthKey } from '@exogee/graphweaver-admin-ui-components';
 import { Form, Formik } from 'formik';
-import { Config, DAppProvider, Mainnet, useEthers } from '@usedapp/core';
-import { ethers, getDefaultProvider } from 'ethers';
+import { BrowserProvider, type Eip1193Provider } from 'ethers';
 import Web3Token from 'web3-token';
 
 import { CAN_ENROL_WALLET_QUERY, ENROL_WALLET_MUTATION, VERIFY_WEB3_MUTATION } from './graphql';
@@ -18,58 +25,123 @@ interface Form {
 	code: string;
 }
 
-const config: Config = {
-	readOnlyChainId: Mainnet.chainId,
-	readOnlyUrls: {
-		[Mainnet.chainId]: getDefaultProvider('mainnet'),
-	},
-};
+interface InjectedProvider extends Eip1193Provider {
+	on?: (event: 'accountsChanged', listener: (accounts: string[]) => void) => void;
+	removeListener?: (event: 'accountsChanged', listener: (accounts: string[]) => void) => void;
+}
 
 const expiresIn = import.meta.env.VITE_ADMIN_UI_AUTH_WEB3_TOKEN_EXPIRES_IN ?? '5m';
 const domain = import.meta.env.VITE_ADMIN_UI_AUTH_WEB3_TOKEN_DOMAIN ?? 'graphweaver.com';
 
+// Remembers that this browser has connected a wallet, so we can reconnect without prompting on the next visit.
+const walletConnectedKey = 'graphweaver-web3-wallet-connected';
+
+const getInjectedProvider = (): InjectedProvider | undefined =>
+	(window as unknown as { ethereum?: InjectedProvider }).ethereum;
+
+const getBrowserProvider = () => {
+	const ethereum = getInjectedProvider();
+	if (!ethereum)
+		throw new Error('No browser wallet found. Please install a wallet such as MetaMask.');
+	return new BrowserProvider(ethereum, 'any');
+};
+
+const signWeb3Token = async (provider: BrowserProvider, statement: string) => {
+	const signer = await provider.getSigner();
+	return await Web3Token.sign(async (msg: string) => await signer.signMessage(msg), {
+		statement,
+		domain,
+		expires_in: expiresIn,
+	});
+};
+
+interface WalletContextValue {
+	account?: string;
+	setAccount: (account?: string) => void;
+}
+
+const WalletContext = createContext<WalletContextValue>({ setAccount: () => {} });
+const useWallet = () => useContext(WalletContext);
+
+const WalletProvider = ({ children }: { children: ReactNode }) => {
+	const [account, setAccountState] = useState<string | undefined>();
+
+	const setAccount = useCallback((account?: string) => {
+		if (account) localStorage.setItem(walletConnectedKey, 'true');
+		else localStorage.removeItem(walletConnectedKey);
+		setAccountState(account);
+	}, []);
+
+	useEffect(() => {
+		const ethereum = getInjectedProvider();
+		if (!ethereum) return;
+
+		// Reconnect a previously connected wallet. eth_accounts never prompts the user.
+		if (localStorage.getItem(walletConnectedKey) === 'true') {
+			ethereum
+				.request({ method: 'eth_accounts' })
+				.then((accounts: string[]) => setAccount(accounts[0]))
+				.catch(() => setAccount(undefined));
+		}
+
+		const handleAccountsChanged = (accounts: string[]) => setAccount(accounts[0]);
+		ethereum.on?.('accountsChanged', handleAccountsChanged);
+		return () => ethereum.removeListener?.('accountsChanged', handleAccountsChanged);
+	}, [setAccount]);
+
+	const value = useMemo(() => ({ account, setAccount }), [account, setAccount]);
+	return <WalletContext.Provider value={value}>{children}</WalletContext.Provider>;
+};
+
 const ConnectButton = () => {
-	const { activateBrowserWallet, account: walletConnected } = useEthers();
+	const { account: walletConnected, setAccount } = useWallet();
 	const [registerDevice, { loading }] = useMutation<{
 		result: { authToken: string };
 	}>(ENROL_WALLET_MUTATION);
+	const [error, setError] = useState<Error | undefined>();
 
 	const handleOnActivate = useCallback(async () => {
-		const provider = new ethers.providers.Web3Provider((window as any).ethereum, 'any');
-		// Prompt user for account connections
-		await provider.send('eth_requestAccounts', []);
-		const signer = provider.getSigner();
-		const token = await Web3Token.sign(async (msg: string) => await signer.signMessage(msg), {
-			statement: `Use my wallet to verify my identity on ${domain}.`,
-			domain,
-			expires_in: expiresIn,
-		});
+		try {
+			setError(undefined);
+			const provider = getBrowserProvider();
+			// Prompt user for account connections
+			const accounts: string[] = await provider.send('eth_requestAccounts', []);
+			const token = await signWeb3Token(
+				provider,
+				`Use my wallet to verify my identity on ${domain}.`
+			);
 
-		await registerDevice({
-			variables: {
-				token,
-			},
-		});
+			await registerDevice({
+				variables: {
+					token,
+				},
+			});
 
-		activateBrowserWallet();
-	}, [registerDevice, activateBrowserWallet]);
+			setAccount(accounts[0]);
+		} catch (error) {
+			setError(error instanceof Error ? error : new Error(String(error)));
+		}
+	}, [registerDevice, setAccount]);
 
 	if (walletConnected) return null;
 	else
 		return (
-			<Button
-				type="submit"
-				onClick={() => void handleOnActivate()}
-				disabled={loading}
-				loading={loading}
-			>
-				Connect Wallet
-			</Button>
+			<>
+				<Button
+					type="submit"
+					onClick={() => void handleOnActivate()}
+					disabled={loading}
+					loading={loading}
+				>
+					Connect Wallet
+				</Button>
+				{!!error && <Alert color="red">{error.message}</Alert>}
+			</>
 		);
 };
 
 const VerifyButton = () => {
-	const { account, library } = useEthers();
+	const { account } = useWallet();
 	const [verifySignature] = useMutation<{ result: { authToken: string } }>(VERIFY_WEB3_MUTATION);
 	const [error, setError] = useState<Error | undefined>();
 	const [searchParams] = useSearchParams();
@@ -82,13 +154,11 @@ const VerifyButton = () => {
 		try {
 			setError(undefined);
 
-			if (library !== undefined && 'getSigner' in library && account !== undefined) {
-				const signer = library.getSigner();
-				const token = await Web3Token.sign(async (msg: string) => await signer.signMessage(msg), {
-					statement: `Use my wallet to verify my identity.`,
-					domain,
-					expires_in: expiresIn,
-				});
+			if (account !== undefined) {
+				const token = await signWeb3Token(
+					getBrowserProvider(),
+					`Use my wallet to verify my identity.`
+				);
 
 				const { data } = await verifySignature({
 					variables: {
@@ -106,7 +176,7 @@ const VerifyButton = () => {
 		} catch (error) {
 			setError(error instanceof Error ? error : new Error(String(error)));
 		}
-	}, [library, verifySignature, setLocation, account]);
+	}, [verifySignature, setLocation, account, redirectUri]);
 
 	// 'account' undefined means that we are not connected.
 	if (!account) return null;
@@ -129,7 +199,7 @@ const VerifyButton = () => {
 };
 
 const ConnectAndVerifyButtons = () => {
-	const { account } = useEthers();
+	const { account } = useWallet();
 
 	// This checks if we can register a wallet and redirects if we cant
 	const walletConnected = !!account;
@@ -154,13 +224,13 @@ const ConnectAndVerifyButtons = () => {
 
 export const Web3Challenge = () => {
 	return (
-		<DAppProvider config={config}>
+		<WalletProvider>
 			<div className={styles.wrapper}>
 				<div>
 					<GraphweaverLogo width="52" className={styles.logo} />
 				</div>
 				<ConnectAndVerifyButtons />
 			</div>
-		</DAppProvider>
+		</WalletProvider>
 	);
 };
