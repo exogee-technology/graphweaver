@@ -52,7 +52,7 @@
 		"glob": "15.0.3",
 		"graphql": "17.1.0",
 		"typescript": "7.0.2",
-		"vite": "8.4.2"
+		"vite": "8.4.3"
 	},
 	"keywords": [
 		"graphql",
