@@ -12,8 +12,8 @@ import { SqliteDriver } from '@mikro-orm/sqlite';
 
 // Both outside the 32-bit range of GraphQL's Int. They stay below Number.MAX_SAFE_INTEGER because the
 // SQLite driver itself reads integers as JS numbers before MikroORM converts them to bigint.
-const ARTIST_ID = 4_000_000_000_001n;
-const ALBUM_ID = 4_000_000_000_002n;
+const ARTIST_ID = BigInt('4000000000001');
+const ALBUM_ID = BigInt('4000000000002');
 
 const OrmArtist = defineEntity({
 	name: 'Gh1355Artist',
