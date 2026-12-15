@@ -1,12 +1,13 @@
 import path from 'path';
 import type { PluginOption } from 'vite';
-import { visualizer } from 'rollup-plugin-visualizer';
 import { viteConfig } from '../vite-config';
 
 export const analyseBundle = async () => {
-	// We're using the async import here because we're in CJS and vite's CJS entry point is
-	// deprecated. Once we move to ESM, we can use the ESM entry point directly above.
+	// We're using async imports here because we're in CJS: vite's CJS entry point is
+	// deprecated and rollup-plugin-visualizer is ESM-only. Once we move to ESM, we can
+	// import these statically.
 	const { build } = await import('vite');
+	const { visualizer } = await import('rollup-plugin-visualizer');
 
 	const rootDirectory = path.resolve(
 		require.resolve('@exogee/graphweaver-admin-ui'),
