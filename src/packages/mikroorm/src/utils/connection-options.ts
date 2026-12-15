@@ -70,3 +70,35 @@ export const redactClientUrl = (clientUrl: string) => {
 		return '[unparseable clientUrl removed]';
 	}
 };
+
+type EntityReference = NonNullable<Options['entities']>[number];
+
+/** Classes have a name, folder paths and globs are already strings, and schemas carry a name. */
+const nameOfEntity = (entity: EntityReference): string => {
+	if (typeof entity === 'string') return entity;
+	if (typeof entity === 'function') return entity.name;
+	const { name } = entity;
+	return typeof name === 'string' ? name : (name as { name?: string })?.name ?? String(name);
+};
+
+/**
+ * Returns connection params that are safe and readable to log.
+ *
+ * The password is removed and any password in `clientUrl` is redacted. Loggers serialise with
+ * JSON, which turns a class in an array into `null` and drops a class-valued option entirely, so
+ * entities are logged by name and options such as `driver` are logged as the class name.
+ */
+export const loggableConnectionParams = (params: Options): Record<string, unknown> => {
+	const { password, ...rest } = params;
+	const result: Record<string, unknown> = { ...rest };
+
+	for (const [key, value] of Object.entries(result)) {
+		if (typeof value === 'function') result[key] = value.name || '[anonymous function]';
+	}
+
+	if (rest.clientUrl) result.clientUrl = redactClientUrl(rest.clientUrl);
+	if (rest.entities) result.entities = rest.entities.map(nameOfEntity);
+	if (rest.entitiesTs) result.entitiesTs = rest.entitiesTs.map(nameOfEntity);
+
+	return result;
+};
