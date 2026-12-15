@@ -36,7 +36,7 @@ const connection = {
 @Entity<Note>('Note', {
 	provider: new MikroBackendProvider(OrmNote.class as new () => OrmNote, connection),
 })
-class Note {
+export class Note {
 	@Field(() => ID, { primaryKeyField: true })
 	id!: bigint;
 
