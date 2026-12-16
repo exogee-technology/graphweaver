@@ -32,13 +32,11 @@ overrides:
   # serverless-offline declares the Serverless Framework as a peer, but we only use it to emulate
   # Lambda and never run serverless itself, so don't let pnpm install it.
   'serverless-offline>serverless:peer': '-'
-
-peerDependencyRules:
-  allowedVersions:
-    '@as-integrations/aws-lambda>@apollo/server': '6'
-    '@as-integrations/azure-functions>@apollo/server': '6'
-    '@as-integrations/fastify>@apollo/server': '6'
-    '@escape.tech/graphql-armor>@apollo/server': '6'
+  # These don't declare support for Apollo Server 6 yet, but they work with it.
+  '@as-integrations/aws-lambda>@apollo/server:peer': '6'
+  '@as-integrations/azure-functions>@apollo/server:peer': '6'
+  '@as-integrations/fastify>@apollo/server:peer': '6'
+  '@escape.tech/graphql-armor>@apollo/server:peer': '6'
 
 # Dependencies whose install scripts may run. pnpm fails the install on any that isn't listed.
 allowBuilds:
