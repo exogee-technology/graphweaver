@@ -71,8 +71,9 @@ export const baseEsbuildConfig: BuildOptions = {
 export const getExternalModules = (): string[] => {
 	// These modules make the bundle much larger and are not required at runtime.
 	const externalModules = new Set([
-		// Database client drivers. MikroORM's driver packages load whichever of these they use from
-		// node_modules at runtime, and several are native modules that cannot be bundled.
+		// Database client drivers. An app bundles the one it uses by listing it as a dependency (see
+		// below). The rest stay external because the app doesn't use them, and several are native
+		// modules that cannot be bundled.
 		'better-sqlite3',
 		'libsql',
 		'mariadb',
@@ -111,6 +112,11 @@ export const getExternalModules = (): string[] => {
 	for (const value of requiredModules) {
 		externalModules.delete(value);
 	}
+
+	// @mikro-orm/postgresql imports pg-cursor as it loads, and serverless packages often ship without
+	// a node_modules to find it in. Only MikroORM depends on it, so apps list pg but not pg-cursor:
+	// bundle the two together.
+	if (requiredModules.has('pg')) externalModules.delete('pg-cursor');
 
 	console.log("The following modules are external and won't be bundled:");
 	console.log(externalModules);
