@@ -204,6 +204,10 @@ overrides:
   '@bessonovs/set-project-references>glob': 14.0.9
   minimatch@10: 11.0.13
   serverless-offline>serverless:peer: '-'
+  '@as-integrations/aws-lambda>@apollo/server:peer': '6'
+  '@as-integrations/azure-functions>@apollo/server:peer': '6'
+  '@as-integrations/fastify>@apollo/server:peer': '6'
+  '@escape.tech/graphql-armor>@apollo/server:peer': '6'
 
 importers:
 
@@ -2467,20 +2471,20 @@ packages:
     resolution: {integrity: sha512-JSABzuduzpZbxUaZ7uL7mMFCkKe6uBBN2Yut9z2TInqDdkpVlxlFO+JaiU2EWvPL0jJUQfROXhSNYpRbE29p3g==}
     engines: {node: '>=22'}
     peerDependencies:
-      '@apollo/server': ^5.0.0
+      '@apollo/server': '6'
 
   '@as-integrations/azure-functions@0.3.0':
     resolution: {integrity: sha512-QZnwN+pPjRTw2R0Y+0X5kxUIl88ry+g41zNhTGVXMzak5VOVHKPW87meGq/wsce4cAnbUH5Ihf2XZXPm0PCG7w==}
     engines: {node: '>=22.0'}
     peerDependencies:
-      '@apollo/server': ^4 || ^5
+      '@apollo/server': '6'
       '@azure/functions': ^4
 
   '@as-integrations/fastify@3.1.0':
     resolution: {integrity: sha512-hfK5adsybNj0qRc+5BiCOy50SqqOhPIctvaaGsjqq7ui8lO/TZkLtz6IvDhWC70vOcMXJuMJCTTEb4hex8RVgw==}
     engines: {node: '>=20'}
     peerDependencies:
-      '@apollo/server': ^4.0.0 || ^5.0.0
+      '@apollo/server': '6'
       fastify: ^5.3.0
 
   '@auth0/auth0-auth-js@1.18.0':
@@ -3001,7 +3005,7 @@ packages:
     resolution: {integrity: sha512-GyKX8oRMCBF6vtR5Uwkq9EWooWdicm0x5kwlGEUzmo9gIIv5EZ3MsSE028nWRaLkyV/wsCfKdMxvvh4oeglX8w==}
     engines: {node: '>=18.0.0'}
     peerDependencies:
-      '@apollo/server': ^4.0.0 || ^5.0.0
+      '@apollo/server': '6'
       '@envelop/core': ^5.0.0
       '@escape.tech/graphql-armor-types': 0.7.1
     peerDependenciesMeta:
