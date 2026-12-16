@@ -43,7 +43,12 @@ jobs:
         run: pnpm build
 
       - name: Publish package on NPM 📦
-        run: pnpm -r publish --no-git-checks --access=public
+        run: |
+          # Every package shares one version, so core's decides the tag. Without this, betas would become `latest`.
+          VERSION=$(node -p "require('./packages/core/package.json').version")
+          if [[ "$VERSION" == *beta* ]]; then TAG=beta; else TAG=latest; fi
+          echo "Publishing $VERSION with the '$TAG' tag"
+          pnpm -r publish --no-git-checks --access=public --tag="$TAG"
         env:
           NODE_AUTH_TOKEN: ""
 
