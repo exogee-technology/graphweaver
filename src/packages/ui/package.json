@@ -1,6 +1,6 @@
 {
 	"name": "@exogee/graphweaver-ui",
-	"version": "3.0.0-beta-1",
+	"version": "3.0.0-beta-2",
 	"description": "Standalone React components for Graphweaver, built on Mantine. Usable inside or outside the Graphweaver admin UI.",
 	"license": "Apache-2.0",
 	"repository": {

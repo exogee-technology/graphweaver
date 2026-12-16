@@ -1,6 +1,6 @@
 {
 	"name": "@exogee/graphweaver-cdk",
-	"version": "3.0.0-beta-1",
+	"version": "3.0.0-beta-2",
 	"type": "module",
 	"description": "Deploy Graphweaver to AWS",
 	"license": "Apache-2.0",
