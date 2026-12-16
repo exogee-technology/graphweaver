@@ -1521,6 +1521,9 @@ importers:
         specifier: workspace:*
         version: link:../vite-plugin-graphweaver
     devDependencies:
+      '@exogee/graphweaver-scalars':
+        specifier: workspace:*
+        version: link:../scalars
       '@types/jsonwebtoken':
         specifier: 9.0.10
         version: 9.0.10

@@ -9,6 +9,7 @@
 		{ "path": "../admin-ui" },
 		{ "path": "../config" },
 		{ "path": "../mikroorm" },
+		{ "path": "../scalars" },
 		{ "path": "../vite-plugin-graphweaver" }
 	]
 }

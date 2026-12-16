@@ -53,6 +53,7 @@
 		"vite-plugin-graphweaver": "workspace:*"
 	},
 	"devDependencies": {
+		"@exogee/graphweaver-scalars": "workspace:*",
 		"@types/jsonwebtoken": "9.0.10",
 		"@types/log": "6.3.3",
 		"@types/node": "26.6.12",
