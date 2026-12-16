@@ -1,6 +1,6 @@
 {
 	"name": "mikro-orm-sqlite-wasm",
-	"version": "3.0.0-beta-1",
+	"version": "3.0.0-beta-2",
 	"type": "module",
 	"description": "MikroORM SQLite Driver Wasm",
 	"license": "Apache-2.0",
