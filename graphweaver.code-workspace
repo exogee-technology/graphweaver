@@ -149,5 +149,9 @@
       "path": "src/packages/vite-plugin-graphweaver"
     }
   ],
-  "settings": {}
+  "settings": {
+    // Window-scoped, so they must live here in a multi-root workspace. Relative to the first folder.
+    "oxc.path.oxlint": "src/node_modules/.bin/oxlint",
+    "oxc.path.tsgolint": "src/node_modules/.bin/tsgolint"
+  }
 }

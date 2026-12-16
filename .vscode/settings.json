@@ -1,3 +1,8 @@
 {
-	"typescript.tsdk": "./src/node_modules/typescript/lib"
+	"typescript.tsdk": "./src/node_modules/typescript/lib",
+	// The oxlint config and binaries live in src/. Without these, oxlint run from the repo root
+	// treats src/.oxlintrc.json as a nested config and rejects its `options.typeAware`.
+	"oxc.configPath": "src/.oxlintrc.json",
+	"oxc.path.oxlint": "src/node_modules/.bin/oxlint",
+	"oxc.path.tsgolint": "src/node_modules/.bin/tsgolint"
 }
