@@ -37,8 +37,8 @@
 		"@types/luxon": "3.7.6",
 		"@types/node": "26.6.12",
 		"esbuild": "0.28.2",
-		"glob": "15.0.3",
-		"prettier": "3.10.2",
+		"glob": "15.0.5",
+		"prettier": "3.10.3",
 		"typescript": "7.0.2"
 	},
 	"keywords": [

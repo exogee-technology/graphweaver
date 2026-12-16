@@ -82,7 +82,7 @@
 		"@types/node": "26.6.12",
 		"@types/pluralize": "0.0.33",
 		"esbuild": "0.28.2",
-		"glob": "15.0.3",
+		"glob": "15.0.5",
 		"graphql": "17.1.0",
 		"mikro-orm-sqlite-wasm": "workspace:*",
 		"typescript": "7.0.2",

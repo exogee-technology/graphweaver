@@ -61,15 +61,15 @@
 		"@mantine/hooks": "9.9.1",
 		"@mantine/notifications": "9.9.1",
 		"@okta/okta-auth-js": "8.0.1",
-		"@types/react": "19.3.3",
+		"@types/react": "19.3.4",
 		"@types/react-dom": "19.3.0",
 		"dayjs": "1.11.23",
 		"esbuild": "0.28.2",
-		"glob": "15.0.3",
+		"glob": "15.0.5",
 		"react": "19.3.1",
 		"react-dom": "19.3.1",
 		"typescript": "7.0.2",
-		"vite": "8.4.2"
+		"vite": "8.4.3"
 	},
 	"keywords": [
 		"graphql",

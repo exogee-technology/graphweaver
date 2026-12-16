@@ -46,11 +46,11 @@
 	"devDependencies": {
 		"@exogee/graphweaver-config": "workspace:*",
 		"@types/node": "26.6.12",
-		"@types/react": "19.3.3",
+		"@types/react": "19.3.4",
 		"@types/react-dom": "19.3.0",
 		"dotenv-cli": "11.1.0",
 		"typescript": "7.0.2",
-		"vite": "8.4.2"
+		"vite": "8.4.3"
 	},
 	"keywords": [
 		"graphql",
