@@ -53,13 +53,19 @@
 		"vite-plugin-graphweaver": "workspace:*"
 	},
 	"devDependencies": {
+		"@exogee/graphweaver": "workspace:*",
 		"@exogee/graphweaver-scalars": "workspace:*",
+		"@exogee/graphweaver-server": "workspace:*",
+		"@mikro-orm/core": "7.2.14",
+		"@mikro-orm/decorators": "7.2.14",
+		"@mikro-orm/postgresql": "7.2.14",
 		"@types/jsonwebtoken": "9.0.10",
 		"@types/log": "6.3.3",
 		"@types/node": "26.6.12",
 		"@types/omgopass": "3.2.3",
 		"jsonwebtoken": "9.0.3",
 		"kysely": "0.29.9",
+		"pg": "8.23.1",
 		"prettier": "3.10.3",
 		"typescript": "7.0.2",
 		"vitest": "5.1.2"

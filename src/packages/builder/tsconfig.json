@@ -8,8 +8,10 @@
 	"references": [
 		{ "path": "../admin-ui" },
 		{ "path": "../config" },
+		{ "path": "../core" },
 		{ "path": "../mikroorm" },
 		{ "path": "../scalars" },
+		{ "path": "../server" },
 		{ "path": "../vite-plugin-graphweaver" }
 	]
 }
