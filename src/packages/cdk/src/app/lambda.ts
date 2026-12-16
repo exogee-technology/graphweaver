@@ -4,7 +4,7 @@ import { AccessLogFormat, LambdaRestApi, LogGroupLogDestination } from 'aws-cdk-
 import { Certificate } from 'aws-cdk-lib/aws-certificatemanager';
 import * as ec2 from 'aws-cdk-lib/aws-ec2';
 import * as lambda from 'aws-cdk-lib/aws-lambda';
-import { NodejsFunction } from 'aws-cdk-lib/aws-lambda-nodejs';
+import { NodejsFunction, OutputFormat } from 'aws-cdk-lib/aws-lambda-nodejs';
 import { LogGroup } from 'aws-cdk-lib/aws-logs';
 import { Construct } from 'constructs';
 
@@ -50,6 +50,13 @@ export class LambdaStack extends cdk.NestedStack {
 				? createRequire(import.meta.url).resolve(config.lambda.packageName)
 				: config.lambda.buildPath,
 			bundling: {
+				// Graphweaver builds backends as ES modules. Bundling one into CommonJS, the default, would
+				// leave its import.meta empty. CommonJS packages still need a require, and the import's name
+				// has to differ from the one in Graphweaver's own bundles. CDK passes this through a shell,
+				// so keep it on one line.
+				format: OutputFormat.ESM,
+				banner:
+					"import { createRequire as __cdkCreateRequire } from 'node:module'; const require = __cdkCreateRequire(import.meta.url);",
 				externalModules: [
 					'@aws-sdk/*',
 					'sqlite3',

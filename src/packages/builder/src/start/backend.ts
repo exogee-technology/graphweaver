@@ -36,7 +36,10 @@ import {
 	baseEsbuildConfig,
 	inputPathFor,
 	makeAllPackagesExternalPlugin,
+	devBackendPath,
 	devOutputPathFor,
+	importDevBackend,
+	removeCommonJsOutput,
 	checkPackageForNativeModules,
 	getExternalModules,
 } from '../util.js';
@@ -79,7 +82,7 @@ export interface BackendStartOptions {
 
 export type BackendStartHooks = {
 	/**
-	 * Runs once `.graphweaver/backend/index.js` exists but before we boot from it, for anything
+	 * Runs once `.graphweaver/backend/index.mjs` exists but before we boot from it, for anything
 	 * that needs the built schema and has to end up inside the bundle. See `buildBackend`.
 	 */
 	onDevBundleReady?: () => Promise<boolean | void>;
@@ -113,11 +116,11 @@ export const startBackend = async (
 			plugins: [checkPackageForNativeModules()],
 
 			entryPoints: [inputPathFor('./src/backend/index')],
-			outfile: `${devOutputPathFor('./src/backend/index')}.js`,
+			outfile: `${devOutputPathFor('./src/backend/index')}.mjs`,
 		})
 	);
 
-	// Put the index.js file in there.
+	// Put the index.mjs file in there.
 	const buildDevBundle = () =>
 		build(
 			onResolveEsbuildConfiguration({
@@ -127,7 +130,7 @@ export const startBackend = async (
 				plugins: [makeAllPackagesExternalPlugin()],
 
 				entryPoints: ['./src/backend/index.ts'],
-				outfile: '.graphweaver/backend/index.js',
+				outfile: devBackendPath,
 			})
 		);
 
@@ -138,11 +141,10 @@ export const startBackend = async (
 	// Admin UI wouldn't work against it.
 	if (await onDevBundleReady?.()) await buildDevBundle();
 
-	const buildDir = path.posix.join('file://', process.cwd(), `./.graphweaver/backend/index.js`);
-	const { graphweaver, handler, azureHandler } = await import(buildDir);
+	const { graphweaver, handler, azureHandler } = await importDevBackend();
 
 	if (azureHandler && !handler) {
-		// Azure Functions: spawn func start; project graphql.js loads built backend from .graphweaver/backend
+		// Azure Functions: spawn func start; the project's graphql.mjs loads built backend from .graphweaver/backend
 		const funcPort = port + 1;
 		const child = spawn('func', ['start', '--port', String(funcPort)], {
 			cwd: process.cwd(),
@@ -181,21 +183,21 @@ export const startBackend = async (
 			additionalFunction.method &&
 			additionalFunction.urlPath
 		) {
+			const outputPath = devOutputPathFor(additionalFunction.handlerPath);
+			await removeCommonJsOutput(outputPath);
 			await build(
 				onResolveEsbuildConfiguration({
 					...baseEsbuildConfig,
 
 					entryPoints: [inputPathFor(additionalFunction.handlerPath)],
-					outfile: `${devOutputPathFor(additionalFunction.handlerPath)}.js`,
+					outfile: `${outputPath}.mjs`,
 				})
 			);
 
 			backendFunctions[
 				`user-function:${additionalFunction.handlerPath}-${additionalFunction.method}-${additionalFunction.urlPath}`
 			] = {
-				handler: `${devOutputPathFor(additionalFunction.handlerPath)}.${
-					additionalFunction.handlerName || 'handler'
-				}`,
+				handler: `${outputPath}.${additionalFunction.handlerName || 'handler'}`,
 				environment: dotenv.config({ quiet: true }).parsed,
 				events: [
 					{

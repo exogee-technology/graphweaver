@@ -80,19 +80,12 @@ describe('baseEsbuildConfig', () => {
 		fs.rmSync(root, { recursive: true, force: true });
 	});
 
-	// OpenTelemetry's exporters do this as they load, and the bundle is CommonJS, where esbuild
-	// would otherwise leave import.meta empty and createRequire would throw.
-	test('gives ES modules a working import.meta in the CommonJS bundle', async () => {
-		fs.writeFileSync(
-			path.join(root, 'index.mjs'),
-			[
-				"import { createRequire } from 'node:module';",
-				'const require = createRequire(import.meta.url);',
-				"console.log(JSON.stringify({ path: typeof require('node:path').join, dirname: import.meta.dirname, filename: import.meta.filename }));",
-			].join('\n')
-		);
+	const bundleAndRun = async (files: Record<string, string>) => {
+		for (const [file, contents] of Object.entries(files)) {
+			fs.writeFileSync(path.join(root, file), contents);
+		}
 
-		const outfile = path.join(root, 'bundle.js');
+		const outfile = path.join(root, 'bundle.mjs');
 		await build({
 			...baseEsbuildConfig,
 			sourcemap: false,
@@ -102,6 +95,32 @@ describe('baseEsbuildConfig', () => {
 		});
 
 		const output = JSON.parse(execFileSync(process.execPath, [outfile], { encoding: 'utf8' }));
+		return { output, outfile };
+	};
+
+	test('gives CommonJS modules a require, __dirname and __filename in the ES module bundle', async () => {
+		const { output, outfile } = await bundleAndRun({
+			'package.cjs':
+				"module.exports = { path: typeof require('path').join, dirname: __dirname, filename: __filename };",
+			'index.mjs': "import pkg from './package.cjs';\nconsole.log(JSON.stringify(pkg));",
+		});
+
+		expect(output).toEqual({ path: 'function', dirname: root, filename: outfile });
+	});
+
+	// ES modules often declare these for themselves, OpenTelemetry's exporters among them. Two
+	// declarations of one name in the bundle would be a syntax error.
+	test("doesn't clash with ES modules that declare require, __dirname and __filename", async () => {
+		const { output, outfile } = await bundleAndRun({
+			'index.mjs': [
+				"import { createRequire } from 'node:module';",
+				'const require = createRequire(import.meta.url);',
+				'const __dirname = import.meta.dirname;',
+				'const __filename = import.meta.filename;',
+				"console.log(JSON.stringify({ path: typeof require('node:path').join, dirname: __dirname, filename: __filename }));",
+			].join('\n'),
+		});
+
 		expect(output).toEqual({ path: 'function', dirname: root, filename: outfile });
 	});
 });
@@ -134,7 +153,7 @@ describe('copyWasmFilesNextToBundle', () => {
 		fs.writeFileSync(path.join(packageFolder, 'unused.wasm'), 'nothing names this');
 		fs.writeFileSync(path.join(root, 'index.js'), "console.log(require('fake-wasm'));\n");
 
-		const outfile = path.join(root, 'dist/backend/index.js');
+		const outfile = path.join(root, 'dist/backend/index.mjs');
 		await build({
 			...baseEsbuildConfig,
 			sourcemap: false,
@@ -146,6 +165,6 @@ describe('copyWasmFilesNextToBundle', () => {
 		});
 
 		expect(execFileSync(process.execPath, [outfile], { encoding: 'utf8' })).toBe('the module\n');
-		expect(fs.readdirSync(path.dirname(outfile)).sort()).toEqual(['fake-wasm.wasm', 'index.js']);
+		expect(fs.readdirSync(path.dirname(outfile)).sort()).toEqual(['fake-wasm.wasm', 'index.mjs']);
 	});
 });

@@ -2,6 +2,7 @@ import { exec } from 'node:child_process';
 import path from 'node:path';
 import { writeFileSync } from 'node:fs';
 import { printSchemaWithDirectives } from '@graphql-tools/utils';
+import { importDevBackend } from '@exogee/graphweaver-builder';
 import { config } from '@exogee/graphweaver-config';
 
 const asyncExec = async (command: string) =>
@@ -30,8 +31,7 @@ export const generateTypes = async () => {
 
 export const printSchema = async (output?: string) => {
 	try {
-		const buildDir = path.join('file://', process.cwd(), `./.graphweaver/backend/index.js`);
-		const { graphweaver } = await import(buildDir);
+		const { graphweaver } = await importDevBackend();
 
 		if (!graphweaver?.schema) {
 			console.warn(

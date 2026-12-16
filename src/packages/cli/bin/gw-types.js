@@ -1,11 +1,9 @@
 #!/usr/bin/env node
 import * as builder from '@exogee/graphweaver-builder';
 import * as utils from '@graphql-tools/utils';
-import path from 'node:path';
 
 const generateTypes = async () => {
-	const buildDir = path.posix.join('file://', process.cwd(), `./.graphweaver/backend/index.js`);
-	const { graphweaver } = await import(buildDir);
+	const { graphweaver } = await builder.importDevBackend();
 
 	if (!graphweaver?.schema) {
 		console.warn(

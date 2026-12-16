@@ -6,5 +6,5 @@
 supergraph*
 results.md 
 package-lock.json
-integration/index.js
+integration/index.mjs
 integration/schema.graphql

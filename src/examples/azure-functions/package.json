@@ -8,7 +8,7 @@
 	},
 	"private": true,
 	"description": "Example of running Graphweaver on Azure Functions with a SQLite backend.",
-	"main": "graphql.js",
+	"main": "graphql.mjs",
 	"scripts": {
 		"build": "graphweaver build",
 		"start": "graphweaver start",

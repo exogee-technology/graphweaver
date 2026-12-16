@@ -6,6 +6,7 @@ import {
 	analyseBundle,
 	buildBackend,
 	buildFrontend,
+	importDevBackend,
 	startBackend,
 	startFrontend,
 } from '@exogee/graphweaver-builder';
@@ -14,7 +15,6 @@ import { initAuth, AuthMethod, authMethods } from './auth/index.js';
 import { importDataSource } from './import/index.js';
 import { version } from '../package.json';
 import { generateTypes, generateTypesAndTrustedDocuments, printSchema } from './tasks.js';
-import * as path from 'path';
 import { config } from '@exogee/graphweaver-config';
 
 const MINIMUM_NODE_SUPPORTED = '18.0.0';
@@ -311,12 +311,7 @@ void yargs
 				console.log('Watch process started...');
 				await startFrontend(args);
 
-				const buildDir = path.posix.join(
-					'file://',
-					process.cwd(),
-					`./.graphweaver/backend/index.js`
-				);
-				const { graphweaver } = await import(buildDir);
+				const { graphweaver } = await importDevBackend();
 				const codegenOptions = graphweaver?.config?.fileAutoGenerationOptions;
 
 				// Trusted document allow lists can point outside ./src, at a sibling mobile app for

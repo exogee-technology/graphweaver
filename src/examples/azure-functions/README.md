@@ -4,7 +4,7 @@ This example runs Graphweaver as an Azure Function with a SQLite backend.
 
 ## Prerequisites
 
-- Node.js 18+
+- Node.js 26+
 - pnpm
 - [Azure Functions Core Tools v4](https://learn.microsoft.com/en-us/azure/azure-functions/functions-run-local#install-the-azure-functions-core-tools)
 
@@ -45,4 +45,4 @@ CORS for the admin UI (e.g. http://localhost:9000) is enabled via `local.setting
 pnpm build
 ```
 
-This produces `dist/` with the Azure Functions app: `host.json`, `graphql.js`, and `dist/backend/`. Deploy the `dist` folder to your Azure Function App.
+This produces `dist/` with the Azure Functions app: `host.json`, `graphql.mjs`, and `dist/backend/`. Deploy the `dist` folder to your Azure Function App.
