@@ -58,7 +58,7 @@
 		"highlight.js": "11.12.0",
 		"jwt-decode": "4.0.0",
 		"luxon": "3.7.2",
-		"papaparse": "5.7.1",
+		"papaparse": "5.7.2",
 		"react-error-boundary": "6.1.7",
 		"react-fast-compare": "3.2.4",
 		"tiptap-markdown": "0.9.0",
