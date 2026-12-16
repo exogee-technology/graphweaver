@@ -85,7 +85,7 @@
 		"@types/graphql-deduplicator": "2.0.2",
 		"@types/luxon": "3.7.6",
 		"@types/papaparse": "5.5.3",
-		"@types/react": "19.3.3",
+		"@types/react": "19.3.4",
 		"dayjs": "1.11.23",
 		"esbuild": "0.28.2",
 		"esbuild-plugin-copy": "2.1.1",

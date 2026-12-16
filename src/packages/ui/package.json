@@ -53,7 +53,7 @@
 		"@mantine/dates": "9.9.1",
 		"@mantine/hooks": "9.9.1",
 		"@mantine/notifications": "9.9.1",
-		"@types/react": "19.3.3",
+		"@types/react": "19.3.4",
 		"@types/react-dom": "19.3.0",
 		"@vitejs/plugin-react": "6.3.1",
 		"dayjs": "1.11.23",
