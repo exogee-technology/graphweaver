@@ -11,16 +11,18 @@ import {
 	checkPackageForNativeModules,
 	copyWasmFilesNextToBundle,
 	checkTypescriptTypes,
+	devBackendPath,
 	getBackendEntryMode,
 	getExternalModules,
 	inputPathFor,
 	makeAllPackagesExternalPlugin,
+	removeCommonJsOutput,
 } from '../util.js';
 import { generateStaticTrustedDocuments } from '../trusted-documents/index.js';
 
 export type BuildBackendOptions = {
 	/**
-	 * Runs once `.graphweaver/backend/index.js` exists but before we build what actually ships.
+	 * Runs once `.graphweaver/backend/index.mjs` exists but before we build what actually ships.
 	 *
 	 * Anything that needs the built schema but has to end up inside the shipped bundle goes
 	 * here - trusted documents being the reason it exists. The CLI runs those in a separate
@@ -44,7 +46,7 @@ export const buildBackend = async ({ onDevBundleReady }: BuildBackendOptions = {
 
 	const { onResolveEsbuildConfiguration } = config().build;
 
-	// Put the index.js file in there.
+	// Put the index.mjs file in there.
 	const buildDevBundle = async () =>
 		build(
 			onResolveEsbuildConfiguration({
@@ -56,7 +58,7 @@ export const buildBackend = async ({ onDevBundleReady }: BuildBackendOptions = {
 				],
 
 				entryPoints: ['./src/backend/index.ts'],
-				outfile: '.graphweaver/backend/index.js',
+				outfile: devBackendPath,
 			})
 		);
 
@@ -84,12 +86,16 @@ export const buildBackend = async ({ onDevBundleReady }: BuildBackendOptions = {
 	for (const backendFunction of functions) {
 		// TODO: Better validation
 		if (backendFunction.handlerPath) {
+			const outputPath = buildOutputPathFor(backendFunction.handlerPath);
+
 			console.log(
 				` - Building ${backendFunction.handlerPath} => ${path.relative(
 					process.cwd(),
-					buildOutputPathFor(backendFunction.handlerPath)
-				)}.js`
+					outputPath
+				)}.mjs`
 			);
+
+			await removeCommonJsOutput(outputPath);
 
 			const result = await build(
 				onResolveEsbuildConfiguration({
@@ -110,17 +116,14 @@ export const buildBackend = async ({ onDevBundleReady }: BuildBackendOptions = {
 						addStartFunctionIfNeeded(),
 					],
 					entryPoints: [inputPathFor(backendFunction.handlerPath)],
-					outfile: `${buildOutputPathFor(backendFunction.handlerPath)}.js`,
+					outfile: `${outputPath}.mjs`,
 				})
 			);
 
 			await checkTypescriptTypes();
 
 			if (result.metafile)
-				writeFileSync(
-					`${buildOutputPathFor(backendFunction.handlerPath)}.json`,
-					JSON.stringify(result.metafile, null, 2)
-				);
+				writeFileSync(`${outputPath}.json`, JSON.stringify(result.metafile, null, 2));
 		}
 	}
 
@@ -150,11 +153,12 @@ export const buildBackend = async ({ onDevBundleReady }: BuildBackendOptions = {
 			)
 		);
 		// Azure Functions v4 Node entry: register the GraphQL handler with the app.
+		await removeCommonJsOutput(path.join(distDir, 'graphql'));
 		writeFileSync(
-			path.join(distDir, 'graphql.js'),
+			path.join(distDir, 'graphql.mjs'),
 			`// Azure Functions v4 entry - registers Graphweaver Azure handler
-const { app } = require('@azure/functions');
-const { azureHandler } = require('./backend/index');
+import { app } from '@azure/functions';
+import { azureHandler } from './backend/index.mjs';
 
 app.http('graphql', {
   methods: ['GET', 'POST', 'OPTIONS'],
@@ -164,7 +168,7 @@ app.http('graphql', {
 });
 `
 		);
-		console.log(' - Azure output written: dist/host.json, dist/graphql.js');
+		console.log(' - Azure output written: dist/host.json, dist/graphql.mjs');
 	}
 
 	console.log('\nBackend Build Finished! ');

@@ -5,3 +5,4 @@ export * from './introspection/index.js';
 export * from './start/index.js';
 export * from './codegen/index.js';
 export * from './trusted-documents/index.js';
+export { importDevBackend } from './util.js';

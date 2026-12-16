@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
 import { BuildOptions, PluginBuild, OnResolveArgs, OnLoadArgs } from 'esbuild';
 
 export interface AdditionalFunctionConfig {
@@ -28,6 +29,26 @@ export const buildOutputPathFor = (userSuppliedPath: string) => {
 	);
 };
 
+/**
+ * Where the development build of the backend goes. Backends are ES modules, and .mjs says so whatever
+ * the nearest package.json has as its "type", including when they're deployed without one.
+ */
+export const devBackendPath = path.join('.graphweaver', 'backend', 'index.mjs');
+
+/** Import the development build of the backend, which boots the app. */
+export const importDevBackend = () =>
+	import(pathToFileURL(path.resolve(process.cwd(), devBackendPath)).href);
+
+/**
+ * Earlier versions built CommonJS .js files. AWS Lambda prefers those to an .mjs file beside them, so
+ * one left behind would run instead of what we just built.
+ */
+export const removeCommonJsOutput = async (outputPathWithoutExtension: string) => {
+	for (const extension of ['.js', '.js.map']) {
+		await fs.promises.rm(`${outputPathWithoutExtension}${extension}`, { force: true });
+	}
+};
+
 /** Default backend entry path (source). */
 export const defaultBackendEntryPath = path.join(process.cwd(), 'src', 'backend', 'index.ts');
 
@@ -52,19 +73,21 @@ export const baseEsbuildConfig: BuildOptions = {
 	sourcemap: true,
 	platform: 'node',
 	target: ['node26'],
-	format: 'cjs',
+	format: 'esm',
 	keepNames: true,
 
-	// The bundle is CommonJS, where esbuild leaves import.meta empty, but much of what goes into it
-	// is ES modules that read it: Graphweaver's own packages, and OpenTelemetry's exporters, which
-	// call createRequire(import.meta.url) as they load. Point it at the bundle, as __filename does.
+	// The bundle is an ES module, which has no require, __dirname or __filename, but many of the
+	// packages that go into it are CommonJS and use them. Point them all at the bundle. esbuild
+	// renames any require a bundled module declares for itself, so this one can't clash with it.
 	define: {
-		'import.meta.url': '__graphweaverImportMetaUrl',
-		'import.meta.dirname': '__dirname',
-		'import.meta.filename': '__filename',
+		__dirname: 'import.meta.dirname',
+		__filename: 'import.meta.filename',
 	},
 	banner: {
-		js: "var __graphweaverImportMetaUrl = require('node:url').pathToFileURL(__filename).href;",
+		js: [
+			"import { createRequire as __graphweaverCreateRequire } from 'node:module';",
+			'const require = __graphweaverCreateRequire(import.meta.url);',
+		].join('\n'),
 	},
 };
 

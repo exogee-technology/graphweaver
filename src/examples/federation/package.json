@@ -17,7 +17,7 @@
 		"lib"
 	],
 	"scripts": {
-		"build": "graphweaver build backend && cp dist/backend/index.js integration/index.js",
+		"build": "graphweaver build backend && cp dist/backend/index.mjs integration/index.mjs",
 		"start": "graphweaver start backend --port 4000",
 		"print": "graphweaver print-schema --output integration/schema.graphql",
 		"test:integration": "pnpm print && pnpm build && cd integration && npm run test:integration",

@@ -23,6 +23,6 @@ export const graphweaver = new Graphweaver();
 export const azureHandler = graphweaver.azureHandler();
 ```
 
-Then run `graphweaver build`. The build detects `graphweaver.azureHandler()` and writes Azure output under `dist/`: `host.json` and `graphql.js` (entry that registers the handler with `@azure/functions`).
+Then run `graphweaver build`. The build detects `graphweaver.azureHandler()` and writes Azure output under `dist/`: `host.json` and `graphql.mjs` (entry that registers the handler with `@azure/functions`). Both it and the backend it loads are ES modules.
 
-Deploy the `dist/` folder to your Azure Function App (Node 18+), with the function app's main entry set to `graphql.js` or as required by your host configuration. See [Azure Functions Node.js v4](https://learn.microsoft.com/en-us/azure/azure-functions/functions-reference-node) for deployment details.
+Deploy the `dist/` folder to your Azure Function App (Node 26+), with `"main": "graphql.mjs"` in the function app's `package.json`. See [Azure Functions Node.js v4](https://learn.microsoft.com/en-us/azure/azure-functions/functions-reference-node) for deployment details.

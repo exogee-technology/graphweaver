@@ -11,4 +11,4 @@ COPY ./ ./
 EXPOSE 9001
 
 # Run the application (replace with your actual command)
-CMD ["node", "index.js"] 
+CMD ["node", "index.mjs"] 

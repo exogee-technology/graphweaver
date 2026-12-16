@@ -25,7 +25,7 @@ describe('buildBackend', () => {
 		}
 	};
 
-	// Serverless packages often ship without a node_modules, so whatever the bundle requires as it
+	// Serverless packages often ship without a node_modules, so whatever the bundle imports as it
 	// loads has to be inside it. MikroORM's Postgres driver imports pg-cursor, which no app knows to
 	// list because only MikroORM depends on it.
 	test(
@@ -85,6 +85,8 @@ describe('buildBackend', () => {
 					export const azureHandler = graphweaver.azureHandler();
 				`,
 			});
+			// What a version that built CommonJS would have left behind, which AWS Lambda would prefer.
+			writeFiles(app, { 'dist/backend/index.js': '', 'dist/graphql.js': '' });
 			fs.symlinkSync(path.join(builderPackage, 'node_modules'), path.join(app, 'node_modules'));
 
 			// esbuild and the builder both take the app's folder from the process's working directory.
@@ -104,6 +106,12 @@ describe('buildBackend', () => {
 			// Azure provides @azure/functions, so it's the only package the deployed app can rely on.
 			const deployed = path.join(root, 'deployed');
 			fs.cpSync(path.join(app, 'dist'), deployed, { recursive: true });
+			expect(fs.readdirSync(deployed).sort()).toEqual(['backend', 'graphql.mjs', 'host.json']);
+			expect(fs.readdirSync(path.join(deployed, 'backend')).sort()).toEqual([
+				'index.json',
+				'index.mjs',
+				'index.mjs.map',
+			]);
 			writeFiles(deployed, {
 				'node_modules/@azure/functions/index.js': `
 					exports.app = {
@@ -116,7 +124,7 @@ describe('buildBackend', () => {
 			const { NODE_PATH: _, ...env } = process.env;
 			const output = execFileSync(
 				process.execPath,
-				['--eval', `require('./graphql.js'); process.exit(0);`],
+				['--input-type=module', '--eval', `await import('./graphql.mjs'); process.exit(0);`],
 				{ cwd: deployed, env, encoding: 'utf8', stdio: 'pipe' }
 			);
 			expect(output).toContain('registered graphql: function');

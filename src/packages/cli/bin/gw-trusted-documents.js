@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 import * as builder from '@exogee/graphweaver-builder';
 import { config } from '@exogee/graphweaver-config';
-import path from 'node:path';
 
 const generateTrustedDocuments = async () => {
 	// Check this before importing anything: getting the schema means importing the built backend,
@@ -10,8 +9,7 @@ const generateTrustedDocuments = async () => {
 	const { trustedDocuments } = config();
 	if (!Object.keys(trustedDocuments?.allowLists ?? {}).length) return;
 
-	const buildDir = path.posix.join('file://', process.cwd(), `./.graphweaver/backend/index.js`);
-	const { graphweaver } = await import(buildDir);
+	const { graphweaver } = await builder.importDevBackend();
 
 	if (!graphweaver?.schema) {
 		console.warn(

@@ -1,11 +1,11 @@
 #!/usr/bin/env node
+import { importDevBackend } from '@exogee/graphweaver-builder';
 import * as utils from '@graphql-tools/utils';
 import { writeFileSync } from 'node:fs';
 import path from 'node:path';
 
 const printSchema = async () => {
-	const buildDir = path.join('file://', process.cwd(), `./.graphweaver/backend/index.js`);
-	const { graphweaver } = await import(buildDir);
+	const { graphweaver } = await importDevBackend();
 
 	if (!graphweaver?.schema) {
 		console.warn(
