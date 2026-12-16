@@ -13,6 +13,11 @@ const content = `/*
 * Please do not edit it directly.
 */`;
 
+// These always serialise to strings and only accept strings. Other custom scalars stay `unknown`.
+// They're keyed by name because codegen gets the schema as SDL, which drops any type hints on the
+// scalars themselves.
+const scalars = { ISOString: 'string', DateScalar: 'string', Decimal: 'string', Time: 'string' };
+
 export const codeGenerator = async (schema: string, options?: CodegenOptions) => {
 	const extensions = '/**/!(*.generated).{ts,tsx}';
 
@@ -44,14 +49,15 @@ export const codeGenerator = async (schema: string, options?: CodegenOptions) =>
 								content,
 							},
 						},
-						'typescript',
+						{
+							typescript: { scalars },
+						},
 					],
 				},
 				'src/': {
 					preset: nearOperationFilePreset,
 					presetConfig: {
 						extension: '.generated.ts',
-						baseTypesPath: 'types.generated.ts',
 					},
 					plugins: [
 						{
@@ -59,7 +65,14 @@ export const codeGenerator = async (schema: string, options?: CodegenOptions) =>
 								content,
 							},
 						},
-						'typescript-operations',
+						{
+							// Import input types and enums from here rather than copying them into every file.
+							'typescript-operations': {
+								importSchemaTypesFrom: 'src/types.generated.ts',
+								namespacedImportName: 'Types',
+								scalars,
+							},
+						},
 						'typescript-react-apollo',
 					],
 				},

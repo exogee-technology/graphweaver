@@ -54,6 +54,7 @@
 	},
 	"devDependencies": {
 		"@exogee/graphweaver": "workspace:*",
+		"@exogee/graphweaver-scalars": "workspace:*",
 		"@exogee/graphweaver-server": "workspace:*",
 		"@mikro-orm/core": "7.2.14",
 		"@mikro-orm/decorators": "7.2.14",
