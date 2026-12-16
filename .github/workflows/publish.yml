@@ -44,9 +44,12 @@ jobs:
 
       - name: Publish package on NPM 📦
         run: |
-          # Every package shares one version, so core's decides the tag. Without this, betas would become `latest`.
+          # Every package shares one version, so core's decides the tag. Prereleases use the text after the
+          # dash (3.0.0-beta-1 -> beta, 3.0.0-rc.1 -> rc) so that they never become `latest`.
           VERSION=$(node -p "require('./packages/core/package.json').version")
-          if [[ "$VERSION" == *beta* ]]; then TAG=beta; else TAG=latest; fi
+          if [[ "$VERSION" =~ ^[0-9.]+-([A-Za-z]+) ]]; then TAG="${BASH_REMATCH[1]}"
+          elif [[ "$VERSION" =~ ^[0-9.]+- ]]; then TAG=prerelease
+          else TAG=latest; fi
           echo "Publishing $VERSION with the '$TAG' tag"
           pnpm -r publish --no-git-checks --access=public --tag="$TAG"
         env:
