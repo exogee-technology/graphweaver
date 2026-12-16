@@ -1091,8 +1091,8 @@ importers:
         specifier: 2.1.1
         version: 2.1.1(esbuild@0.28.2)
       glob:
-        specifier: 15.0.3
-        version: 15.0.3
+        specifier: 15.0.5
+        version: 15.0.5
       graphql:
         specifier: 17.1.0
         version: 17.1.0
@@ -1209,8 +1209,8 @@ importers:
         specifier: 2.4.9
         version: 2.4.9(@types/react@19.3.3)(react@19.3.1)
       glob:
-        specifier: 15.0.3
-        version: 15.0.3
+        specifier: 15.0.5
+        version: 15.0.5
       graphql:
         specifier: 17.1.0
         version: 17.1.0
@@ -1306,8 +1306,8 @@ importers:
         specifier: 0.28.2
         version: 0.28.2
       glob:
-        specifier: 15.0.3
-        version: 15.0.3
+        specifier: 15.0.5
+        version: 15.0.5
       prettier:
         specifier: 3.10.2
         version: 3.10.2
@@ -1385,8 +1385,8 @@ importers:
         specifier: 0.28.2
         version: 0.28.2
       glob:
-        specifier: 15.0.3
-        version: 15.0.3
+        specifier: 15.0.5
+        version: 15.0.5
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -1419,8 +1419,8 @@ importers:
         specifier: 0.28.2
         version: 0.28.2
       glob:
-        specifier: 15.0.3
-        version: 15.0.3
+        specifier: 15.0.5
+        version: 15.0.5
       graphql-type-json:
         specifier: 0.3.2
         version: 0.3.2(graphql@17.1.0)
@@ -1488,8 +1488,8 @@ importers:
         specifier: 0.28.2
         version: 0.28.2
       glob:
-        specifier: 15.0.3
-        version: 15.0.3
+        specifier: 15.0.5
+        version: 15.0.5
       graphql:
         specifier: 17.1.0
         version: 17.1.0
@@ -1573,8 +1573,8 @@ importers:
         specifier: 0.28.2
         version: 0.28.2
       glob:
-        specifier: 15.0.3
-        version: 15.0.3
+        specifier: 15.0.5
+        version: 15.0.5
       typescript:
         specifier: 7.0.2
         version: 7.0.2
@@ -1747,8 +1747,8 @@ importers:
         specifier: 0.28.2
         version: 0.28.2
       glob:
-        specifier: 15.0.3
-        version: 15.0.3
+        specifier: 15.0.5
+        version: 15.0.5
       typescript:
         specifier: 7.0.2
         version: 7.0.2
@@ -1879,8 +1879,8 @@ importers:
         specifier: 0.28.2
         version: 0.28.2
       glob:
-        specifier: 15.0.3
-        version: 15.0.3
+        specifier: 15.0.5
+        version: 15.0.5
       typescript:
         specifier: 7.0.2
         version: 7.0.2
@@ -1907,8 +1907,8 @@ importers:
         specifier: 0.28.2
         version: 0.28.2
       glob:
-        specifier: 15.0.3
-        version: 15.0.3
+        specifier: 15.0.5
+        version: 15.0.5
       typescript:
         specifier: 7.0.2
         version: 7.0.2
@@ -1977,8 +1977,8 @@ importers:
         specifier: 0.28.2
         version: 0.28.2
       glob:
-        specifier: 15.0.3
-        version: 15.0.3
+        specifier: 15.0.5
+        version: 15.0.5
       graphql:
         specifier: 17.1.0
         version: 17.1.0
@@ -2014,8 +2014,8 @@ importers:
         specifier: 0.28.2
         version: 0.28.2
       glob:
-        specifier: 15.0.3
-        version: 15.0.3
+        specifier: 15.0.5
+        version: 15.0.5
       prettier:
         specifier: 3.10.2
         version: 3.10.2
@@ -2054,8 +2054,8 @@ importers:
         specifier: 0.28.2
         version: 0.28.2
       glob:
-        specifier: 15.0.3
-        version: 15.0.3
+        specifier: 15.0.5
+        version: 15.0.5
       prettier:
         specifier: 3.10.2
         version: 3.10.2
@@ -2082,8 +2082,8 @@ importers:
         specifier: 0.28.2
         version: 0.28.2
       glob:
-        specifier: 15.0.3
-        version: 15.0.3
+        specifier: 15.0.5
+        version: 15.0.5
       graphql:
         specifier: 17.1.0
         version: 17.1.0
@@ -2140,8 +2140,8 @@ importers:
         specifier: 0.28.2
         version: 0.28.2
       glob:
-        specifier: 15.0.3
-        version: 15.0.3
+        specifier: 15.0.5
+        version: 15.0.5
       typescript:
         specifier: 7.0.2
         version: 7.0.2
@@ -2168,8 +2168,8 @@ importers:
         specifier: 0.28.2
         version: 0.28.2
       glob:
-        specifier: 15.0.3
-        version: 15.0.3
+        specifier: 15.0.5
+        version: 15.0.5
       typescript:
         specifier: 7.0.2
         version: 7.0.2
@@ -2288,8 +2288,8 @@ importers:
         specifier: 0.28.2
         version: 0.28.2
       glob:
-        specifier: 15.0.3
-        version: 15.0.3
+        specifier: 15.0.5
+        version: 15.0.5
       typescript:
         specifier: 7.0.2
         version: 7.0.2
@@ -2319,8 +2319,8 @@ importers:
         specifier: 0.28.2
         version: 0.28.2
       glob:
-        specifier: 15.0.3
-        version: 15.0.3
+        specifier: 15.0.5
+        version: 15.0.5
       graphql:
         specifier: 17.1.0
         version: 17.1.0
@@ -6874,8 +6874,8 @@ packages:
     resolution: {integrity: sha512-b/6Wnp44YaDWEjgsUduPeOq2X/1/ZvhRpSOwKI5+QpCtLKGpCydMXuQDcmiqFOVosTOoI+g7vXwZrmpz9bU9Lw==}
     engines: {node: 18 || 20 || >=22}
 
-  glob@15.0.3:
-    resolution: {integrity: sha512-jS0UFLp3y/7+mmgtCmiEx/MVMXZFkDZrXXBOKwRD12dDrFCH6LAu0m1Px+irJN2ZMkS6GDpl+SWNNbujFicajg==}
+  glob@15.0.5:
+    resolution: {integrity: sha512-mjC33OaVpvGP6fgQfG4IC/NdDnC50EgW0mTvOqMdW43l8UW7tU5iSUEhR8YgZ3z8lEiCCJKVocWcTmQgpnLIzw==}
     engines: {node: 20 || >=22}
 
   globby@11.1.0:
@@ -14755,7 +14755,7 @@ snapshots:
       minipass: 7.1.3
       path-scurry: 3.0.3
 
-  glob@15.0.3:
+  glob@15.0.5:
     dependencies:
       minimatch: 11.0.13
       path-scurry: 4.1.2
@@ -16416,7 +16416,7 @@ snapshots:
 
   rimraf@6.1.5:
     dependencies:
-      glob: 15.0.3
+      glob: 15.0.5
       package-json-from-dist: 1.0.1
 
   ripemd160@2.0.3:

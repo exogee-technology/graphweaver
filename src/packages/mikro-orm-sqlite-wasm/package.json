@@ -37,7 +37,7 @@
 		"@mikro-orm/core": "7.2.14",
 		"@types/node": "26.6.12",
 		"esbuild": "0.28.2",
-		"glob": "15.0.3",
+		"glob": "15.0.5",
 		"typescript": "7.0.2"
 	},
 	"keywords": [

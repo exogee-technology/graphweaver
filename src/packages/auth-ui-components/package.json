@@ -65,7 +65,7 @@
 		"@types/react-dom": "19.3.0",
 		"dayjs": "1.11.23",
 		"esbuild": "0.28.2",
-		"glob": "15.0.3",
+		"glob": "15.0.5",
 		"react": "19.3.1",
 		"react-dom": "19.3.1",
 		"typescript": "7.0.2",
