@@ -271,11 +271,6 @@ class DatabaseImplementation {
 			},
 			allowGlobalContext: true,
 
-			// MikroORM v7 turned this on by default, which reads and writes timestamp columns that have no
-			// time zone (MySQL/MSSQL datetime, PostgreSQL timestamp) as UTC. Keep the v6 behaviour so
-			// existing data is read the way it was written. Set it in mikroOrmConfig to opt in.
-			forceUtcTimezone: false,
-
 			// Ensure we only ever create one connection to the database.
 			pool: {
 				min: 1,
