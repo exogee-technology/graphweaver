@@ -7,6 +7,7 @@ interface Task {
 	description: string;
 }
 const FIVE_SECONDS = 5 * 1000;
+const CHARSET_BATCH_SIZE = 10;
 
 // TODO: Use env variable
 const fuzzer = new GraphweaverFuzzClient();
@@ -17,7 +18,7 @@ describe('Read operations (queries)', () => {
 		await fuzzer.loginPassword('luke', 'lightsaber123');
 	});
 
-	test('Tasks', { timeout: 10_000 }, async () => {
+	test('Tasks', { timeout: 30_000 }, async () => {
 		const query = request`query tasks($filter: TasksListFilter!) { tasks(filter: $filter) { id description } }`;
 
 		const { data } = await fuzzer.makeRequest<{ tasks: Task[] }>(query, {
@@ -25,7 +26,7 @@ describe('Read operations (queries)', () => {
 		});
 		const expectedTaskIds = data.tasks.map((t) => t.id);
 
-		for (const c of CHARSET) {
+		const checkCharacter = async (c: string) => {
 			const { tasks } = (
 				await fuzzer.makeRequest<{ tasks: Task[] }>(query, {
 					variables: { filter: { description_ilike: `%${c}%` } },
@@ -35,6 +36,13 @@ describe('Read operations (queries)', () => {
 				expect(expectedTaskIds).toContain(id);
 			}
 			expect(expectedTaskIds.length).toBeGreaterThanOrEqual(tasks.length);
+		};
+
+		// One request per character, a few at a time, so a slow CI runner doesn't
+		// push ~90 sequential round trips past the test timeout.
+		const characters = [...CHARSET];
+		for (let i = 0; i < characters.length; i += CHARSET_BATCH_SIZE) {
+			await Promise.all(characters.slice(i, i + CHARSET_BATCH_SIZE).map(checkCharacter));
 		}
 	});
 
