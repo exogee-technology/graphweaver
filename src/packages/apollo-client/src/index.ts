@@ -1,5 +1,5 @@
-export * from './normalise';
-export * from './trusted-documents';
+export * from './normalise.js';
+export * from './trusted-documents.js';
 
 import type { FieldPolicy, TypePolicies } from '@apollo/client';
 

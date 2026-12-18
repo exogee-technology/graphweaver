@@ -1,7 +1,7 @@
-import { ApolloLink } from '@apollo/client';
-import { createPersistedQueryLink } from '@apollo/client/link/persisted-queries';
+import type { ApolloLink } from '@apollo/client';
+import { createPersistedQueryLink } from '@apollo/client/link/persisted-queries/index.js';
 
-import { normaliseDocument } from './normalise';
+import { normaliseDocument } from './normalise.js';
 
 /**
  * The same sha256 of the normalised document the build computes, done in the browser.
