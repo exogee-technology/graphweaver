@@ -1,6 +1,28 @@
 import { ID, Entity, Field } from '@exogee/graphweaver';
 
-import { CognitoUserBackendEntity } from './backend-entity';
+/** A user as the Cognito provider reads it: an AWS SDK user record with `id` set to its Username. */
+export type CognitoUserRecord = {
+	id: string;
+	Username?: string;
+	Enabled?: boolean;
+	UserStatus?: string;
+	Attributes?: { Name?: string; Value?: string }[];
+	Groups?: string[];
+};
+
+/**
+ * The value of each `CognitoUser` field for a user record. The GraphQL entity and the provider's
+ * filter both read fields through this, so a filter matches exactly what a query would return.
+ */
+export const cognitoUserFields = (user: CognitoUserRecord) => ({
+	id: user.id,
+	username: user.Username,
+	enabled: user.Enabled,
+	email: user.Attributes?.find((attribute) => attribute.Name === 'email')?.Value ?? null,
+	userStatus: user.UserStatus ?? null,
+	groups: user.Groups?.join(',') ?? '',
+	attributes: user.Attributes === undefined ? null : JSON.stringify(user.Attributes),
+});
 
 @Entity('CognitoUser')
 export class CognitoUser {
@@ -8,35 +30,26 @@ export class CognitoUser {
 	id!: string;
 
 	@Field(() => String)
-	async username({ dataEntity }: CognitoUserBackendEntity) {
-		return dataEntity.Username;
-	}
+	username!: string;
 
 	@Field(() => Boolean)
-	async enabled({ dataEntity }: CognitoUserBackendEntity) {
-		return dataEntity.Enabled;
-	}
+	enabled!: boolean;
 
 	@Field(() => String, { nullable: true })
-	async email({ dataEntity }: CognitoUserBackendEntity) {
-		return (
-			dataEntity.Attributes.find((attribute: { Name: string }) => attribute.Name === 'email')
-				?.Value ?? null
-		);
-	}
+	email?: string | null;
 
 	@Field(() => String, { nullable: true })
-	async userStatus({ dataEntity }: CognitoUserBackendEntity) {
-		return dataEntity.UserStatus;
-	}
+	userStatus?: string | null;
 
 	@Field(() => String, { nullable: true })
-	async groups({ dataEntity }: CognitoUserBackendEntity) {
-		return dataEntity.Groups?.join(',') ?? '';
-	}
+	groups?: string | null;
 
 	@Field(() => String, { nullable: true })
-	async attributes({ dataEntity }: CognitoUserBackendEntity) {
-		return JSON.stringify(dataEntity.Attributes);
+	attributes?: string | null;
+
+	static fromBackendEntity(user: CognitoUserRecord | null | undefined) {
+		// Graphweaver passes null through when no user was found.
+		if (!user) return null;
+		return Object.assign(new CognitoUser(), cognitoUserFields(user));
 	}
 }

@@ -39,6 +39,7 @@
 	"dependencies": {
 		"@exogee/graphweaver": "workspace:*",
 		"@exogee/graphweaver-auth": "workspace:*",
+		"@exogee/graphweaver-aws": "workspace:*",
 		"@exogee/graphweaver-mikroorm": "workspace:*",
 		"@exogee/graphweaver-scalars": "workspace:*",
 		"@exogee/graphweaver-server": "workspace:*",

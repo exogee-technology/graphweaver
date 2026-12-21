@@ -17,6 +17,7 @@
 		"format": "prettier --write .",
 		"lint": "prettier --check .",
 		"package:pack": "pnpm pack",
+		"test": "vitest",
 		"version": "npm version --no-git-tag-version"
 	},
 	"license": "Apache-2.0",
@@ -25,7 +26,8 @@
 		"esbuild": "0.28.1",
 		"graphql-type-json": "0.3.2",
 		"prettier": "3.9.6",
-		"typescript": "7.0.2"
+		"typescript": "7.0.2",
+		"vitest": "4.1.0"
 	},
 	"peerDependencies": {
 		"@exogee/graphweaver": "workspace:*",
