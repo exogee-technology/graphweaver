@@ -30,7 +30,7 @@
 	"devDependencies": {
 		"@types/node": "26.6.12",
 		"esbuild": "0.28.2",
-		"glob": "15.0.5",
+		"glob": "15.0.9",
 		"typescript": "7.0.2"
 	},
 	"keywords": [
