@@ -61,7 +61,7 @@
 	},
 	"devDependencies": {
 		"@playwright/test": "1.66.0",
-		"@simplewebauthn/server": "14.2.0",
+		"@simplewebauthn/server": "14.2.1",
 		"@types/node": "26.6.12",
 		"@types/pg": "8.23.1",
 		"csv-parse": "7.0.3",
