@@ -36,7 +36,7 @@
 	"devDependencies": {
 		"@exogee/graphweaver": "workspace:*",
 		"@types/node": "26.6.12",
-		"aws-cdk": "2.1150.0",
+		"aws-cdk": "2.1151.0",
 		"aws-cdk-lib": "2.279.0",
 		"constructs": "10.8.1",
 		"dotenv-cli": "11.1.0",
