@@ -1,8 +1,9 @@
 import { getOneUser, getManyUsers, mapId, createUser, toggleUserStatus } from '../util';
 
 import { CognitoIdentityProviderClient } from '@aws-sdk/client-cognito-identity-provider';
-import { CognitoUser, CognitoUserBackendEntity } from '../entities';
+import { CognitoUser, CognitoUserBackendEntity, cognitoUserFields } from '../entities';
 import { createProvider } from './base-provider';
+import { matchesFilter, requiredId } from './filter';
 import { graphweaverMetadata } from '@exogee/graphweaver';
 
 type Context = {
@@ -16,6 +17,20 @@ export interface CreateAwsCognitoUserResolverOptions {
 	userPoolId: string;
 	endpoint?: string;
 }
+
+const findOneUser = async (
+	client: CognitoIdentityProviderClient,
+	UserPoolId: string,
+	Username: string
+) => {
+	try {
+		const user = await getOneUser(client, UserPoolId, Username);
+		return user ? [user] : [];
+	} catch (error) {
+		if ((error as Error)?.name === 'UserNotFoundException') return [];
+		throw error;
+	}
+};
 
 export const createAwsCognitoUserProvider = ({
 	region,
@@ -36,11 +51,15 @@ export const createAwsCognitoUserProvider = ({
 			};
 		},
 		read: async ({ client, UserPoolId }, filter) => {
-			if (filter?.id) return mapId(await getOneUser(client, UserPoolId, String(filter.id)));
+			// When the filter can only match one user, fetch just that user rather than the whole pool.
+			const id = requiredId(filter);
+			const users =
+				id === undefined
+					? await getManyUsers(client, UserPoolId)
+					: await findOneUser(client, UserPoolId, id);
 
-			if (Array.isArray(filter?._or)) return (await getManyUsers(client, UserPoolId)).map(mapId);
-
-			return (await getManyUsers(client, UserPoolId)).map(mapId);
+			// The rest of the filter, including any access control filter, still has to match.
+			return users.map(mapId).filter((user: any) => matchesFilter(cognitoUserFields(user), filter));
 		},
 		create: async ({ client, UserPoolId }, entity) => {
 			const result = await createUser(client, UserPoolId, entity);
