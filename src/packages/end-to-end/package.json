@@ -71,7 +71,7 @@
 		"mysql2": "3.26.6",
 		"pg": "8.23.1",
 		"supertest-graphql": "1.1.4",
-		"typescript": "7.0.2"
+		"typescript": "7.1.2"
 	},
 	"keywords": [
 		"graphql",

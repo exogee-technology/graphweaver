@@ -94,7 +94,7 @@
 		"graphql": "17.1.0",
 		"react": "19.3.1",
 		"react-dom": "19.3.1",
-		"typescript": "7.0.2",
+		"typescript": "7.1.2",
 		"vite": "8.4.4",
 		"vite-plugin-graphweaver": "workspace:*",
 		"vitest": "5.1.2"

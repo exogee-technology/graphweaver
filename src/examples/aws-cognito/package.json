@@ -37,7 +37,7 @@
 		"@types/react": "19.3.4",
 		"@types/react-dom": "19.3.0",
 		"graphweaver": "workspace:*",
-		"typescript": "7.0.2"
+		"typescript": "7.1.2"
 	},
 	"keywords": [
 		"graphql",
