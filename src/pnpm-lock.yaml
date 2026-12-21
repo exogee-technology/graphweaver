@@ -1255,8 +1255,8 @@ importers:
   packages/auth:
     dependencies:
       '@apollo/server':
-        specifier: 6.0.0
-        version: 6.0.0(graphql@17.1.0)(supports-color@11.0.0)
+        specifier: 6.0.1
+        version: 6.0.1(graphql@17.1.0)(supports-color@11.0.0)
       '@exogee/graphweaver':
         specifier: workspace:*
         version: link:../core
@@ -1714,8 +1714,8 @@ importers:
   packages/core:
     dependencies:
       '@apollo/server':
-        specifier: 6.0.0
-        version: 6.0.0(graphql@17.1.0)(supports-color@11.0.0)
+        specifier: 6.0.1
+        version: 6.0.1(graphql@17.1.0)(supports-color@11.0.0)
       '@exogee/graphweaver-scalars':
         specifier: workspace:*
         version: link:../scalars
@@ -1947,8 +1947,8 @@ importers:
   packages/mikroorm:
     dependencies:
       '@apollo/server':
-        specifier: 6.0.0
-        version: 6.0.0(graphql@17.1.0)(supports-color@11.0.0)
+        specifier: 6.0.1
+        version: 6.0.1(graphql@17.1.0)(supports-color@11.0.0)
       '@aws-sdk/client-secrets-manager':
         specifier: 3.1189.0
         version: 3.1189.0
@@ -2125,23 +2125,23 @@ importers:
   packages/server:
     dependencies:
       '@apollo/server':
-        specifier: 6.0.0
-        version: 6.0.0(graphql@17.1.0)(supports-color@11.0.0)
+        specifier: 6.0.1
+        version: 6.0.1(graphql@17.1.0)(supports-color@11.0.0)
       '@as-integrations/aws-lambda':
         specifier: 4.1.0
-        version: 4.1.0(@apollo/server@6.0.0(graphql@17.1.0)(supports-color@11.0.0))
+        version: 4.1.0(@apollo/server@6.0.1(graphql@17.1.0)(supports-color@11.0.0))
       '@as-integrations/azure-functions':
         specifier: 0.3.0
-        version: 0.3.0(@apollo/server@6.0.0(graphql@17.1.0)(supports-color@11.0.0))(@azure/functions@4.17.1)
+        version: 0.3.0(@apollo/server@6.0.1(graphql@17.1.0)(supports-color@11.0.0))(@azure/functions@4.17.1)
       '@as-integrations/fastify':
         specifier: 3.1.0
-        version: 3.1.0(@apollo/server@6.0.0(graphql@17.1.0)(supports-color@11.0.0))(fastify@5.12.9)
+        version: 3.1.0(@apollo/server@6.0.1(graphql@17.1.0)(supports-color@11.0.0))(fastify@5.12.9)
       '@azure/functions':
         specifier: 4.17.1
         version: 4.17.1
       '@escape.tech/graphql-armor':
         specifier: 3.2.1
-        version: 3.2.1(@apollo/server@6.0.0(graphql@17.1.0)(supports-color@11.0.0))(@envelop/core@5.6.1)(@escape.tech/graphql-armor-types@0.7.1)
+        version: 3.2.1(@apollo/server@6.0.1(graphql@17.1.0)(supports-color@11.0.0))(@envelop/core@5.6.1)(@escape.tech/graphql-armor-types@0.7.1)
       '@exogee/graphweaver':
         specifier: workspace:*
         version: link:../core
@@ -2331,8 +2331,8 @@ importers:
   packages/xero:
     dependencies:
       '@apollo/server':
-        specifier: 6.0.0
-        version: 6.0.0(graphql@17.1.0)(supports-color@11.0.0)
+        specifier: 6.0.1
+        version: 6.0.1(graphql@17.1.0)(supports-color@11.0.0)
       '@exogee/graphweaver':
         specifier: workspace:*
         version: link:../core
@@ -2399,8 +2399,8 @@ packages:
     peerDependencies:
       graphql: 17.1.0
 
-  '@apollo/server@6.0.0':
-    resolution: {integrity: sha512-uCXhGo6ZhtZ0YAI/kvpfFatUT2oIv/zLKKTH0gkf83JTlc5V9HiIDXndXIEKrqXn4qw7sY83tDgKLd2soDB3tg==}
+  '@apollo/server@6.0.1':
+    resolution: {integrity: sha512-TU/e5dZ0xvIofXmfqFRLH0eNCspD7r1Gk3QmYFb1WNF7DiICDvAIaoPBQ2NNC3jnLa2Pm5mtNhHzWRInsLYPXg==}
     engines: {node: '>=22.18'}
     peerDependencies:
       graphql: 17.1.0
@@ -9484,7 +9484,7 @@ snapshots:
       '@apollo/utils.logger': 3.0.0
       graphql: 17.1.0
 
-  '@apollo/server@6.0.0(graphql@17.1.0)(supports-color@11.0.0)':
+  '@apollo/server@6.0.1(graphql@17.1.0)(supports-color@11.0.0)':
     dependencies:
       '@apollo/cache-control-types': 1.1.0(graphql@17.1.0)
       '@apollo/server-gateway-interface': 2.2.0(graphql@17.1.0)
@@ -9570,19 +9570,19 @@ snapshots:
       immutable: 5.2.1
       invariant: 2.2.4
 
-  '@as-integrations/aws-lambda@4.1.0(@apollo/server@6.0.0(graphql@17.1.0)(supports-color@11.0.0))':
+  '@as-integrations/aws-lambda@4.1.0(@apollo/server@6.0.1(graphql@17.1.0)(supports-color@11.0.0))':
     dependencies:
-      '@apollo/server': 6.0.0(graphql@17.1.0)(supports-color@11.0.0)
+      '@apollo/server': 6.0.1(graphql@17.1.0)(supports-color@11.0.0)
       '@types/aws-lambda': 8.10.165
 
-  '@as-integrations/azure-functions@0.3.0(@apollo/server@6.0.0(graphql@17.1.0)(supports-color@11.0.0))(@azure/functions@4.17.1)':
+  '@as-integrations/azure-functions@0.3.0(@apollo/server@6.0.1(graphql@17.1.0)(supports-color@11.0.0))(@azure/functions@4.17.1)':
     dependencies:
-      '@apollo/server': 6.0.0(graphql@17.1.0)(supports-color@11.0.0)
+      '@apollo/server': 6.0.1(graphql@17.1.0)(supports-color@11.0.0)
       '@azure/functions': 4.17.1
 
-  '@as-integrations/fastify@3.1.0(@apollo/server@6.0.0(graphql@17.1.0)(supports-color@11.0.0))(fastify@5.12.9)':
+  '@as-integrations/fastify@3.1.0(@apollo/server@6.0.1(graphql@17.1.0)(supports-color@11.0.0))(fastify@5.12.9)':
     dependencies:
-      '@apollo/server': 6.0.0(graphql@17.1.0)(supports-color@11.0.0)
+      '@apollo/server': 6.0.1(graphql@17.1.0)(supports-color@11.0.0)
       fastify: 5.12.9
       fastify-plugin: 5.1.0
 
@@ -10279,7 +10279,7 @@ snapshots:
     dependencies:
       graphql: 17.1.0
 
-  '@escape.tech/graphql-armor@3.2.1(@apollo/server@6.0.0(graphql@17.1.0)(supports-color@11.0.0))(@envelop/core@5.6.1)(@escape.tech/graphql-armor-types@0.7.1)':
+  '@escape.tech/graphql-armor@3.2.1(@apollo/server@6.0.1(graphql@17.1.0)(supports-color@11.0.0))(@envelop/core@5.6.1)(@escape.tech/graphql-armor-types@0.7.1)':
     dependencies:
       '@escape.tech/graphql-armor-block-field-suggestions': 3.0.2
       '@escape.tech/graphql-armor-cost-limit': 2.4.4
@@ -10289,7 +10289,7 @@ snapshots:
       '@escape.tech/graphql-armor-max-tokens': 2.5.2
       graphql: 17.1.0
     optionalDependencies:
-      '@apollo/server': 6.0.0(graphql@17.1.0)(supports-color@11.0.0)
+      '@apollo/server': 6.0.1(graphql@17.1.0)(supports-color@11.0.0)
       '@envelop/core': 5.6.1
       '@escape.tech/graphql-armor-types': 0.7.1
 
