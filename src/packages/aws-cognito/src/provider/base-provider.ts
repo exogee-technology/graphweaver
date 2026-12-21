@@ -89,8 +89,8 @@ export const createProvider = <Context, D extends WithId>(options: ProviderOptio
 		}
 
 		async findOne(filter: Filter<D>): Promise<D | null> {
-			const result = (await this.find(filter, { limit: 1 }))[0];
-			return this._mapDataEntity(result) || null;
+			const [result] = await this.find(filter, { limit: 1 });
+			return result ?? null;
 		}
 
 		async findByRelatedId(): Promise<D[]> {
