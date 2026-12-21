@@ -6,7 +6,8 @@ on:
 
 jobs:
   sqlite-end-to-end-tests:
-    runs-on: ubuntu-latest
+    # Pinned: Playwright 1.59 cannot install Chromium on Ubuntu 26.04, which ubuntu-latest now is.
+    runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: src
