@@ -58,9 +58,6 @@
 		"@mikro-orm/mysql": {
 			"optional": true
 		},
-		"@mikro-orm/sql": {
-			"optional": true
-		},
 		"@mikro-orm/postgresql": {
 			"optional": true
 		},
