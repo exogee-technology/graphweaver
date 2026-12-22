@@ -7,9 +7,9 @@ import isEqual from 'react-fast-compare';
 import { customFields as authCustomFields } from 'virtual:graphweaver-auth-ui-components';
 import { customFields } from 'virtual:graphweaver-user-supplied-custom-fields';
 import { useLocation, useParams, useSearchParams } from 'wouter';
-import { DetailPanelFieldLabel } from '../detail-panel-field-label';
-import { getEntityListQueryName } from '../documents/entity-list';
-import { queryForEntityEdit } from '../documents/entity-edit';
+import { DetailPanelFieldLabel } from '../detail-panel-field-label/index.js';
+import { getEntityListQueryName } from '../documents/entity-list.js';
+import { queryForEntityEdit } from '../documents/entity-edit.js';
 import {
 	AdminUIFilterType,
 	CustomField,
@@ -21,7 +21,7 @@ import {
 	unwrapGraphQLErrors,
 	useSchema,
 	useSelectedEntity,
-} from '../utils';
+} from '../utils/index.js';
 import {
 	BooleanField,
 	DateField,
@@ -33,14 +33,14 @@ import {
 	RelationshipCountField,
 	RichTextField,
 	TextField,
-} from './fields';
+} from './fields/index.js';
 import {
 	generateCreateEntityMutation,
 	generateUpdateEntityMutation,
-} from '../documents/detail-panel';
+} from '../documents/detail-panel.js';
 import styles from './styles.module.css';
-import { dataTransforms } from './use-data-transform';
-import { isValueEmpty, parseValueForForm, transformValueForForm } from './util';
+import { dataTransforms } from './use-data-transform.js';
+import { isValueEmpty, parseValueForForm, transformValueForForm } from './util.js';
 
 interface ResultBaseType {
 	id: string;

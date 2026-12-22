@@ -1,5 +1,5 @@
 import { useCurrentEditor } from '@tiptap/react';
-import { editorClickHandler } from './utils';
+import { editorClickHandler } from './utils.js';
 import styles from './styles.module.css';
 
 interface Props {

@@ -12,7 +12,7 @@ import {
 	RelationshipFilter,
 	TextFilter,
 	validateFilter,
-} from '../filters';
+} from '../filters/index.js';
 import {
 	AdminUIFilterType,
 	decodeSearchParams,
@@ -20,10 +20,10 @@ import {
 	Filter,
 	routeFor,
 	useSchema,
-} from '../utils';
+} from '../utils/index.js';
 
 import styles from './styles.module.css';
-import { useDebounce } from '../hooks';
+import { useDebounce } from '../hooks/index.js';
 
 export const FilterBar = ({ iconBefore }: { iconBefore?: ReactNode }) => {
 	const { entity: entityName, id } = useParams();

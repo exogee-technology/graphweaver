@@ -5,10 +5,10 @@ import { csvExportOverrides } from 'virtual:graphweaver-admin-ui-csv-export-over
 import { Loader, Stack, Text } from '@mantine/core';
 import { Button, Modal, notify } from '@exogee/graphweaver-ui';
 
-import { apolloClient } from '../apollo';
-import { exportToCSV, Filter, SortEntity, useSchema, useSelectedEntity } from '../utils';
+import { apolloClient } from '../apollo.js';
+import { exportToCSV, Filter, SortEntity, useSchema, useSelectedEntity } from '../utils/index.js';
 
-import { defaultQuery } from './graphql';
+import { defaultQuery } from './graphql.js';
 
 const DEFAULT_EXPORT_PAGE_SIZE = 200;
 

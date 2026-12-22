@@ -5,8 +5,8 @@ import {
 	PasskeyChallenge,
 	PasswordChallenge,
 	Web3Challenge,
-} from '../../components';
-import { AuthenticationMethod } from '../../types';
+} from '../../components/index.js';
+import { AuthenticationMethod } from '../../types.js';
 
 export const Challenge = () => {
 	const [searchParams] = useSearchParams();

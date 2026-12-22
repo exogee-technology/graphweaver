@@ -1,8 +1,8 @@
 import { DetailedHTMLProps, HTMLAttributes, PropsWithChildren, useMemo } from 'react';
 import clsx from 'clsx';
 import styles from './styles.module.css';
-import { LargeStar } from './large-star';
-import { SmallStar } from './small-star';
+import { LargeStar } from './large-star.js';
+import { SmallStar } from './small-star.js';
 
 const randomNumber = (min: number, max: number) => {
 	return Math.floor(Math.random() * (max - min + 1)) + min;

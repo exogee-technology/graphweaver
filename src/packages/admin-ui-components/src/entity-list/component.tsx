@@ -5,16 +5,22 @@ import { useMemo, useState } from 'react';
 import { useLocation, useParams, useSearchParams } from 'wouter';
 import { Button, DataTable, Modal, notify, type DataTableSort } from '@exogee/graphweaver-ui';
 
-import { generateDeleteManyEntitiesMutation } from '../documents/detail-panel';
-import { ErrorView } from '../error-view';
-import { Header } from '../header';
-import { ListToolBar } from '../list-toolbar';
-import { SelectionBar } from '../selection-bar';
-import { SortEntity, decodeSearchParams, getOrderByQuery, routeFor, useSchema } from '../utils';
-import { convertEntityToColumns } from './columns';
-import { QueryResponse, queryForEntityPage } from '../documents/entity-list';
+import { generateDeleteManyEntitiesMutation } from '../documents/detail-panel.js';
+import { ErrorView } from '../error-view/index.js';
+import { Header } from '../header/index.js';
+import { ListToolBar } from '../list-toolbar/index.js';
+import { SelectionBar } from '../selection-bar/index.js';
+import {
+	SortEntity,
+	decodeSearchParams,
+	getOrderByQuery,
+	routeFor,
+	useSchema,
+} from '../utils/index.js';
+import { convertEntityToColumns } from './columns.js';
+import { QueryResponse, queryForEntityPage } from '../documents/entity-list.js';
 
-import { ExportModal } from '../export-modal';
+import { ExportModal } from '../export-modal/index.js';
 import styles from './styles.module.css';
 
 /** How many rows we fetch per page of an entity list. */

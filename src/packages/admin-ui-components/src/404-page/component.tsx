@@ -2,8 +2,8 @@ import { Link } from 'wouter';
 import { Space } from '@mantine/core';
 import { Button } from '@exogee/graphweaver-ui';
 
-import { GraphweaverLogo, StarField } from '..';
-import { ErrorIcon } from '../assets';
+import { GraphweaverLogo, StarField } from '../index.js';
+import { ErrorIcon } from '../assets/index.js';
 import styles from './styles.module.css';
 
 export const Page404 = () => {

@@ -1,4 +1,4 @@
-import { AdminUIFilterType, EntityField, Filter } from '../utils';
+import { AdminUIFilterType, EntityField, Filter } from '../utils/index.js';
 
 const getValidFilterProperties = (fields: EntityField[]): Set<string> => {
 	// This is a list of all the supported filter keys for this entity

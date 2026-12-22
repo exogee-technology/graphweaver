@@ -1,8 +1,8 @@
 import { Select } from '@mantine/core';
 import { Field, FieldProps } from 'formik';
 
-import { useDataTransform } from '..';
-import { EntityField } from '../../utils';
+import { useDataTransform } from '../index.js';
+import { EntityField } from '../../utils/index.js';
 
 // The form keeps the selection as `[{ value }]`, matching the other select-based fields.
 type BooleanFormValue = boolean | { value: boolean }[] | null | undefined;

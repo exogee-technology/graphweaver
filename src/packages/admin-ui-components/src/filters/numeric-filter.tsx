@@ -1,6 +1,6 @@
 import { NumberInput } from '@mantine/core';
 
-import { Filter } from '../';
+import { Filter } from '../index.js';
 
 export interface NumericFilterProps {
 	fieldName: string;

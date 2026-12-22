@@ -1,6 +1,8 @@
 import esbuild from 'esbuild';
 import { copy } from 'esbuild-plugin-copy';
 
+import { buildForNode } from '../../scripts/build-for-node.mjs';
+
 void (async () => {
 	const { glob } = await import('glob');
 	const entryPoints = await glob('./src/**/*.{ts,tsx,css}');
@@ -25,4 +27,6 @@ void (async () => {
 			}),
 		],
 	});
+
+	await buildForNode();
 })();

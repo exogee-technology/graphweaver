@@ -3,7 +3,7 @@ import { createGraphiQLFetcher } from '@graphiql/toolkit';
 
 import 'graphiql/style.css';
 
-import { uri, localStorageAuthKey } from '../config';
+import { uri, localStorageAuthKey } from '../config.js';
 
 // This Fetch Middleware does a few things:
 //   1. If there's something called `graphweaver-auth` in local storage, we need to send that to the server.

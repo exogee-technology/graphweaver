@@ -1,5 +1,5 @@
 import { CustomField } from '@exogee/graphweaver-admin-ui-components';
-import { ConfirmComponent, PasswordComponent, SecretFieldComponent } from './components';
+import { ConfirmComponent, PasswordComponent, SecretFieldComponent } from './components/index.js';
 
 export const customFields = new Map<string, CustomField[]>();
 

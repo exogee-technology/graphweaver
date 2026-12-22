@@ -4,10 +4,10 @@ import { useField } from 'formik';
 import { ComboBox, type ComboBoxOption, type LoadOptions } from '@exogee/graphweaver-ui';
 import { useMemo, useCallback } from 'react';
 
-import { EntityField, substringFilterForFields, useSchema } from '../../utils';
-import { getRelationshipQuery } from '../../documents/detail-panel';
-import { useDataTransform } from '../use-data-transform';
-import { getFieldId } from '../util';
+import { EntityField, substringFilterForFields, useSchema } from '../../utils/index.js';
+import { getRelationshipQuery } from '../../documents/detail-panel.js';
+import { useDataTransform } from '../use-data-transform.js';
+import { getFieldId } from '../util.js';
 
 const PAGE_SIZE = 100;
 

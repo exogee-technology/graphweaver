@@ -1,4 +1,4 @@
-import { CodeViewer } from '../code-viewer';
+import { CodeViewer } from '../code-viewer/index.js';
 
 export const JsonViewer = ({ text }: { text: string | Record<string, unknown> }) => (
 	<CodeViewer

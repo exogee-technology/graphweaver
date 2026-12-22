@@ -1,4 +1,4 @@
-import { Entity, EntityField } from '../utils';
+import { Entity, EntityField } from '../utils/index.js';
 
 // This is used to validate if a value is empty in the context of a form
 export const isValueEmpty = (value: unknown) =>

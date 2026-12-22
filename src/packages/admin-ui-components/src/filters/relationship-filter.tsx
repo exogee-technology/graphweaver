@@ -1,9 +1,9 @@
 import { useApolloClient } from '@apollo/client';
 import { ComboBox, type ComboBoxOption, type LoadOptions } from '@exogee/graphweaver-ui';
-import { Filter, substringFilterForFields, useSchema } from '../utils';
-import { fragmentForDisplayValueOfEntity, getRelationshipQuery } from '../documents/filters';
+import { Filter, substringFilterForFields, useSchema } from '../utils/index.js';
+import { fragmentForDisplayValueOfEntity, getRelationshipQuery } from '../documents/filters.js';
 import { useCallback } from 'react';
-import { toSelectOption } from './utils';
+import { toSelectOption } from './utils.js';
 
 export type RelationshipFilterType = { [fieldIn: string]: string[] };
 

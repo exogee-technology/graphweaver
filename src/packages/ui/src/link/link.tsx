@@ -1,6 +1,6 @@
 import { Anchor, type AnchorProps, type ElementProps } from '@mantine/core';
 
-import { useLinkComponent } from '../link-adapter';
+import { useLinkComponent } from '../link-adapter/index.js';
 
 export interface LinkProps extends AnchorProps, ElementProps<'a', keyof AnchorProps> {
 	href: string;

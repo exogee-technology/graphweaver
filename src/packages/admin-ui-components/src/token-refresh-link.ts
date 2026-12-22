@@ -1,6 +1,6 @@
 import { ApolloLink, Observable } from '@apollo/client';
 import { jwtDecode } from 'jwt-decode';
-import { localStorageAuthKey, localStorageRefreshTokenKey } from './config';
+import { localStorageAuthKey, localStorageRefreshTokenKey } from './config.js';
 
 // Refresh tokens before they expire (default: 15 minutes)
 // Can be configured via VITE_AUTH_TOKEN_REFRESH_THRESHOLD_SECONDS

@@ -2,7 +2,7 @@ import { Group, Menu } from '@mantine/core';
 import { Button } from '@exogee/graphweaver-ui';
 import { RowSelectionState } from '@tanstack/react-table';
 
-import { ChevronDownIcon } from '../assets/16-chevron-down';
+import { ChevronDownIcon } from '../assets/16-chevron-down.js';
 import styles from './styles.module.css';
 
 export interface SelectionBarProps {

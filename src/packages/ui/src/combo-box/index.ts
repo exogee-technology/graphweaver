@@ -1,2 +1,2 @@
-export * from './combo-box';
-export type * from './types';
+export * from './combo-box.js';
+export type * from './types.js';

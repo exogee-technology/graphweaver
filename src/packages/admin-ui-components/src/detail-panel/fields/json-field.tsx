@@ -1,7 +1,7 @@
 import clsx from 'clsx';
 import { useField } from 'formik';
 
-import { useAutoFocus } from '../../hooks';
+import { useAutoFocus } from '../../hooks/index.js';
 import styles from '../styles.module.css';
 
 export const JSONField = ({

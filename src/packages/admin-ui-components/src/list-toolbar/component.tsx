@@ -1,7 +1,7 @@
 import { useParams } from 'wouter';
 
-import { useSchema } from '../utils';
-import { ToolBar } from '../toolbar';
+import { useSchema } from '../utils/index.js';
+import { ToolBar } from '../toolbar/index.js';
 
 interface ListToolBarProps {
 	count?: number;

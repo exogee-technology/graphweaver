@@ -1,8 +1,8 @@
 import { DatePicker, type DateRangeValue } from '@exogee/graphweaver-ui';
 import { useEffect, useRef, useState } from 'react';
 
-import { AdminUIFilterType, dateTimeFieldTypes, Filter } from '../';
-import { fromPickerValue, toPickerValue } from './date-values';
+import { AdminUIFilterType, dateTimeFieldTypes, Filter } from '../index.js';
+import { fromPickerValue, toPickerValue } from './date-values.js';
 
 export type DateRangeFilterType = { [x: string]: string } | undefined;
 

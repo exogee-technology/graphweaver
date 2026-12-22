@@ -1,9 +1,9 @@
 import { Space } from '@mantine/core';
 import { useState } from 'react';
 
-import { SpanTree } from '../utils';
-import { UnixNanoTimestamp } from '../utils';
-import { ChevronDownIcon } from '../assets';
+import { SpanTree } from '../utils/index.js';
+import { UnixNanoTimestamp } from '../utils/index.js';
+import { ChevronDownIcon } from '../assets/index.js';
 
 import styles from './styles.module.css';
 import clsx from 'clsx';

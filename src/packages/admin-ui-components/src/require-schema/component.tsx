@@ -1,7 +1,7 @@
 import { Center, Loader } from '@mantine/core';
 import type { ReactNode } from 'react';
 
-import { useSchema } from '../utils';
+import { useSchema } from '../utils/index.js';
 
 export interface RequireSchemaProps {
 	children?: ReactNode;

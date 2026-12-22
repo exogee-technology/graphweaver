@@ -1,3 +1,3 @@
-export * from './backend-row';
-export * from './dashboard-row';
-export * from './entity-row';
+export * from './backend-row.js';
+export * from './dashboard-row.js';
+export * from './entity-row.js';

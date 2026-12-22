@@ -4,8 +4,8 @@ import type { FallbackProps } from 'react-error-boundary';
 import { Space } from '@mantine/core';
 import { Button } from '@exogee/graphweaver-ui';
 
-import { GraphweaverLogo, StarField } from '..';
-import { ErrorIcon } from '../assets';
+import { GraphweaverLogo, StarField } from '../index.js';
+import { ErrorIcon } from '../assets/index.js';
 import styles from './styles.module.css';
 
 const originalButtonText = 'Copy Error Information to Clipboard';

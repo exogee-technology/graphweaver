@@ -1,7 +1,7 @@
 import { MultiSelect, Select } from '@mantine/core';
 import { useField } from 'formik';
 
-import { Enum } from '../../utils';
+import { Enum } from '../../utils/index.js';
 
 export const EnumField = ({
 	name,

@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { EntityField } from '../utils';
+import { EntityField } from '../utils/index.js';
 
 export interface DataTransform<T> {
 	field: EntityField;

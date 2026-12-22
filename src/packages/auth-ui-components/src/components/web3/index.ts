@@ -1,1 +1,1 @@
-export * from './challenge';
+export * from './challenge/index.js';

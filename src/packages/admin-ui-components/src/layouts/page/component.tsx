@@ -1,4 +1,4 @@
-import { DefaultLayout } from '../default';
+import { DefaultLayout } from '../default/index.js';
 import React from 'react';
 import styles from '../styles.module.css';
 

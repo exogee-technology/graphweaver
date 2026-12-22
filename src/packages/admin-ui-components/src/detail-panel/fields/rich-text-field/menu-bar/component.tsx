@@ -8,12 +8,12 @@ import {
 	EditorSeparatorIcon,
 	EditorStrikeIcon,
 	EditorUndoIcon,
-} from '../../../../assets';
-import { Props } from './utils';
-import { HeaderOptions } from './header-options';
-import { ListOptions } from './list-options';
-import { LinkButton } from './link-button';
-import { Button } from './button';
+} from '../../../../assets/index.js';
+import { Props } from './utils.js';
+import { HeaderOptions } from './header-options.js';
+import { ListOptions } from './list-options.js';
+import { LinkButton } from './link-button.js';
+import { Button } from './button.js';
 import styles from './styles.module.css';
 
 export const MenuBar = (props: Props) => {

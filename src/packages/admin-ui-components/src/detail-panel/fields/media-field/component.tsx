@@ -2,13 +2,13 @@ import { useState } from 'react';
 import { useField, useFormikContext } from 'formik';
 import { useMutation } from '@apollo/client';
 
-import { EntityField } from '../../../utils';
-import { getDeleteUrlMutation, getUploadUrlMutation } from '../../../documents/detail-panel';
+import { EntityField } from '../../../utils/index.js';
+import { getDeleteUrlMutation, getUploadUrlMutation } from '../../../documents/detail-panel.js';
 import { Button, notify } from '@exogee/graphweaver-ui';
-import { useAutoFocus } from '../../../hooks';
+import { useAutoFocus } from '../../../hooks/index.js';
 
 import styles from './styles.module.css';
-import { useDataTransform } from '../../use-data-transform';
+import { useDataTransform } from '../../use-data-transform.js';
 
 const internalKey = Symbol('media-field-internal');
 

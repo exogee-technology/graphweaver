@@ -1,5 +1,5 @@
-import { Logout } from '../../logout';
-import { getAuth0Client } from '../client';
+import { Logout } from '../../logout/index.js';
+import { getAuth0Client } from '../client.js';
 
 type Auth0LogoutProps = {
 	redirectTo?: string;

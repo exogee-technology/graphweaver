@@ -23,6 +23,7 @@
 		"fix:project:references": "pnpm set-project-references --save",
 		"force:build": "TURBO_FORCE=true pnpm build",
 		"format": "pnpm prettier",
+		"check:node-imports": "node scripts/check-node-imports.mjs",
 		"lint:fix": "oxlint --fix .",
 		"lint": "oxlint .",
 		"pack:all": "rm -rf .packs && mkdir -p .packs && pnpm build:packages && sleep 0.5 && pnpm packages:pack",

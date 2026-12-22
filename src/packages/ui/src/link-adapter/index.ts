@@ -1,1 +1,1 @@
-export * from './link-adapter';
+export * from './link-adapter.js';

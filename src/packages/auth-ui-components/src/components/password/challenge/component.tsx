@@ -8,7 +8,7 @@ import { GraphweaverLogo, localStorageAuthKey } from '@exogee/graphweaver-admin-
 
 import styles from './styles.module.css';
 
-import { CHALLENGE_MUTATION } from './graphql';
+import { CHALLENGE_MUTATION } from './graphql.js';
 
 interface Form {
 	password: string;

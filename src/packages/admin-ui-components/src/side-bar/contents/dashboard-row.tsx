@@ -1,7 +1,7 @@
 import clsx from 'clsx';
 import { Link, useRoute } from 'wouter';
 
-import { TableIcon } from '../../assets';
+import { TableIcon } from '../../assets/index.js';
 
 import styles from '../styles.module.css';
 

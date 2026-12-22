@@ -2,8 +2,8 @@ import { CloseButton, Combobox, Group, Input, NumberInput, Popover, Text } from 
 import { Button } from '@exogee/graphweaver-ui';
 import { useState } from 'react';
 
-import { Filter } from '../../utils';
-import { getNumberOrUndefined, isDefined } from './utils';
+import { Filter } from '../../utils/index.js';
+import { getNumberOrUndefined, isDefined } from './utils.js';
 
 interface Props {
 	fieldName: string;

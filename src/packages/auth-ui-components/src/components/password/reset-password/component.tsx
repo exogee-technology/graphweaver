@@ -8,8 +8,8 @@ import { GraphweaverLogo } from '@exogee/graphweaver-admin-ui-components';
 
 import styles from './styles.module.css';
 
-import { RESET_PASSWORD } from './graphql';
-import { ConfirmComponent, PasswordComponent } from '../password/component';
+import { RESET_PASSWORD } from './graphql.js';
+import { ConfirmComponent, PasswordComponent } from '../password/component.js';
 
 interface Form {
 	password: string;

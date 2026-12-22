@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Button } from '@exogee/graphweaver-ui';
 import { useLocation, useSearchParams } from 'wouter';
-import { getAuth0Client } from '../client';
+import { getAuth0Client } from '../client.js';
 import { RedirectLoginOptions } from '@auth0/auth0-spa-js';
 
 // Default scopes for Auth0. Add 'offline_access' to enable token refresh.

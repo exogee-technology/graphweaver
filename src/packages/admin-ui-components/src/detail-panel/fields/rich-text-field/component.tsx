@@ -1,10 +1,10 @@
 import { EditorProvider } from '@tiptap/react';
 import type { MarkdownStorage } from 'tiptap-markdown';
 import { useField } from 'formik';
-import { EntityField } from '../../../utils';
-import { MenuBar } from './menu-bar';
-import { Props as MenuBarProps } from './menu-bar/utils';
-import { getExtensions } from './utils';
+import { EntityField } from '../../../utils/index.js';
+import { MenuBar } from './menu-bar/index.js';
+import { Props as MenuBarProps } from './menu-bar/utils.js';
+import { getExtensions } from './utils.js';
 import styles from './styles.module.css';
 
 interface Props {

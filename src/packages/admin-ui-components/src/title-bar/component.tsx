@@ -2,8 +2,8 @@ import { Group } from '@mantine/core';
 import { Button } from '@exogee/graphweaver-ui';
 import { useSearchParams } from 'wouter';
 
-import { OpenExternalIcon } from '../assets/16-open-external';
-import { decodeSearchParams, routeFor, useSelectedEntity } from '../utils';
+import { OpenExternalIcon } from '../assets/16-open-external.js';
+import { decodeSearchParams, routeFor, useSelectedEntity } from '../utils/index.js';
 import styles from './styles.module.css';
 
 interface Props {

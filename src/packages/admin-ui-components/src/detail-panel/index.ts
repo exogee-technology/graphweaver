@@ -1,2 +1,2 @@
-export * from './component';
-export { useDataTransform } from './use-data-transform';
+export * from './component.js';
+export { useDataTransform } from './use-data-transform.js';

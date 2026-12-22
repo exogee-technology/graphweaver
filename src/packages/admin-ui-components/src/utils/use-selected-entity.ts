@@ -1,5 +1,5 @@
 import { useParams } from 'wouter';
-import { useSchema } from './use-schema';
+import { useSchema } from './use-schema.js';
 
 export const useSelectedEntity = () => {
 	const { entity, id } = useParams();

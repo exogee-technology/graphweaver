@@ -1,5 +1,5 @@
-import { SectionProps } from './utils';
-import { EditorLinkIcon, EditorUnlinkIcon } from '../../../../assets';
+import { SectionProps } from './utils.js';
+import { EditorLinkIcon, EditorUnlinkIcon } from '../../../../assets/index.js';
 import styles from './styles.module.css';
 
 export const LinkButton = (props: SectionProps) => {

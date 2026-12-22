@@ -1,6 +1,6 @@
 import { PropsWithChildren } from 'react';
-import { GraphweaverLogo } from '../assets';
-import { StarField } from '../star-field';
+import { GraphweaverLogo } from '../assets/index.js';
+import { StarField } from '../star-field/index.js';
 import styles from './styles.module.css';
 import { Link } from 'wouter';
 

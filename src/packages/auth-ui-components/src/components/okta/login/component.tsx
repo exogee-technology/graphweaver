@@ -5,7 +5,7 @@ import {
 	localStorageRefreshTokenKey,
 } from '@exogee/graphweaver-admin-ui-components';
 import { useLocation } from 'wouter';
-import { okta } from '../client';
+import { okta } from '../client.js';
 import { AccessToken, IDToken, RefreshToken } from '@okta/okta-auth-js';
 
 const scopes = ['openid'];

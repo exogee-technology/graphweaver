@@ -10,7 +10,7 @@ import {
 
 import styles from './styles.module.css';
 
-import { SEND_MAGIC_LINK_MUTATION, VERIFY_MAGIC_LINK_MUTATION } from './graphql';
+import { SEND_MAGIC_LINK_MUTATION, VERIFY_MAGIC_LINK_MUTATION } from './graphql.js';
 
 export const MagicLinkChallenge = () => {
 	const [sendMagicLink] = useMutation<{ result: boolean }>(SEND_MAGIC_LINK_MUTATION);

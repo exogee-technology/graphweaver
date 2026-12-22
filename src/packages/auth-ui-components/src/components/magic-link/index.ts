@@ -1,2 +1,2 @@
-export * from './login';
-export * from './challenge';
+export * from './login/index.js';
+export * from './challenge/index.js';

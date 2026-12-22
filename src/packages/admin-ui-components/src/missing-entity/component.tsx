@@ -1,6 +1,6 @@
 import { Space } from '@mantine/core';
 import { Link } from 'wouter';
-import { DataSourcesIcon } from '../assets/64-data-sources';
+import { DataSourcesIcon } from '../assets/64-data-sources.js';
 import styles from './styles.module.css';
 
 export const MissingEntity = ({ entity }: { entity: string }) => {

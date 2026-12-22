@@ -1,7 +1,7 @@
 import { DocumentNode, QueryOptions } from '@apollo/client';
 import { isDocumentNode } from '@apollo/client/utilities';
-import { Entity, Filter, getOrderByQuery, SortEntity } from '../utils';
-import { listEntityForExport } from '../documents/export';
+import { Entity, Filter, getOrderByQuery, SortEntity } from '../utils/index.js';
+import { listEntityForExport } from '../documents/export.js';
 
 export const defaultQuery = async ({
 	selectedEntity,

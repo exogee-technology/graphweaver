@@ -1,6 +1,6 @@
 import { MultiSelect } from '@mantine/core';
 
-import { Filter, useSchema } from '../utils';
+import { Filter, useSchema } from '../utils/index.js';
 
 export interface EnumFilterProps {
 	fieldName: string;
