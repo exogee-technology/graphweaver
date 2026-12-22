@@ -1048,6 +1048,13 @@ importers:
       '@exogee/graphweaver-ui':
         specifier: workspace:*
         version: link:../ui
+      react-error-boundary:
+        specifier: 6.1.7
+        version: 6.1.7(@types/react@19.3.4)(react@19.3.1)
+      wouter:
+        specifier: 3.13.0
+        version: 3.13.0(react@19.3.1)
+    devDependencies:
       '@mantine/code-highlight':
         specifier: 9.9.1
         version: 9.9.1(@mantine/core@9.9.1(@mantine/hooks@9.9.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@9.9.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -1063,43 +1070,36 @@ importers:
       '@mantine/notifications':
         specifier: 9.9.1
         version: 9.9.1(@mantine/core@9.9.1(@mantine/hooks@9.9.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@9.9.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      dayjs:
-        specifier: 1.11.23
-        version: 1.11.23
-      formik:
-        specifier: 2.4.9
-        version: 2.4.9(@types/react@19.3.4)(react@19.3.1)
-      react:
-        specifier: 19.3.1
-        version: 19.3.1
-      react-dom:
-        specifier: 19.3.1
-        version: 19.3.1(react@19.3.1)
-      react-error-boundary:
-        specifier: 6.1.7
-        version: 6.1.7(@types/react@19.3.4)(react@19.3.1)
-      wouter:
-        specifier: 3.13.0
-        version: 3.13.0(react@19.3.1)
-    devDependencies:
       '@types/react':
         specifier: 19.3.4
         version: 19.3.4
       '@types/react-dom':
         specifier: 19.3.0
         version: 19.3.0(@types/react@19.3.4)
+      dayjs:
+        specifier: 1.11.23
+        version: 1.11.23
       esbuild:
         specifier: 0.28.2
         version: 0.28.2
       esbuild-plugin-copy:
         specifier: 2.1.1
         version: 2.1.1(esbuild@0.28.2)
+      formik:
+        specifier: 2.4.9
+        version: 2.4.9(@types/react@19.3.4)(react@19.3.1)
       glob:
         specifier: 15.0.9
         version: 15.0.9
       graphql:
         specifier: 17.1.0
         version: 17.1.0
+      react:
+        specifier: 19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: 19.3.1
+        version: 19.3.1(react@19.3.1)
       typescript:
         specifier: 7.1.2
         version: 7.1.2

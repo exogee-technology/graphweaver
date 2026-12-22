@@ -26,31 +26,40 @@
 		"version": "npm version --no-git-tag-version"
 	},
 	"peerDependencies": {
-		"graphql": "^17.1.0"
+		"@mantine/code-highlight": "^9.7.0",
+		"@mantine/core": "^9.7.0",
+		"@mantine/dates": "^9.7.0",
+		"@mantine/hooks": "^9.7.0",
+		"@mantine/notifications": "^9.7.0",
+		"dayjs": "^1.11.0",
+		"formik": "^2.4.6",
+		"graphql": "^17.1.0",
+		"react": "^19.2.0",
+		"react-dom": "^19.2.0"
 	},
 	"dependencies": {
 		"@apollo/client": "3.14.1",
 		"@exogee/graphweaver-admin-ui-components": "workspace:*",
 		"@exogee/graphweaver-ui": "workspace:*",
+		"react-error-boundary": "6.1.7",
+		"wouter": "3.13.0"
+	},
+	"devDependencies": {
 		"@mantine/code-highlight": "9.9.1",
 		"@mantine/core": "9.9.1",
 		"@mantine/dates": "9.9.1",
 		"@mantine/hooks": "9.9.1",
 		"@mantine/notifications": "9.9.1",
-		"dayjs": "1.11.23",
-		"formik": "2.4.9",
-		"react": "19.3.1",
-		"react-dom": "19.3.1",
-		"react-error-boundary": "6.1.7",
-		"wouter": "3.13.0"
-	},
-	"devDependencies": {
 		"@types/react": "19.3.4",
 		"@types/react-dom": "19.3.0",
+		"dayjs": "1.11.23",
 		"esbuild": "0.28.2",
 		"esbuild-plugin-copy": "2.1.1",
+		"formik": "2.4.9",
 		"glob": "15.0.9",
 		"graphql": "17.1.0",
+		"react": "19.3.1",
+		"react-dom": "19.3.1",
 		"typescript": "7.1.2",
 		"vite": "8.4.4"
 	},
