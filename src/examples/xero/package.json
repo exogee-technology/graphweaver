@@ -54,6 +54,6 @@
 		"@types/react-dom": "19.3.0",
 		"prettier": "3.10.3",
 		"typescript": "7.1.2",
-		"vite": "8.4.4"
+		"vite": "8.4.5"
 	}
 }
