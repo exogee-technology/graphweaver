@@ -12,13 +12,9 @@ import { logger, safeErrorLog } from '@exogee/logger';
 
 import { loggableConnectionParams, mergeConnectionOptions } from './utils/connection-options.js';
 
-import type { EntityManager as PgEntityManager, PostgreSqlDriver } from '@mikro-orm/postgresql';
-import type { EntityManager as MyEntityManager, MySqlDriver } from '@mikro-orm/mysql';
-import type { EntityManager as SqliteEntityManager, SqliteDriver } from '@mikro-orm/sqlite';
-type EntityManager =
-	| PgEntityManager<PostgreSqlDriver>
-	| MyEntityManager<MySqlDriver>
-	| SqliteEntityManager<SqliteDriver>;
+// The driver packages are optional peers, so no type here may refer to one of them. Everything we
+// support is an SQL driver, and they all share this entity manager.
+import type { SqlEntityManager } from '@mikro-orm/sql';
 
 export type DatabaseType = 'mssql' | 'mysql' | 'postgresql' | 'sqlite';
 
@@ -49,7 +45,7 @@ const NumericIsolationLevels = {
 export type Database = typeof DatabaseImplementation.prototype;
 
 type TransactionalAsyncStore = {
-	em: EntityManager;
+	em: SqlEntityManager;
 	isolationLevel: IsolationLevel;
 };
 
@@ -73,7 +69,7 @@ class DatabaseImplementation {
 	public get em() {
 		const tx = this.transactionalAsyncLocal.getStore();
 		if (tx) return tx.em;
-		return this.orm.em as EntityManager;
+		return this.orm.em as SqlEntityManager;
 	}
 
 	public async transactional<T>(
@@ -108,7 +104,7 @@ class DatabaseImplementation {
 		logger.trace('Starting transaction');
 
 		return this.orm.em.transactional(async (emArg) => {
-			const em = emArg as EntityManager;
+			const em = emArg as SqlEntityManager;
 			const driver = em.getDriver();
 			if (driver.constructor.name === 'SqliteDriver') {
 				logger.trace('All transactions in SQLite are SERIALIZABLE');
