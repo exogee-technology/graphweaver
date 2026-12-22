@@ -1,6 +1,6 @@
 {
 	"name": "@exogee/graphweaver-config",
-	"version": "3.0.0-beta-6",
+	"version": "3.0.0-beta-7",
 	"type": "module",
 	"description": "Retrieve and parse Graphweaver configurations",
 	"license": "Apache-2.0",
