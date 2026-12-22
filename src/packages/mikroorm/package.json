@@ -30,7 +30,7 @@
 	],
 	"dependencies": {
 		"@apollo/server": "6.0.1",
-		"@aws-sdk/client-secrets-manager": "3.1189.0",
+		"@aws-sdk/client-secrets-manager": "3.1194.0",
 		"@exogee/graphweaver": "workspace:*",
 		"@exogee/graphweaver-server": "workspace:*",
 		"@exogee/logger": "workspace:*",

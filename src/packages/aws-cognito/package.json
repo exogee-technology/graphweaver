@@ -37,7 +37,7 @@
 		"graphql-type-json": "^0.3.2"
 	},
 	"dependencies": {
-		"@aws-sdk/client-cognito-identity-provider": "3.1189.0",
+		"@aws-sdk/client-cognito-identity-provider": "3.1194.0",
 		"@exogee/graphweaver-rest-legacy": "workspace:*"
 	},
 	"repository": {
