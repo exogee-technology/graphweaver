@@ -64,7 +64,7 @@
 		"@types/node": "26.6.12",
 		"@types/omgopass": "3.2.3",
 		"jsonwebtoken": "9.0.3",
-		"kysely": "0.29.9",
+		"kysely": "0.29.10",
 		"pg": "8.23.1",
 		"prettier": "3.10.3",
 		"typescript": "7.1.2",
