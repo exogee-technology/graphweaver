@@ -31,7 +31,7 @@
 	"dependencies": {
 		"@exogee/graphweaver-builder": "workspace:*",
 		"@exogee/graphweaver-config": "workspace:*",
-		"@graphql-tools/utils": "13.2.3",
+		"@graphql-tools/utils": "13.2.4",
 		"@mikro-orm/core": "7",
 		"@mikro-orm/decorators": "7",
 		"@mikro-orm/mssql": "7",
