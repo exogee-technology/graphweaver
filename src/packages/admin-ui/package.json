@@ -1,6 +1,6 @@
 {
 	"name": "@exogee/graphweaver-admin-ui",
-	"version": "3.0.0-beta-5",
+	"version": "3.0.0-beta-6",
 	"type": "module",
 	"main": "dist/main.js",
 	"types": "src/main.tsx",

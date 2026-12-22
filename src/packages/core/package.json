@@ -1,6 +1,6 @@
 {
 	"name": "@exogee/graphweaver",
-	"version": "3.0.0-beta-5",
+	"version": "3.0.0-beta-6",
 	"type": "module",
 	"description": "Graphweaver Core Package",
 	"license": "Apache-2.0",
