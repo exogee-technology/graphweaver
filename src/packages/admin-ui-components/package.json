@@ -48,7 +48,7 @@
 		"@exogee/graphweaver-ui": "workspace:*",
 		"@graphiql/toolkit": "1.1.0",
 		"@tanstack/react-table": "8.21.3",
-		"@tiptap/extension-link": "3.35.2",
+		"@tiptap/extension-link": "3.35.3",
 		"@tiptap/react": "3.35.2",
 		"@tiptap/starter-kit": "3.35.2",
 		"@types/react-dom": "19.3.0",
