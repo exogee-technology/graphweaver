@@ -4,6 +4,18 @@ import { config as getGraphweaverConfig } from '@exogee/graphweaver-config';
 import type { InlineConfig } from 'vite';
 import fs from 'fs';
 import path from 'path';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+
+/**
+ * The packages the Admin UI shares with the project's own pages and fields. React and Mantine keep
+ * their state in the module, so a second copy breaks hooks and context ("Invalid hook call").
+ */
+const sharedPackages = (): string[] => {
+	const { peerDependencies } = require('@exogee/graphweaver-admin-ui/package.json');
+	return Object.keys(peerDependencies);
+};
 
 export interface ViteConfigOptions {
 	rootDirectory: string;
@@ -51,6 +63,11 @@ export const viteConfig = async ({
 		},
 		build: {
 			outDir: path.resolve(process.cwd(), '.graphweaver', 'admin-ui'),
+		},
+		resolve: {
+			// The package manager should give the Admin UI the project's copies, as they're peers. This
+			// covers the layouts where it doesn't, such as a linked package.
+			dedupe: sharedPackages(),
 		},
 		server: {
 			...(host ? { host } : {}),
