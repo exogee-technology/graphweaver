@@ -1,4 +1,4 @@
-import { Entity, Filter, SortEntity } from './schema-types';
+import { Entity, Filter, SortEntity } from './schema-types.js';
 
 interface RouteForEntity {
 	entity: string | Entity;

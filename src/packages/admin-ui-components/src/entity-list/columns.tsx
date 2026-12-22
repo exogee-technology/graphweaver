@@ -4,9 +4,9 @@ import { DateTime } from 'luxon';
 import { customFields } from 'virtual:graphweaver-user-supplied-custom-fields';
 import { Checkbox } from '@mantine/core';
 import { Link } from 'wouter';
-import { getExtensions } from '../detail-panel/fields/rich-text-field/utils';
-import { cells } from './cells';
-import { DetailPanelInputComponentOption, Entity, EntityField, routeFor } from '../utils';
+import { getExtensions } from '../detail-panel/fields/rich-text-field/utils.js';
+import { cells } from './cells/index.js';
+import { DetailPanelInputComponentOption, Entity, EntityField, routeFor } from '../utils/index.js';
 
 const richTextExtensions = getExtensions({});
 

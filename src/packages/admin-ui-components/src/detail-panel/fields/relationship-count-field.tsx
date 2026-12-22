@@ -1,6 +1,6 @@
 import { useField, useFormikContext } from 'formik';
 
-import { Entity, EntityField, routeFor, useSchema } from '../../utils';
+import { Entity, EntityField, routeFor, useSchema } from '../../utils/index.js';
 import { useLocation, useSearchParams } from 'wouter';
 import { useCallback } from 'react';
 import styles from '../styles.module.css';

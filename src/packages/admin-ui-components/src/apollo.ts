@@ -2,8 +2,8 @@ import { ApolloClient, InMemoryCache, ApolloLink, HttpLink } from '@apollo/clien
 import { inflate } from 'graphql-deduplicator';
 import { createTrustedDocumentsLink } from '@exogee/graphweaver-apollo-client';
 import { trustedDocumentsEnabled } from 'virtual:graphweaver-trusted-documents';
-import { localStorageAuthKey, uri } from './config';
-import { tokenRefreshLink } from './token-refresh-link';
+import { localStorageAuthKey, uri } from './config.js';
+import { tokenRefreshLink } from './token-refresh-link.js';
 
 export const REDIRECT_HEADER = 'X-Auth-Request-Redirect';
 

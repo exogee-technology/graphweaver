@@ -12,7 +12,7 @@ import {
 
 import styles from './styles.module.css';
 
-import { SEND_MAGIC_LINK_MUTATION, VERIFY_MAGIC_LINK_MUTATION } from './graphql';
+import { SEND_MAGIC_LINK_MUTATION, VERIFY_MAGIC_LINK_MUTATION } from './graphql.js';
 
 interface Form {
 	username: string;

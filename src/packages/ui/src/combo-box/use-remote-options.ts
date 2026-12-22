@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import type { ComboBoxOption, LoadOptions } from './types';
+import type { ComboBoxOption, LoadOptions } from './types.js';
 
 interface RemoteOptionsState<V> {
 	options: ComboBoxOption<V>[];

@@ -7,10 +7,10 @@ import {
 	EditorH6Icon,
 	EditorHIcon,
 	EditorPIcon,
-} from '../../../../assets';
+} from '../../../../assets/index.js';
 import styles from './styles.module.css';
-import { SectionProps } from './utils';
-import { Button } from './button';
+import { SectionProps } from './utils.js';
+import { Button } from './button.js';
 
 export const HeaderOptions = (props: SectionProps) => {
 	const { editor, options } = props;

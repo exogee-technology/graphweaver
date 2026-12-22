@@ -6,9 +6,9 @@ import {
 	Okta,
 	PasswordLogin,
 	ResetPassword,
-} from './components';
-import { Auth, Challenge } from './pages';
-import { PrimaryAuthMethod } from './types';
+} from './components/index.js';
+import { Auth, Challenge } from './pages/index.js';
+import { PrimaryAuthMethod } from './types.js';
 
 const mapComponent = (method: PrimaryAuthMethod) => {
 	switch (method) {

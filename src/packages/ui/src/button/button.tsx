@@ -4,7 +4,7 @@ import {
 	type ElementProps,
 } from '@mantine/core';
 
-import { useLinkComponent } from '../link-adapter';
+import { useLinkComponent } from '../link-adapter/index.js';
 
 export interface ButtonProps
 	extends MantineButtonProps, ElementProps<'button', keyof MantineButtonProps> {

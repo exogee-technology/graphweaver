@@ -1,5 +1,5 @@
-import { Logout } from '../../logout';
-import { okta } from '../client';
+import { Logout } from '../../logout/index.js';
+import { okta } from '../client.js';
 import { localStorageAuthKey } from '@exogee/graphweaver-admin-ui-components';
 
 export const OktaLogout = () => (

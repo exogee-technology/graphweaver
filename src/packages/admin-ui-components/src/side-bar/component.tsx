@@ -3,16 +3,16 @@ import clsx from 'clsx';
 import { useEffect, useState } from 'react';
 import { Link } from 'wouter';
 
-import { graphweaverLogo, localStorageAuthKey } from '../config';
+import { graphweaverLogo, localStorageAuthKey } from '../config.js';
 
 // This is injected by vite-plugin-graphweaver
 import { customPages, NavLinkExport } from 'virtual:graphweaver-user-supplied-custom-pages';
 import { SignOut } from 'virtual:graphweaver-auth-ui-components';
 
-import { GraphweaverLogo } from '../assets';
-import { useSchema } from '../utils';
+import { GraphweaverLogo } from '../assets/index.js';
+import { useSchema } from '../utils/index.js';
 
-import { BackendRow, DashboardRow } from './contents';
+import { BackendRow, DashboardRow } from './contents/index.js';
 
 import styles from './styles.module.css';
 

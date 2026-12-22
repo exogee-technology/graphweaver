@@ -16,8 +16,8 @@ import { Form, Formik } from 'formik';
 import { BrowserProvider, type Eip1193Provider } from 'ethers';
 import Web3Token from 'web3-token';
 
-import { CAN_ENROL_WALLET_QUERY, ENROL_WALLET_MUTATION, VERIFY_WEB3_MUTATION } from './graphql';
-import { formatRedirectUrl } from '../../../utils/urls';
+import { CAN_ENROL_WALLET_QUERY, ENROL_WALLET_MUTATION, VERIFY_WEB3_MUTATION } from './graphql.js';
+import { formatRedirectUrl } from '../../../utils/urls.js';
 
 import styles from './styles.module.css';
 

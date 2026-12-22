@@ -3,9 +3,9 @@ import { generateTypePolicies } from '@exogee/graphweaver-apollo-client';
 import { JSX, useEffect, useMemo } from 'react';
 
 import { FieldHelperProps, FieldMetaProps } from 'formik';
-import { PanelMode } from '../detail-panel';
-import { SCHEMA_QUERY } from '../documents/select';
-import { Entity, Enum, EntityField, Schema } from './schema-types';
+import { PanelMode } from '../detail-panel/index.js';
+import { SCHEMA_QUERY } from '../documents/select.js';
+import { Entity, Enum, EntityField, Schema } from './schema-types.js';
 
 export interface CustomFieldArgs<T = unknown, F = unknown> {
 	entity: T;

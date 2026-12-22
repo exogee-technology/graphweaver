@@ -26,6 +26,7 @@
 	"exports": {
 		".": {
 			"types": "./lib/index.d.ts",
+			"node": "./lib/node/index.js",
 			"default": "./lib/index.js"
 		},
 		"./documents": {

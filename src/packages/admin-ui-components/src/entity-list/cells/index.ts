@@ -1,8 +1,8 @@
-import { BooleanCell } from './boolean';
-import { JsonCell } from './json';
-import { MediaCell } from './media';
-import { NanoDurationCell } from './nano-duration';
-import { NanoTimestampCell } from './nano-timestamp';
+import { BooleanCell } from './boolean.js';
+import { JsonCell } from './json.js';
+import { MediaCell } from './media.js';
+import { NanoDurationCell } from './nano-duration.js';
+import { NanoTimestampCell } from './nano-timestamp.js';
 
 export const cells = {
 	JSON: JsonCell,

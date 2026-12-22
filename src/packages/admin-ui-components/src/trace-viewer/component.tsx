@@ -1,12 +1,12 @@
 import { Splitter } from '@mantine/core';
 
-import { UnixNanoTimestamp } from '../utils/timestamp';
-import { GraphQlViewer } from '../graphql-viewer';
-import { JsonViewer } from '../json-viewer';
-import { SpanView } from './span-view';
-import { createTreeFromTrace } from '../utils';
+import { UnixNanoTimestamp } from '../utils/timestamp.js';
+import { GraphQlViewer } from '../graphql-viewer/index.js';
+import { JsonViewer } from '../json-viewer/index.js';
+import { SpanView } from './span-view.js';
+import { createTreeFromTrace } from '../utils/index.js';
 
-import type { Span } from '../utils';
+import type { Span } from '../utils/index.js';
 
 import styles from './styles.module.css';
 

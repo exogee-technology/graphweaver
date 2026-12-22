@@ -1,5 +1,5 @@
 import Papa from 'papaparse';
-import { Entity } from './schema-types';
+import { Entity } from './schema-types.js';
 
 export const convertObjectValueToString = <T>(
 	entity: Entity,

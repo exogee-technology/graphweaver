@@ -1,7 +1,7 @@
-import { PrimaryAuthMethod } from '../../types';
-import { Auth0Logout } from '../auth-zero';
-import { Logout } from '../logout';
-import { OktaLogout } from '../okta';
+import { PrimaryAuthMethod } from '../../types.js';
+import { Auth0Logout } from '../auth-zero/index.js';
+import { Logout } from '../logout/index.js';
+import { OktaLogout } from '../okta/index.js';
 
 export const SignOut = () => {
 	try {

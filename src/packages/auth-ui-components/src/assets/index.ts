@@ -1,1 +1,1 @@
-export { LogoutIcon } from './16-logout';
+export { LogoutIcon } from './16-logout.js';

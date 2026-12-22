@@ -7,8 +7,8 @@ import {
 import { Notifications } from '@mantine/notifications';
 import type { ReactNode } from 'react';
 
-import { LinkAdapterProvider, type LinkComponent } from '../link-adapter';
-import { graphweaverCssVariablesResolver, graphweaverTheme } from '../theme';
+import { LinkAdapterProvider, type LinkComponent } from '../link-adapter/index.js';
+import { graphweaverCssVariablesResolver, graphweaverTheme } from '../theme/index.js';
 
 export interface GraphweaverUIProviderProps {
 	children: ReactNode;

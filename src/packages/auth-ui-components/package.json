@@ -22,6 +22,16 @@
 		"version": "npm version --no-git-tag-version"
 	},
 	"main": "lib/index.js",
+	"types": "lib/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./lib/index.d.ts",
+			"node": "./lib/node/index.js",
+			"default": "./lib/index.js"
+		},
+		"./package.json": "./package.json",
+		"./lib/*": "./lib/*"
+	},
 	"source": "src/index.ts",
 	"directories": {
 		"lib": "lib"

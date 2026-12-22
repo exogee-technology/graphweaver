@@ -2,9 +2,9 @@ import {
 	EditorOrderedListIcon,
 	EditorBlockquoteIcon,
 	EditorUnOrderedListIcon,
-} from '../../../../assets';
-import { SectionProps } from './utils';
-import { Button } from './button';
+} from '../../../../assets/index.js';
+import { SectionProps } from './utils.js';
+import { Button } from './button.js';
 import styles from './styles.module.css';
 
 export const ListOptions = (props: SectionProps) => {

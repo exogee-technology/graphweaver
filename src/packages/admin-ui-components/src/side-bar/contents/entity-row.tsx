@@ -1,8 +1,8 @@
 import clsx from 'clsx';
 import { Link, useRoute } from 'wouter';
 
-import { TableIcon } from '../../assets';
-import { routeFor, Entity } from '../../utils';
+import { TableIcon } from '../../assets/index.js';
+import { routeFor, Entity } from '../../utils/index.js';
 
 import styles from '../styles.module.css';
 

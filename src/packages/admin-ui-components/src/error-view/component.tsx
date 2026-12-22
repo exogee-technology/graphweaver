@@ -1,7 +1,7 @@
 import { Space } from '@mantine/core';
 import { Button } from '@exogee/graphweaver-ui';
 
-import { RequestIcon } from '../assets/request';
+import { RequestIcon } from '../assets/request.js';
 import styles from './styles.module.css';
 
 export const ErrorView = ({ message }: { message: string }) => {

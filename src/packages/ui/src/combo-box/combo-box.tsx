@@ -13,8 +13,8 @@ import { useDebouncedValue } from '@mantine/hooks';
 import { useMemo, useRef, useState } from 'react';
 
 import styles from './styles.module.css';
-import type { ComboBoxOption, ComboBoxProps } from './types';
-import { useRemoteOptions } from './use-remote-options';
+import type { ComboBoxOption, ComboBoxProps } from './types.js';
+import { useRemoteOptions } from './use-remote-options.js';
 
 const filterOptions = <V,>(options: ComboBoxOption<V>[], search: string) => {
 	const term = search.trim().toLowerCase();

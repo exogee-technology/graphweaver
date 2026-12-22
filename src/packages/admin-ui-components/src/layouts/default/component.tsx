@@ -2,10 +2,10 @@ import { Drawer, Splitter } from '@mantine/core';
 import type { UseSplitterReturnValue } from '@mantine/hooks';
 import { useRef, useState } from 'react';
 
-import { SideBar } from '../../side-bar';
-import { RequireSchema } from '../../require-schema';
+import { SideBar } from '../../side-bar/index.js';
+import { RequireSchema } from '../../require-schema/index.js';
 import styles from './styles.module.css';
-import { MenuIcon } from '../../assets/menu';
+import { MenuIcon } from '../../assets/menu.js';
 
 const SIDEBAR_MIN_WIDTH = '220px';
 const SIDEBAR_MAX_WIDTH = '820px';

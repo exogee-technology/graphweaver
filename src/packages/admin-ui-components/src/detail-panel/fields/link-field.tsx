@@ -1,6 +1,6 @@
 import { useField, useFormikContext } from 'formik';
 import { useLocation, useSearchParams } from 'wouter';
-import { EntityField, routeFor } from '../../utils';
+import { EntityField, routeFor } from '../../utils/index.js';
 import styles from '../styles.module.css';
 
 export const LinkField = ({ name, field }: { name: string; field: EntityField }) => {

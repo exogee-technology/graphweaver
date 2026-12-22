@@ -27,6 +27,10 @@ jobs:
       - name: Build CLI tool
         run: pnpm build
 
+      - name: Check that Node can import the packages
+        timeout-minutes: 2
+        run: pnpm check:node-imports
+
       - name: Run all unit tests
         timeout-minutes: 2
         run: |

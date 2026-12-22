@@ -4,7 +4,7 @@ import {
 	localStorageAuthKey,
 	localStorageRefreshTokenKey,
 } from '@exogee/graphweaver-admin-ui-components';
-import { LogoutIcon } from '../../assets/16-logout';
+import { LogoutIcon } from '../../assets/16-logout.js';
 
 import styles from './styles.module.css';
 import { useLocation } from 'wouter';

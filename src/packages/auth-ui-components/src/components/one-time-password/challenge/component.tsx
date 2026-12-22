@@ -12,8 +12,8 @@ import { Field, Form, Formik, FormikHelpers } from 'formik';
 
 import styles from './styles.module.css';
 
-import { SEND_OTP_MUTATION, VERIFY_OTP_MUTATION } from './graphql';
-import { formatRedirectUrl } from '../../../utils/urls';
+import { SEND_OTP_MUTATION, VERIFY_OTP_MUTATION } from './graphql.js';
+import { formatRedirectUrl } from '../../../utils/urls.js';
 
 interface Form {
 	code: string;

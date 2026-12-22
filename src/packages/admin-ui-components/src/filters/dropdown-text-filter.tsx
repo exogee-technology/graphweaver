@@ -1,7 +1,7 @@
 import { useApolloClient } from '@apollo/client';
 import { ComboBox, type ComboBoxOption, type LoadOptions } from '@exogee/graphweaver-ui';
-import { Filter, useSchema, substringFilterForFields, toSelectOption } from '..';
-import { getFilterOptionsQuery } from '../documents/filters';
+import { Filter, useSchema, substringFilterForFields, toSelectOption } from '../index.js';
+import { getFilterOptionsQuery } from '../documents/filters.js';
 import { useCallback } from 'react';
 
 export interface DropdownTextFilterProps {

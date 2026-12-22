@@ -1,4 +1,4 @@
-import { UnixNanoTimestamp } from '../../utils';
+import { UnixNanoTimestamp } from '../../utils/index.js';
 
 export const NanoTimestampCell = (value: any) => {
 	const timestamp = UnixNanoTimestamp.fromString(value);

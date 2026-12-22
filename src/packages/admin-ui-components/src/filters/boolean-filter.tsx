@@ -1,6 +1,6 @@
 import { Select } from '@mantine/core';
 
-import { Filter } from '..';
+import { Filter } from '../index.js';
 
 export interface BooleanFilterProps {
 	fieldName: string;

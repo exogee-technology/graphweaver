@@ -1,4 +1,4 @@
-import { createRequire } from 'node:module';
+import { join } from 'node:path';
 import type { Plugin } from 'vite';
 import {
 	loadCustomPages,
@@ -7,8 +7,6 @@ import {
 	loadCsvExportOverrides,
 	loadTrustedDocuments,
 } from './loaders/index.js';
-
-const require = createRequire(import.meta.url);
 
 const resolved = (virtualModuleId: string) => `\0${virtualModuleId}`;
 
@@ -41,7 +39,7 @@ const graphweaverPlugin = ({
 		configResolved(config) {
 			adminUiPath = config.root;
 		},
-		resolveId(id) {
+		async resolveId(id) {
 			if (!adminUiPath) throw new Error('Config must be resolved to resolve specific files.');
 
 			// This function allows the node module to exist in either the user's
@@ -52,17 +50,12 @@ const graphweaverPlugin = ({
 			if (id === virtualAdminUiCsvExportOverrides) return resolvedVirtualAdminUiCsvExportOverrides;
 			if (id === virtualTrustedDocuments) return resolvedVirtualTrustedDocuments;
 
-			// Ok, if it's not any of our virtual modules, it may be in the user's project
-			// directory.
-			try {
-				// Try to find it in the user's project folder or Admin UI, either is fine.
-				const userNodeModule = require.resolve(id, { paths: [adminUiPath, projectRoot] });
-				if (userNodeModule) return userNodeModule;
-			} catch (error: any) {
-				// Module not found errors are expected, so we don't need to log them.
-				if (error.code !== 'MODULE_NOT_FOUND') {
-					console.error('Error while resolving module: ', error);
-				}
+			// Vite looks in the importing package first. If it isn't there, it may be in Admin UI or the
+			// user's project directory, either is fine. We ask Vite rather than using require.resolve()
+			// because that would pick a package's build for Node where it has one.
+			for (const directory of [adminUiPath, projectRoot]) {
+				const found = await this.resolve(id, join(directory, 'index.html'), { skipSelf: true });
+				if (found) return found;
 			}
 
 			// Ok, it's either one of ours or it's not found in general. Let the

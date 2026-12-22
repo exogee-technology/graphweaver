@@ -1,4 +1,4 @@
-import { EntityField, Filter } from './index';
+import { EntityField, Filter } from './index.js';
 
 export const substringOperatorForField = (fieldMetadata: EntityField) =>
 	fieldMetadata.filter?.options?.caseInsensitive ? 'ilike' : 'like';

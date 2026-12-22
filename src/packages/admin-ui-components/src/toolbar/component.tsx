@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
 
-import { FilterBar } from '../filter-bar';
-import { TitleBar } from '../title-bar';
-import { FilterIcon } from '../assets/16-filter';
+import { FilterBar } from '../filter-bar/index.js';
+import { TitleBar } from '../title-bar/index.js';
+import { FilterIcon } from '../assets/16-filter.js';
 import styles from './styles.module.css';
 
 export interface ToolBarProps {

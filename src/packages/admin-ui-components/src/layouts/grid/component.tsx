@@ -1,6 +1,6 @@
 import React, { Children, ReactNode } from 'react';
 import styles from '../styles.module.css';
-import { Row } from '../row';
+import { Row } from '../row/index.js';
 
 /**
  * Props for the Grid component

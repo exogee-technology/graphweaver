@@ -12,7 +12,7 @@ import {
 	InteractionStatus,
 	RedirectRequest,
 } from '@azure/msal-browser';
-import { publicClientApplication } from '../client';
+import { getPublicClientApplication } from '../client.js';
 
 const scopes = import.meta.env.VITE_MICROSOFT_ENTRA_SCOPES
 	? import.meta.env.VITE_MICROSOFT_ENTRA_SCOPES.split(' ')
@@ -173,7 +173,7 @@ const MicrosoftEntraInner = () => {
 
 export const MicrosoftEntra = () => {
 	return (
-		<MsalProvider instance={publicClientApplication}>
+		<MsalProvider instance={getPublicClientApplication()}>
 			<MicrosoftEntraInner />
 		</MsalProvider>
 	);

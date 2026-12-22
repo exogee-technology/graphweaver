@@ -17,8 +17,8 @@ import {
 	GENERATE_REGISTRATION_OPTIONS,
 	VERIFY_AUTHENTICATION_RESPONSE,
 	VERIFY_REGISTRATION_RESPONSE,
-} from './graphql';
-import { formatRedirectUrl } from '../../../utils/urls';
+} from './graphql.js';
+import { formatRedirectUrl } from '../../../utils/urls.js';
 
 import styles from './styles.module.css';
 

@@ -1,4 +1,4 @@
-import { SortEntity } from './schema-types';
+import { SortEntity } from './schema-types.js';
 
 export const isNumeric = (item: unknown): boolean => {
 	if (item === undefined || item === null) return false;

@@ -7,7 +7,7 @@ import { GraphweaverLogo } from '@exogee/graphweaver-admin-ui-components';
 
 import styles from './styles.module.css';
 
-import { SEND_FORGOTTEN_PASSWORD_LINK } from './graphql';
+import { SEND_FORGOTTEN_PASSWORD_LINK } from './graphql.js';
 
 interface Form {
 	username: string;

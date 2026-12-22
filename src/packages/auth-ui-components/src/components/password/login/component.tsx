@@ -8,9 +8,9 @@ import { GraphweaverLogo, localStorageAuthKey } from '@exogee/graphweaver-admin-
 
 import styles from './styles.module.css';
 
-import { LOGIN_MUTATION } from './graphql';
-import { formatRedirectUrl } from '../../../utils/urls';
-import { PasswordFieldComponent } from '../password';
+import { LOGIN_MUTATION } from './graphql.js';
+import { formatRedirectUrl } from '../../../utils/urls.js';
+import { PasswordFieldComponent } from '../password/index.js';
 
 interface Form {
 	username: string;

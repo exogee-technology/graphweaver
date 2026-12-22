@@ -1,9 +1,9 @@
 import { useState } from 'react';
 
-import { DatabaseIcon, ChevronDownIcon } from '../../assets';
-import { useSchema } from '../../utils/use-schema';
-import { useSelectedEntity } from '../../utils/use-selected-entity';
-import { EntityRow } from './entity-row';
+import { DatabaseIcon, ChevronDownIcon } from '../../assets/index.js';
+import { useSchema } from '../../utils/use-schema.js';
+import { useSelectedEntity } from '../../utils/use-selected-entity.js';
+import { EntityRow } from './entity-row.js';
 import styles from '../styles.module.css';
 
 export const BackendRow = ({
