@@ -37,7 +37,7 @@
 		"@mikro-orm/mssql": "7",
 		"@mikro-orm/mysql": "7",
 		"@mikro-orm/postgresql": "7",
-		"@mikro-orm/sql": "7.2.14",
+		"@mikro-orm/sql": "7.2.16",
 		"chokidar": "6.0.1",
 		"esbuild": "0.28.2",
 		"graphql": "17.1.0",

@@ -26,15 +26,15 @@
 		"lib"
 	],
 	"dependencies": {
-		"@mikro-orm/sql": "7.2.14",
-		"kysely": "0.29.9",
+		"@mikro-orm/sql": "7.2.16",
+		"kysely": "0.29.10",
 		"node-sqlite3-wasm": "0.8.62"
 	},
 	"peerDependencies": {
 		"@mikro-orm/core": "7"
 	},
 	"devDependencies": {
-		"@mikro-orm/core": "7.2.14",
+		"@mikro-orm/core": "7.2.16",
 		"@types/node": "26.6.12",
 		"esbuild": "0.28.2",
 		"glob": "15.0.9",
