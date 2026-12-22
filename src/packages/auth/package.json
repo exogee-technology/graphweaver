@@ -34,7 +34,7 @@
 		"@exogee/graphweaver-scalars": "workspace:*",
 		"@exogee/graphweaver-server": "workspace:*",
 		"@exogee/logger": "workspace:*",
-		"@simplewebauthn/server": "14.2.0",
+		"@simplewebauthn/server": "14.2.1",
 		"graphql": "17.1.0",
 		"hash-wasm": "4.13.0",
 		"jsonwebtoken": "9.0.3",
