@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest';
 
 import { EntitySchema } from '@mikro-orm/core';
+import { Kysely, NodeSqliteDialect } from '@mikro-orm/sql';
 
 import {
 	loggableConnectionParams,
@@ -51,6 +52,32 @@ describe('mergeConnectionOptions', () => {
 		expect(
 			mergeConnectionOptions({ defaults, mikroOrmConfig: { clientUrl, dbName: 'override' } })
 		).toEqual({ clientUrl, dbName: 'override' });
+	});
+
+	test('rejects driverOptions nested under connection, without printing their values', () => {
+		const mikroOrmConfig = { driverOptions: { connection: { ssl: { ca: 'certificate' } } } };
+
+		expect(() => mergeConnectionOptions({ defaults, mikroOrmConfig })).toThrow(
+			/driverOptions\.connection isn't supported.*\(ssl\)/
+		);
+		expect(() => mergeConnectionOptions({ defaults, mikroOrmConfig })).not.toThrow(/certificate/);
+	});
+
+	test('accepts driverOptions in the current format', () => {
+		const driverOptions = { ssl: { ca: 'certificate' } };
+
+		expect(mergeConnectionOptions({ defaults, mikroOrmConfig: { driverOptions } })).toEqual({
+			...defaults,
+			driverOptions,
+		});
+	});
+
+	test('accepts a Kysely instance, which has a connection method', () => {
+		const driverOptions = new Kysely({ dialect: new NodeSqliteDialect(':memory:') });
+
+		expect(
+			mergeConnectionOptions({ defaults, mikroOrmConfig: { driverOptions } }).driverOptions
+		).toBe(driverOptions);
 	});
 
 	test('does not change the objects it is given', () => {
