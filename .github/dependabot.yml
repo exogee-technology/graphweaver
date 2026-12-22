@@ -27,6 +27,21 @@ updates:
     groups:
       all:
         group-by: dependency-name
+        # Dependabot ranks this group above any group that matches with a wildcard, so it takes their
+        # packages and updates each one separately. List every other group's patterns here.
+        exclude-patterns:
+          - "@aws-sdk*"
+          - "aws-cdk"
+          - "aws-cdk-lib"
+          - "@graphql-tools*"
+          - "@mikro-orm*"
+          - "@nivo*"
+          - "@opentelemetry*"
+          - "react"
+          - "react-dom"
+          - "@simplewebauthn*"
+          - "@tiptap*"
+          - "@typescript-eslint*"
 
       aws-sdk:
         patterns:
