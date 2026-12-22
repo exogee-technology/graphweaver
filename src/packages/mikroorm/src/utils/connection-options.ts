@@ -20,6 +20,23 @@ const withoutClientUrlFields = (options: Options): Options => {
 };
 
 /**
+ * MikroORM 6 handed `driverOptions` to knex, which took the database client's settings under
+ * `connection`. MikroORM 7 hands them straight to the client, where that nesting either breaks the
+ * connection or, worse, is ignored and connects without the TLS settings inside it.
+ */
+const rejectKnexDriverOptions = ({ driverOptions }: Options) => {
+	// Kysely instances are also valid here and have a `connection` method, so only match objects.
+	const connection = driverOptions?.connection;
+	if (typeof connection !== 'object' || connection === null) return;
+
+	// Name the settings but not their values, as they can include passwords and keys.
+	const settings = Object.keys(connection).join(', ');
+	throw new Error(
+		`mikroOrmConfig.driverOptions.connection isn't supported since Graphweaver v3. Move its settings (${settings}) up into driverOptions itself, for example { driverOptions: { ssl } } instead of { driverOptions: { connection: { ssl } } }.`
+	);
+};
+
+/**
  * Merges our defaults, the environment overrides and the user's MikroORM config, in that order of
  * precedence (lowest first).
  *
@@ -39,6 +56,8 @@ export const mergeConnectionOptions = ({
 	mikroOrmConfig?: Options;
 }): Options => {
 	const userConfig = withoutUndefined(mikroOrmConfig);
+	rejectKnexDriverOptions(userConfig);
+
 	let environment = withoutUndefined(environmentOverrides);
 	let base = defaults;
 
@@ -78,7 +97,7 @@ const nameOfEntity = (entity: EntityReference): string => {
 	if (typeof entity === 'string') return entity;
 	if (typeof entity === 'function') return entity.name;
 	const { name } = entity;
-	return typeof name === 'string' ? name : (name as { name?: string })?.name ?? String(name);
+	return typeof name === 'string' ? name : ((name as { name?: string })?.name ?? String(name));
 };
 
 /**
